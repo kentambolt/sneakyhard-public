@@ -2,9 +2,9 @@
   "format": 1,
   "games": 11,
   "levels": 114,
-  "htmlSha256": "68953ce42dc2befe7c5b3b6a84dcc80fa1f730fb395c887a8ef611bde88c6faa",
+  "htmlSha256": "51a32b3fd5c3891b50159a7ca76c07c1d1de6d0fccd50bc5f6848944c42c62a8",
   "localized": {
-    "da/index.html": "72e0ef1cf00070ca9a146fd697d145bb91af32839287f6176208cb9c515fafca"
+    "da/index.html": "20430ece0952ce42511f8f7c7a2fd41ea851f1317691b20fdab2195073b8cbf9"
   },
   "guides": {
     "square-one/index.html": "61e0b96055adf2864ce040486fcbad2e01e9d7ab17ff02e2a134e80bf7169ecc",
@@ -25,8 +25,8 @@
     "da/one-sip/index.html": "1c2db8e83a852802124c8473bf75b459b2ea946e502ef106b5f1790ffcebfddf",
     "small-lever/index.html": "92fedd569ac1bb94245104d455d4ea342b8daebdf20b052deb28169fe54da04e",
     "da/small-lever/index.html": "5114faba54659cf692e9587256406f1586f63a6ea920380bc6eff4e86c983b2f",
-    "blind-spot/index.html": "860a67e349dbdc9c2c1a3718e2c041efa0fefa85b0dc22c377a9ba415753013d",
-    "da/blind-spot/index.html": "65c03c53718af93e8a9be3321668f4a7fe52547824ca86973424abd6589136e9",
+    "blind-spot/index.html": "a5068a9bc6952cd7f80243c61d41a03aea916f5eaa033e3b437260e1b8f25523",
+    "da/blind-spot/index.html": "a788a65ab6e9e31e4c9daee00b5f1fd2e22972e8777f93ad4072bb2c4e0b993f",
     "safe-squares/index.html": "54e7c381465611e7bd4e45f2311f522e88b5631e4c52804bc198d71b4bf81413",
     "da/safe-squares/index.html": "52be7621b044873707505edf08bf8d183f6c71c6bb3167bef0d9d2a17a55e68e"
   },
@@ -35,9 +35,9 @@
     "da/privacy/index.html": "7fe5367a0115467a30b95cef631f496ec3c8c8adf00ce08235d615fcfceeb314"
   },
   "catalogues": {
-    "games/index.html": "b24eaa97aa72e09ba2cd04a979c481e5feaab8c54e8761dd140c19cb0e5503f3",
-    "da/games/index.html": "d84a0ce2b601b956e5994f8babccd5ff040b73563655b7482d7a8d111ae74abd",
-    "preview/games/index.html": "56f5616cb1cf2d9f83a16484efb9116cda56e75ef004fcf8b500466a7416827d"
+    "games/index.html": "ad849c1612e40011402df986a707f39fd65028f35620f433314aea07d5881dc2",
+    "da/games/index.html": "6c08a1051b5ffc45e8b91cb25c7c3b927a1e9b113bf68791d9a170da17144b11",
+    "preview/games/index.html": "b8322334dc02079f2b031f59408ffcea031c87d06988ef0e5e8b26eb50e2614d"
   },
   "brandAssets": {
     "assets/brand/sneakyhard-original.png": "e0e6498d6690f107d11442fab018cf0e29c2aeb26998c6c4a3252e583d99ea03"
@@ -52,7 +52,7 @@
     "assets/thumbnails/is.jpg": "6c8c24ea9f938194ca48ced87160349899e2aceaf8e599bc22d7a77e630d00f7",
     "assets/thumbnails/kryds.jpg": "c1ce4480c4e4830c2a4db801061621dcda42fb113ed98c74dac48b1cefdd72b2",
     "assets/thumbnails/post.jpg": "626782233abe632885fec45a71d335c77f9e1a4c1938697ebca5fd88d12f88ce",
-    "assets/thumbnails/light.jpg": "d8d5d2a902f00b023a9f072603ce08348cb223ef27ed3e0f68bfe25d0282b1c8",
+    "assets/thumbnails/light.jpg": "bb806fc9e26b7ffcb273ec327524630c757100337ef3e2d6d8de3db47e60f536",
     "assets/thumbnails/safe.jpg": "f6eab1db12b7ebe6c8e4e2e6122c37346f098bc92631bed90df6032b7f2b404f",
     "assets/social/home-en.jpg": "d3bb382a9e154592f006ffbd969d3431427f5487bbdb1f5f00ed078e2c6663a8",
     "assets/social/home-da.jpg": "0c07c953796f20aeb8d04f472e2407cfa78ec0dc147d874d006ee9e2df667d60",
@@ -74,8 +74,8 @@
     "assets/social/sip-da.jpg": "22ae8e581566391645a6010c793337683a4b9fd67b2f578486402a120ad7b18a",
     "assets/social/lever-en.jpg": "f39e2f435ccb205e08c149976f3b72a20742dfa3106f16c63ebee1ea7412d8f8",
     "assets/social/lever-da.jpg": "5521bc6198cb27684afe323e0f0a6004651b5858b6f0e7d1ccf884897429b693",
-    "assets/social/light-en.jpg": "b3fdfb296f2639641e226c3dbbd85a616331d155b05b677ae346a6204d7edfeb",
-    "assets/social/light-da.jpg": "8a720136b9fd0bdfa9b3ee81c1cbb9ff2dfab415cebe2bf339b663f67781e7cf",
+    "assets/social/light-en.jpg": "f27546ec92009cf7be09c2361ec97dd46ba621b0a55eae96b19eae58ec42f3db",
+    "assets/social/light-da.jpg": "d0062bb39de6a7072b06086a032fb8a595c2c6f1cbb04182f2b62b74d76f5f99",
     "assets/social/safe-en.jpg": "9be09aa7885f5da6cb905fc7a48eb127540274b5310ef68076176dc9de49691b",
     "assets/social/safe-da.jpg": "bd69dff6a9aa10e243538e5c0f3cf1a7099e45efb0a5bca8e6925647f904e4b9"
   }
