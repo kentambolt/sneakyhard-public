@@ -1,10 +1,10 @@
 {
   "format": 1,
   "games": 11,
-  "levels": 114,
-  "htmlSha256": "51a32b3fd5c3891b50159a7ca76c07c1d1de6d0fccd50bc5f6848944c42c62a8",
+  "levels": 131,
+  "htmlSha256": "fc769cdcbccbd655fdc7f6b4970f0a3d4af6900aedb4f0868494940770ff9761",
   "localized": {
-    "da/index.html": "20430ece0952ce42511f8f7c7a2fd41ea851f1317691b20fdab2195073b8cbf9"
+    "da/index.html": "7e845f724edeb1245bec7d259fd6fee89e88f58768995f57da0002ef23be4bbc"
   },
   "guides": {
     "square-one/index.html": "61e0b96055adf2864ce040486fcbad2e01e9d7ab17ff02e2a134e80bf7169ecc",
@@ -27,17 +27,17 @@
     "da/small-lever/index.html": "5114faba54659cf692e9587256406f1586f63a6ea920380bc6eff4e86c983b2f",
     "blind-spot/index.html": "a5068a9bc6952cd7f80243c61d41a03aea916f5eaa033e3b437260e1b8f25523",
     "da/blind-spot/index.html": "a788a65ab6e9e31e4c9daee00b5f1fd2e22972e8777f93ad4072bb2c4e0b993f",
-    "safe-squares/index.html": "54e7c381465611e7bd4e45f2311f522e88b5631e4c52804bc198d71b4bf81413",
-    "da/safe-squares/index.html": "52be7621b044873707505edf08bf8d183f6c71c6bb3167bef0d9d2a17a55e68e"
+    "safe-squares/index.html": "7c929ade37daa5083365f1067132a825ddde38bcbe4cf590203952faf8f3ddd1",
+    "da/safe-squares/index.html": "10a75ef4cd33230cb8bd161c4b41c798c81c5c2157ecf0bfb8bc20898a7c46d2"
   },
   "privacy": {
     "privacy/index.html": "27ed0389ea768dadf346f9a6ef883a1f14980e5a53237a170ed3817262ca2048",
     "da/privacy/index.html": "7fe5367a0115467a30b95cef631f496ec3c8c8adf00ce08235d615fcfceeb314"
   },
   "catalogues": {
-    "games/index.html": "ad849c1612e40011402df986a707f39fd65028f35620f433314aea07d5881dc2",
-    "da/games/index.html": "6c08a1051b5ffc45e8b91cb25c7c3b927a1e9b113bf68791d9a170da17144b11",
-    "preview/games/index.html": "b8322334dc02079f2b031f59408ffcea031c87d06988ef0e5e8b26eb50e2614d"
+    "games/index.html": "8b77d90adcc5d72afc4302bb067206a89bff69521061e5e3bd08283cd37a7043",
+    "da/games/index.html": "f421462b6a2255845b9c1b2d85ea97d8a956ca079b3f5b8ce82b53f6adaa32e3",
+    "preview/games/index.html": "b1fd8e0fe362591f865fe3e190ee4ec83d00111acaf96815f35164ec9bfed518"
   },
   "brandAssets": {
     "assets/brand/sneakyhard-original.png": "e0e6498d6690f107d11442fab018cf0e29c2aeb26998c6c4a3252e583d99ea03"
