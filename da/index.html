@@ -2690,7 +2690,6 @@ body[data-home-view="catalogue"] .catalog-heading h1{font-size:clamp(26px,4vw,36
 .light-ray-core{stroke:#fffef0;stroke-width:.027;stroke-linecap:round}
 .light-endpoint{fill:#fffef2}
 .light-endpoint-halo{fill:#ffe875;opacity:.7}
-.light-wall-stop{stroke:#a26fbb;stroke-width:.045;stroke-linecap:round;opacity:.8}
 .lighting-mode .cell.cursor{outline:0}.lighting-mode .cell:focus-visible{outline:2px dashed #6751a3;outline-offset:-6px;border-radius:15%}
 #game:has(.lighting-mode) #puzzleClues{display:none}
 #game:has(.lighting-mode) #ruleMeter{display:block;font-size:14px;color:#7444b7}
@@ -5854,10 +5853,9 @@ const SIP_DESIGN_ASSETS={"bottle":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR
       add('polyline',{points,class:'light-ray-glow',filter:'url(#light-beam-glow)'});
       add('polyline',{points,class:'light-ray-warm',filter:'url(#light-beam-soft)'});
       add('polyline',{points,class:'light-ray-core'});
-      const[ex,ey]=path.points[path.points.length-1],[px,py]=path.points[path.points.length-2];
-      if(ex%1===.5&&ey%1===.5){point(ex,ey);const end=Math.floor(ey)*G.B.w+Math.floor(ex);
-        if(path.wall&&sc.lightCounts[end]===1){const dx=Math.sign(ex-px),dy=Math.sign(ey-py),sx=ex+dx*.46,sy=ey+dy*.46;
-          add('line',{x1:sx-dy*.13,y1:sy-dx*.13,x2:sx+dy*.13,y2:sy+dx*.13,class:'light-wall-stop'});}}
+      const[ex,ey]=path.points[path.points.length-1];
+      // A beam that ends at a wall shows only its end point (Kent, 1 December 2026: no stroke along the wall).
+      if(ex%1===.5&&ey%1===.5)point(ex,ey);
     }
     sc.lightCounts.forEach((count,c)=>{if(count>1&&!sc.lampMarks[c])point(c%G.B.w+.5,Math.floor(c/G.B.w)+.5);});
     // Draw every white hotspot last; a later beam must not paint over it.
