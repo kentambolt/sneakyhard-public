@@ -2,9 +2,9 @@
   "format": 1,
   "games": 11,
   "levels": 126,
-  "htmlSha256": "87c2954ad5f140f9824769b81d24b819cd0c6d66db1f3c9d3841fe9eda9020e6",
+  "htmlSha256": "321eb4d5c1c57bf6b539efb23d04990e20f0623a8a2d612fe8ace98ed75767b2",
   "localized": {
-    "da/index.html": "12172ec95a63b21943284bfcdf0528fc3c243d1db0f0d9898070bafb461260f5"
+    "da/index.html": "fb13519e44b0c532df174c937cdda511dde1a40058ef9a073444b56e59caca52"
   },
   "guides": {
     "square-one/index.html": "61e0b96055adf2864ce040486fcbad2e01e9d7ab17ff02e2a134e80bf7169ecc",
@@ -35,8 +35,8 @@
     "da/privacy/index.html": "7fe5367a0115467a30b95cef631f496ec3c8c8adf00ce08235d615fcfceeb314"
   },
   "catalogues": {
-    "games/index.html": "0b031d66c9b0e2087812af06c0fe318528b37e59c8c8500ca8b20d3300d90052",
-    "da/games/index.html": "0e473745f1cb123f6c0de65f0c0eaf4b8f243b9177a54eeb939f3c0909ea149c",
+    "games/index.html": "87c00d59768984f7bf3fa0f9fd371b268b7c6a3d55e3db2c361926fcd8eab646",
+    "da/games/index.html": "ae3e0d6b8a3f933223bc56c5540f07473658b83bb2ab4084a54082a1221d3bae",
     "preview/games/index.html": "5404c25a62be28b8f79db6f62c74c2aadefb441838c7083b0c2d0aee592309ee"
   },
   "brandAssets": {
