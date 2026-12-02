@@ -2,9 +2,9 @@
   "format": 1,
   "games": 11,
   "levels": 126,
-  "htmlSha256": "3bb49e56952df84d581e4325e6c9103f16d890c62f82f66cb8c5c4b2c8026651",
+  "htmlSha256": "aac12d99dd6e914dc62968ec4ea638a0f9dd6ea9fdcdffcb81f7edb310247345",
   "localized": {
-    "da/index.html": "3cff7280f026a75e3c0cd042a4db8f811a568fab64f16b3f2c0511d53a8a6c21"
+    "da/index.html": "b605066784520a312a7c93a80a59aec0a1d15e86431d38d916d4d8c94d3efc75"
   },
   "guides": {
     "square-one/index.html": "61e0b96055adf2864ce040486fcbad2e01e9d7ab17ff02e2a134e80bf7169ecc",
@@ -27,17 +27,17 @@
     "da/small-lever/index.html": "5114faba54659cf692e9587256406f1586f63a6ea920380bc6eff4e86c983b2f",
     "blind-spot/index.html": "a5068a9bc6952cd7f80243c61d41a03aea916f5eaa033e3b437260e1b8f25523",
     "da/blind-spot/index.html": "a788a65ab6e9e31e4c9daee00b5f1fd2e22972e8777f93ad4072bb2c4e0b993f",
-    "safe-squares/index.html": "16c72ac8e6fe150b5d1b5156962610b779e4e18187f821b2ef60427eef5b1682",
-    "da/safe-squares/index.html": "9db4ef5783ea0a5b1c31a48caa78fdf402126380f60a068b78562c9120a9dcdc"
+    "safe-squares/index.html": "25f3890d734465af8726c9331c5b49daf6874048f865bc2c7e95ef8bc80ad7a1",
+    "da/safe-squares/index.html": "578d5ba161be44bfd1b0b0b2795bafce3153ab30cd2da066065dda354b6c8f65"
   },
   "privacy": {
     "privacy/index.html": "27ed0389ea768dadf346f9a6ef883a1f14980e5a53237a170ed3817262ca2048",
     "da/privacy/index.html": "7fe5367a0115467a30b95cef631f496ec3c8c8adf00ce08235d615fcfceeb314"
   },
   "catalogues": {
-    "games/index.html": "1094539e63334996e3b03a960968022913202edba41c062d517a708d43a1f855",
-    "da/games/index.html": "f5a0a3addab2085acb4626d2b1169abcd8751fee0a6435a8df0771db156eff10",
-    "preview/games/index.html": "55134c803e7ac3ab5381743d607a1cdf96e59d8e3f31af7b6a18e3b8d61527ce"
+    "games/index.html": "de53b376100cb9ff2d8d9267e91692ee25c34c1f6637dafec6c91ec427010939",
+    "da/games/index.html": "e2765a79297e903ccd6b1f0cedcf306e24432c5bc862d0aa171f39d2428a1300",
+    "preview/games/index.html": "086a18850f8fae5ea24e54bd8fefa8079650a24de642737154d78457cd1a3c6f"
   },
   "brandAssets": {
     "assets/brand/sneakyhard-original.png": "e0e6498d6690f107d11442fab018cf0e29c2aeb26998c6c4a3252e583d99ea03"
@@ -53,7 +53,7 @@
     "assets/thumbnails/kryds.jpg": "c1ce4480c4e4830c2a4db801061621dcda42fb113ed98c74dac48b1cefdd72b2",
     "assets/thumbnails/post.jpg": "626782233abe632885fec45a71d335c77f9e1a4c1938697ebca5fd88d12f88ce",
     "assets/thumbnails/light.jpg": "bb806fc9e26b7ffcb273ec327524630c757100337ef3e2d6d8de3db47e60f536",
-    "assets/thumbnails/safe.jpg": "f6eab1db12b7ebe6c8e4e2e6122c37346f098bc92631bed90df6032b7f2b404f",
+    "assets/thumbnails/safe.jpg": "870fda47d380e056b55be0dd06b8a10c9ce5c146d21972877197306a89930fe4",
     "assets/social/home-en.jpg": "d3bb382a9e154592f006ffbd969d3431427f5487bbdb1f5f00ed078e2c6663a8",
     "assets/social/home-da.jpg": "0c07c953796f20aeb8d04f472e2407cfa78ec0dc147d874d006ee9e2df667d60",
     "assets/social/square-en.jpg": "ebd6eef00ac72ae51a0a674267f22a4d86439c755a96bfde4352ad1576256587",
@@ -76,7 +76,7 @@
     "assets/social/lever-da.jpg": "5521bc6198cb27684afe323e0f0a6004651b5858b6f0e7d1ccf884897429b693",
     "assets/social/light-en.jpg": "f27546ec92009cf7be09c2361ec97dd46ba621b0a55eae96b19eae58ec42f3db",
     "assets/social/light-da.jpg": "d0062bb39de6a7072b06086a032fb8a595c2c6f1cbb04182f2b62b74d76f5f99",
-    "assets/social/safe-en.jpg": "9be09aa7885f5da6cb905fc7a48eb127540274b5310ef68076176dc9de49691b",
-    "assets/social/safe-da.jpg": "bd69dff6a9aa10e243538e5c0f3cf1a7099e45efb0a5bca8e6925647f904e4b9"
+    "assets/social/safe-en.jpg": "975e8b0d33834f320e30a73bc9a2ea1275d7debde67913dbb1405df938820b9c",
+    "assets/social/safe-da.jpg": "b8f9ee52f823ff7d82bbd6c382b3595edaabd4a47187735eca1ec1d6c987eb3a"
   }
 }
