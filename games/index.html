@@ -3123,6 +3123,40 @@ html:has(#game.island:not([hidden])),body:has(#game.island:not([hidden])){backgr
 #game.borrow .board-wrap{display:flex;flex-direction:column;align-items:center;width:100%;gap:0}
 #game.borrow.prototype-auto-compact #gameActions #ruleMeter{display:none!important}
 #game.borrow .borrow-cue{flex:none;white-space:nowrap;margin:6px auto 4px}
+/* Face Forward: patterned backs, clear fronts and a stationary goal rail. */
+#game.face .side>div:first-child,#game.face .progress,#game.face .keys,#game.face #puzzleClues,#game.face #clues,#game.face.prototype-auto-compact #gameActions #ruleMeter{display:none!important}
+#game.face #status[data-routine="true"]{display:none!important}
+#game.face .face-mode{aspect-ratio:calc(var(--w) / 1.55);background:none;border:0;box-shadow:none;overflow:visible;max-width:620px;margin:36px 0 52px}
+#game.face .face-mode .cell::before,#game.face .face-mode .cell::after{display:none!important}
+#game.face .face-mode .cell.face-edge{border:0}
+#game.face .face-side,#game.face .face-number{display:none}
+.face-card{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;filter:drop-shadow(0 3px 1px #7f5a9c24)}
+:is(.face-card,.face-turn-card) .face-paper{fill:#fffdfd;stroke:#b8a3ce;stroke-width:1.6}
+:is(.face-card,.face-turn-card) .face-inset{fill:none;stroke:#d9cbe7;stroke-width:1.2}
+:is(.face-card,.face-turn-card) .face-pattern{fill:none;stroke:#b8a3ce;stroke-width:3}
+:is(.face-card,.face-turn-card) .face-value{fill:#7947cc;font:650 48px var(--sans);paint-order:stroke;stroke:#fffdfd;stroke-width:10px;stroke-linejoin:round}
+:is(.face-card,.face-turn-card)[data-front="true"] .face-paper{fill:#7947cc;stroke:#7947cc}
+:is(.face-card,.face-turn-card)[data-front="true"] .face-inset{stroke:#b89be3}
+:is(.face-card,.face-turn-card)[data-front="true"] .face-pattern{display:none}
+:is(.face-card,.face-turn-card)[data-front="true"] .face-value{fill:#fffdfd;stroke:none}
+#game.face .face-aim{bottom:-39px;height:30px;font-size:0;display:grid;place-items:center;overflow:visible}
+#game.face .face-aim::after{content:attr(data-goal);display:grid;place-items:center;width:22px;height:29px;border:1px solid #a48abd;border-radius:4px;background:#7947cc;color:#fffdfd;font:600 16px var(--sans);box-shadow:inset 0 0 0 3px #ffffff36;opacity:.5}
+#game.face .face-match .face-aim::after{opacity:1}
+#game.face .more-face-moving .face-card{visibility:hidden}
+#game.face .more-motion-layer .face-card{position:static;filter:none}
+#game.face .face-mode .cell:focus-visible{outline:2px solid #af4662;outline-offset:3px;border-radius:10px}
+#game.face .face-mode .ink{overflow:visible}
+#game.face .side{align-self:center}
+@media(max-width:600px){#game.face .face-mode{margin-top:42px;margin-bottom:58px}#game.face .side{width:100%;gap:8px}#game.face .face-mode .cell{min-width:0}}
+#game.face.compact .board-wrap{height:auto;aspect-ratio:auto;container-type:inline-size;display:block;padding:24px 0 54px;width:min(100%,620px);max-width:620px}
+#game.face.compact .face-mode{width:100%!important;height:auto!important;flex:none;margin:0;max-width:none}
+@media(max-width:600px){#game.face.compact .board-wrap{width:100%;height:auto;max-width:none;padding-top:24px}}
+#game.face .face-aim::after{opacity:1}
+#game.face .face-selected .face-aim::before{content:'';position:absolute;top:-8px;left:2%;right:2%;height:2px;background:#a48abd}
+#game.face #infoPanel{z-index:30}
+#game.face.compact .board.face-mode{aspect-ratio:calc(var(--w) / 1.55)!important;max-width:620px!important;margin:0 auto!important}
+
+.face-turn-card{overflow:visible;pointer-events:none}
 
 /* Cut-paper ribbon groups; whole objects use the same material on land and aboard. */
 #game.ferry{height:calc(100dvh - 44px);min-height:0;display:flex;flex-direction:column;gap:8px}
@@ -4083,6 +4117,7 @@ window.CompletionNotifications=CompletionDelivery.mount(window,[["light","m2"],[
   if(m=s.match(/^The current peg has (\d+) dots\. Its dot count changes after you leave\. Tap an exact highlighted landing, swipe, or use the arrow keys\.$/))return 'Den aktuelle knude har '+m[1]+' prikker. Antallet skifter, når du forlader den. Tryk på et præcist fremhævet mål, stryg eller brug piletasterne.';
   if(m=s.match(/^Swap layers · ([AB]) is upper$/))return 'Byt lag · '+m[1]+' er øverst';
   if(m=s.match(/^Matches: (\d+) \/ 9 · Upper card: ([AB])$/))return 'Match: '+m[1]+' / 9 · Øverste kort: '+m[2];
+  if(m=s.match(/^Position (\d+), card (\d+), (front|back) up, aim (\d+) front up\.(?: Tap to turn the first (\d+) cards\.| One-card flips are not allowed\.)$/))return `Plads ${m[1]}, kort ${m[2]}, ${m[3]==='front'?'forside':'bagside'} opad, mål ${m[4]} med forsiden opad. ${m[5]?'Tryk for at vende de første '+m[5]+' kort.':'Ét kort kan ikke vendes alene.'}`;
   if(m=s.match(/^([AB]) · (front|back) · (\d+)° clockwise · (upper|lower)(.*)$/))return m[1]+' · '+(m[2]==='front'?'forside':'bagside')+' · '+m[3]+'° med uret · '+(m[4]==='upper'?'øverst':'nederst')+translate(m[5],'da');
   if(m=s.match(/^(\d+) snacks? left\.(.*)$/))return m[1]+' snacks tilbage.'+(m[2]?' '+translate(m[2].trim(),'da'):'');
   if(m=s.match(/^Collected: (\d+) \/ (\d+) · Next: (cookie or milk|cookie|milk|flag)$/))return 'Samlet: '+m[1]+' / '+m[2]+' · Næste: '+({'cookie or milk':'cookie eller mælk',cookie:'cookie',milk:'mælk',flag:'flag'})[m[3]];
@@ -5355,6 +5390,7 @@ const LEVELS_SWAP = [
     window.scrollTo(0, homeScroll);
   }
   function openGame(id, li0, moves, fromHistory) {
+    cancelFaceUI();
     cancelBorrowUI();
     cancelGravityUI();
     cancelTradeDrag();
@@ -5684,7 +5720,7 @@ function tradeArrowIcon(el,arrows){
     });
     const cluePanel = $('clues');
     cluePanel.textContent = '';
-    cluePanel.hidden = !!G.gravityMode || !!G.tradeMode || (!G.chooseLie && !G.chooseItem);
+    cluePanel.hidden = !!G.faceMode || !!G.gravityMode || !!G.tradeMode || (!G.chooseLie && !G.chooseItem);
     cluePanel.classList.toggle('square-controls',!!G.polygonMode);
     cluePanel.classList.toggle('inventory', !!G.chooseItem);
     cluePanel.classList.toggle('borrow-controls',!!G.borrowMode);
@@ -6188,7 +6224,7 @@ const SIP_DESIGN_ASSETS={"bottle":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR
   function bindObjectTrayDrag(button,i){if(!['labels','spare','seat'].includes(game.id))return;button.addEventListener('pointerdown',e=>{if(e.button!==undefined&&e.button!==0||button.disabled||animTimer||button._mechanicControl?.hidden)return;button._objectPointerClick=false;objectDrag={model:G,button,i,pointerId:e.pointerId,x:e.clientX,y:e.clientY,moved:false};try{button.setPointerCapture(e.pointerId);}catch(_){}});}
   function moveObjectDrag(e){const d=objectDrag;if(!d||d.pointerId!==e.pointerId||d.model!==G)return;if(!d.moved&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<8)return;d.moved=true;e.preventDefault();if(!d.ghost){const frame=MechanicObjects.frame(game.id,game.levels[li],G.scene(),{placements:G.placements?.(),orientations:G.orientations?.(),options:G.options});let ghost=objectGhost;if(!ghost){ghost=objectGhost=document.createElement('div');ghost.id='objectDragGhost';document.body.appendChild(ghost);}ghost.className='object-drag-ghost';ghost.setAttribute('aria-hidden','true');ghost.hidden=false;PrototypeVisuals.mount(ghost,frame.controls[d.i].art);d.ghost=ghost;d.button._mechanicControl.style.setProperty('visibility','hidden');}d.ghost.style.setProperty('left',e.clientX+'px');d.ghost.style.setProperty('top',e.clientY+'px');const c=objectTarget(e);cells.forEach((el,n)=>el.classList.toggle('object-drop',n===c));}
   function finishObjectDrag(e){const d=objectDrag;if(!d||d.pointerId!==e.pointerId)return;moveObjectDrag(e);const c=d.moved&&d.model===G?objectTarget(e):-1;if(d.moved)d.button._objectPointerClick=true;cancelObjectDrag();if(c>=0){G.chooseItem(d.i);G.selectCell(c);board._objectPositions=null;hintMsg=null;update();}}
-  function cancelMotionUI(){cancelBorrowUI();cancelFerryUI();cancelGravityUI();cancelMoreUI();finishPivotGesture(null,true);cancelPivotAnimation();pivotPrevious=null;pivotStartFraction=0;cancelObjectDrag();clearObjectMotion();finishSipGesture(null,true);cancelDetailMotion();detailPrevious=null;}
+  function cancelMotionUI(){cancelFaceUI();cancelBorrowUI();cancelFerryUI();cancelGravityUI();cancelMoreUI();finishPivotGesture(null,true);cancelPivotAnimation();pivotPrevious=null;pivotStartFraction=0;cancelObjectDrag();clearObjectMotion();finishSipGesture(null,true);cancelDetailMotion();detailPrevious=null;}
   document.addEventListener('pointermove',e=>{movePivotGesture(e);moveObjectDrag(e);moveSipGesture(e);},{passive:false});
   document.addEventListener('pointerup',e=>{finishPivotGesture(e);finishObjectDrag(e);finishSipGesture(e);});
   document.addEventListener('pointercancel',e=>{finishPivotGesture(e,true);finishSipGesture(e,true);if(objectDrag?.pointerId===e.pointerId)cancelObjectDrag();});
@@ -6216,7 +6252,7 @@ const SIP_DESIGN_ASSETS={"bottle":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR
 
 // Prototype-only UI fragment. Snapshots contain current public state, never answers.
   let morePrevious=null,moreAnimation=null,moreGesture=null;
-  const MORE_IDS=new Set(['face','fold','inside','window','peg','grain','seam','outer','pack','halfway']);
+  const MORE_IDS=new Set(['fold','inside','window','peg','grain','seam','outer','pack','halfway']);
   function moreSvg(tag,attrs={},parent){const el=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const[k,v]of Object.entries(attrs))el.setAttribute(k,v);if(parent)parent.appendChild(el);return el;}
   // Lone Peg (Kent, 4 December 2026): the dragged peg is the board's own peg drawing (the same CSS art), lifted under the
   // pointer; its hole shows empty until the drop or cancel.
@@ -6657,6 +6693,7 @@ const SIP_DESIGN_ASSETS={"bottle":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR
     }
     if(G.borrowMode)paintBorrow();else $('borrowCue').hidden=true;
     if(game.prototype)paintMoreMotion(sc);
+    if(G.faceMode)paintFaceUI();
     const rb = $('restart');
     const completed = won && !revealed;
     // Kent, 6 December 2026: the board must not jump when a level is solved. The board keeps the exact size and
@@ -6699,6 +6736,83 @@ const SIP_DESIGN_ASSETS={"bottle":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR
     if (strict && (Math.abs(fx - x - 0.5) > 0.36 || Math.abs(fy - y - 0.5) > 0.36)) return -1;
     return y * lv.w + x;
   }
+// FACE-UI-BEGIN
+// Physical card faces, fixed goal rail and reversible prefix-turn preview.
+let faceArtSerial=0;
+let faceDraft=null,facePrevious=null,faceRelease=null;
+function faceCard(parent,value){
+  const art=moreSvg('svg',{viewBox:'0 0 100 150',preserveAspectRatio:'none',class:'face-card','aria-hidden':'true'},parent);
+  const paper=moreSvg('rect',{x:5,y:5,width:90,height:138,rx:11,class:'face-paper'},art);
+  const clip='face-pattern-'+(++faceArtSerial),defs=moreSvg('defs',{},art),clipping=moreSvg('clipPath',{id:clip},defs);moreSvg('rect',{x:12,y:12,width:76,height:120,rx:7},clipping);
+  const back=moreSvg('path',{d:Array.from({length:24},(_,i)=>`M${10+i*8} 8l-75 135`).join(' '),class:'face-pattern','clip-path':'url(#'+clip+')'},art);
+  moreSvg('rect',{x:13,y:14,width:74,height:118,rx:6,class:'face-inset'},art);
+  const label=moreSvg('text',{x:50,y:80,'text-anchor':'middle','dominant-baseline':'central',class:'face-value'},art);label.textContent=Math.abs(value);
+  art._paper=paper;art._back=back;art._value=label;faceCardSide(art,value>0);return art;
+}
+function faceCardSide(art,front){art.setAttribute('data-front',String(front));}
+function faceTurnLayer(before,k){
+  const layer=moreLayer(),cards=before.slice(0,k).map((value,i)=>{
+    const group=moreSvg('g',{},layer),art=faceCard(group,value);art.setAttribute('class','face-turn-card');art.setAttribute('x',-.46);art.setAttribute('y',.02);art.setAttribute('width',.92);art.setAttribute('height',.94);
+    cells[i].classList.add('more-face-moving');return{group,art,value};
+  });
+  return{draw(t){cards.forEach((card,i)=>{const pose=GameMotion.prefixPose(i,k,t);card.group.setAttribute('transform',`translate(${pose.x} 0) scale(${pose.width} 1)`);faceCardSide(card.art,(card.value>0)!==pose.back);});},clear(){layer.textContent='';for(const c of cells)c.classList.remove('more-face-moving');}};
+}
+function paintFaceUI(){
+  if(!G.faceMode){facePrevious=null;return;}
+  const positions=G.positions();
+  cells.forEach((cell,i)=>{
+    if(!cell._faceArt)cell._faceArt=faceCard(cell,positions[i]);
+    cell._faceArt._value.textContent=Math.abs(positions[i]);faceCardSide(cell._faceArt,positions[i]>0);
+    cell.children[2].setAttribute('data-goal',String(i+1));
+    for(let j=0;j<3;j++)cell.children[j].setAttribute('aria-hidden','true');
+  });
+  if(faceDraft?.model===G)return;
+  const before=facePrevious?.model===G?facePrevious.positions:null;
+  facePrevious={model:G,positions:positions.slice()};
+  if(!before||before.every((v,i)=>v===positions[i]))return;
+  const release=faceRelease;faceRelease=null;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  stopMoreAnimation();const k=before.reduce((n,v,i)=>v!==positions[i]?i+1:n,0),layer=faceTurnLayer(before,k),from=release?.model===G?release.t:0;
+  runMoreAnimation(t=>layer.draw(from+(1-from)*t),()=>layer.clear(),220);
+}
+function cancelFaceUI(){
+  const d=faceDraft;faceDraft=null;faceRelease=null;
+  if(d){d.layer?.clear();try{board.releasePointerCapture?.(d.pointerId);}catch(_){} }
+  if(G?.faceMode){stopMoreAnimation();cells.forEach((c,i)=>{c.classList.toggle('face-selected',i<G.previewPrefix());c.classList.toggle('face-edge',i===G.previewPrefix()-1);});}
+}
+function beginFaceGesture(e){
+  if(faceDraft||G.won()||animTimer||e.isPrimary===false||e.button!==undefined&&e.button!==0)return;
+  const c=cellAt(e,false);if(!G.isInteractiveCell(c))return;
+  stopMoreAnimation();cells.forEach((el,i)=>{el.classList.toggle('face-selected',i<=c);el.classList.toggle('face-edge',i===c);});faceDraft={model:G,k:c+1,before:G.positions(),pointerId:e.pointerId,x:e.clientX,y:e.clientY,moved:false,t:0,peak:0,sign:0,layer:null};down=null;
+  try{board.setPointerCapture(e.pointerId);}catch(_){}
+}
+function moveFaceGesture(e){
+  const d=faceDraft;if(!d||d.model!==G||e.pointerId!==d.pointerId)return;
+  const dx=e.clientX-d.x,dy=e.clientY-d.y;
+  if(!d.moved&&Math.hypot(dx,dy)<7)return;
+  if(!d.moved){d.moved=true;d.sign=Math.abs(dy)>Math.abs(dx)?Math.sign(dy):0;}
+  if(!d.sign)return;e.preventDefault();const along=dy*d.sign;d.peak=Math.max(d.peak,along);
+  d.t=Math.min(Math.max(0,Math.min(1,(along-7)/70)),Math.max(0,1-Math.max(0,d.peak-along-5)/25));
+  if(!d.layer)d.layer=faceTurnLayer(d.before,d.k);d.layer.draw(d.t);
+}
+function finishFaceGesture(e,cancel=false){
+  const d=faceDraft;if(!d||e&&e.pointerId!==d.pointerId)return;
+  if(e&&!cancel)moveFaceGesture(e);
+  const r=board.getBoundingClientRect(),inside=e&&e.clientX>=r.left&&e.clientX<=r.left+r.width&&e.clientY>=r.top-90&&e.clientY<=r.top+r.height+90;
+  const valid=!cancel&&d.model===G&&inside&&(!d.moved||d.t>=.25),t=d.t;
+  cancelFaceUI();
+  if(valid){faceRelease={model:G,t:d.moved?t:0};G.action(d.k);hintMsg=null;update();}
+}
+document.addEventListener('pointermove',moveFaceGesture,{passive:false});
+document.addEventListener('pointerup',e=>finishFaceGesture(e));
+document.addEventListener('pointercancel',e=>finishFaceGesture(e,true));
+board.addEventListener('lostpointercapture',e=>{if(faceDraft?.pointerId===e.pointerId)cancelFaceUI();});
+window.addEventListener('blur',cancelFaceUI);window.addEventListener('resize',cancelFaceUI);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelFaceUI();});
+document.addEventListener('keydown',()=>{if(faceDraft)cancelFaceUI();});
+for(const id of ['back','info','undo','restart','leverLevel'])$(id).addEventListener('click',cancelFaceUI);
+
+// FACE-UI-END
 // BORROW-UI-BEGIN
 // A digit has one physical location. Draft dragging never changes the model.
 let borrowDrag=null;
@@ -7025,6 +7139,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelTrade
     if(G.tradeMode){beginTradeDrag(e);return;}
     if(G.gravityMode){beginGravityGesture(e);return;}
     if(G.borrowMode){beginBorrowBoard(e);return;}
+    if(G.faceMode){beginFaceGesture(e);return;}
     if(G.pivotMode&&beginPivotGesture(e))return;
     if(G.sipMode&&beginSipGesture(e))return;
     if(game.prototype&&beginMoreGesture(e))return;
