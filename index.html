@@ -3056,7 +3056,7 @@ html:has(#game.island:not([hidden])),body:has(#game.island:not([hidden])){backgr
 #game.island{height:calc(100dvh - 44px);min-height:0;display:flex;flex-direction:column;gap:8px;--island-water:#d9eef5}
 #game.island>.play{display:flex;flex:1;min-height:0;flex-direction:column;gap:8px}
 #game.island .board-wrap{display:flex;flex:1;min-height:0;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%;max-width:none;height:auto;aspect-ratio:auto;container-type:size}
-#game.island .board{flex:none;width:min(440px,100cqw,calc(100cqh - 48px));height:auto;aspect-ratio:1;border-radius:0;background:none;gap:0}
+#game.island .board{flex:none;width:min(440px,calc(var(--w)*96px),100cqw,calc((100cqh - 48px)*var(--w)/var(--h)))!important;height:auto;aspect-ratio:var(--w)/var(--h);border-radius:0;background:none;gap:0}
 #game.island .side{display:block;flex:none;width:100%;max-width:440px;margin:0 auto;padding:0;border:0;background:none!important;box-shadow:none}
 #game.island .side>:not(.actions),#game.island #ruleMeter{display:none!important}
 #game.island.prototype-auto-compact #ruleMeter:not(.move-tally-meter){display:none!important}
@@ -3079,10 +3079,15 @@ html:has(#game.island:not([hidden])),body:has(#game.island:not([hidden])){backgr
 .island-mode .cell.cursor::after{display:none}
 .island-mode:focus-visible .cell.cursor{outline:2px solid var(--ink);outline-offset:-4px;z-index:3}
 .island-mode .cell:focus-visible{outline:2px solid var(--ink);outline-offset:-4px;z-index:3}
+.island-mode .cell.island-block::before,.island-mode .cell.island-split::before{outline:2px dashed var(--danger);outline-offset:-5px}
+/* No edge clues: centre the actual land area, not the invisible clue margin. */
+#game.island .board.island-no-clues{transform:translateX(calc(50%/var(--w)));width:min(440px,calc(var(--w)*96px),calc(100cqw*var(--w)/(var(--w) + 1)),calc((100cqh - 48px)*var(--w)/var(--h)))!important}
+#game.island:has(.island-no-clues) #islandQuota{padding-right:0;min-width:28px}
 @media(max-width:780px){#game.island{height:calc(100dvh - 44px)}.app:has(#game.island:not([hidden])){padding:10px 16px 24px}}
 @media(min-width:500px) and (max-height:500px){#game.island{height:calc(100dvh - 20px)}#game.island>.play{flex-direction:row}#game.island .side{width:220px;flex:0 0 220px}#game.island .board{width:min(100cqw,calc(100cqh - 40px))!important;height:auto!important}#game.island .board-wrap{height:auto;align-self:stretch}#game.island.is-solved{--completion-reserve:70px}#game.island.is-solved .board-wrap{--solved-note:40px}}
-@media(min-width:500px) and (max-height:500px){#game.island .board-wrap{flex-direction:row;gap:12px}#game.island .board{width:min(calc(100cqw - 100px),100cqh)!important}#game.island #islandQuota{width:88px;padding:0;max-width:88px}#game.island #islandQuota svg{width:88px;max-width:88px;height:auto}#game.island.is-solved .board-wrap{--solved-note:0px}}
+@media(min-width:500px) and (max-height:500px){#game.island .board-wrap{flex-direction:row;gap:12px}#game.island .board{width:min(calc(100cqw - 100px),calc(100cqh*var(--w)/var(--h)),calc(var(--w)*96px))!important}#game.island #islandQuota{width:88px;padding:0;max-width:88px}#game.island #islandQuota svg{width:88px;max-width:88px;height:auto}#game.island.is-solved .board-wrap{--solved-note:0px}}
 @media(min-width:500px) and (max-height:500px){.app:has(#game.island:not([hidden])){padding:8px 16px 12px}}
+@media(min-width:500px) and (max-height:500px){#game.island .board.island-no-clues{width:min(calc((100cqw - 100px)*var(--w)/(var(--w) + 1)),calc(100cqh*var(--w)/var(--h)),calc(var(--w)*96px))!important}}
 /* One Borrow: a subtraction table with eight movable digit tiles. */
 #game.borrow .side>div:first-child,#game.borrow .progress,#game.borrow .keys,#game.borrow #puzzleClues,#game.borrow #ruleMeter{display:none!important}
 #game.borrow #status[data-routine="true"]{display:none!important}
@@ -5591,6 +5596,7 @@ function tradeArrowIcon(el,arrows){
     board.classList.toggle('remainder-mode', !!G.remainderMode);board.classList.toggle('safe-mode', !!G.safeMode);
     board.classList.toggle('pull-mode', !!G.pullMode);board.classList.toggle('pull-dense',!!G.pullMode&&lv.w>=6);
     board.classList.toggle('island-mode', !!G.islandMode);
+    board.classList.toggle('island-no-clues',!!G.islandMode&&game.levels[li].clues.length===0);
     board.classList.toggle('peg-mode', !!G.pegMode);
     board.classList.toggle('split-mode', !!G.splitMode);
     board.classList.toggle('grain-mode', !!G.grainMode);
@@ -5994,6 +6000,8 @@ function tradeArrowIcon(el,arrows){
     update();
   }
   function restart() {
+    autoCheckWon=null;
+
     cancelFerryUI();
     cancelGravityUI();
     cancelTradeDrag();
@@ -6352,7 +6360,9 @@ const SIP_DESIGN_ASSETS={"bottle":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR
   let autoCheckWon=null;
   function unpackAll(model){const out=[];for(let guard=0;guard<64&&!model.won();guard++){let done=false;for(let i=0;i<64&&!done;i++)if(model.remove(i)){out.push(i);done=true;}if(!done)break;}return out;}
   function autoCheckAnswer(){
-    if(!G||!G.checkAnswer||G.autoCheck||animTimer||G.won()||!G.canCheck()||!G.serialize)return;
+    if(!G||!G.checkAnswer||G.autoCheck||animTimer||G.won()||!G.serialize)return;
+    if(autoCheckWon&&autoCheckWon.model===G&&autoCheckWon.key!==G.serialize())autoCheckWon=null;
+    if(!G.canCheck())return;
     if(G.phase&&G.phase()!=='pack')return;
     const key=G.serialize();if(autoCheckWon&&autoCheckWon.model===G&&autoCheckWon.key===key)return;autoCheckWon=null;
     let trial,removals=null;try{trial=game.make(game.levels[li]);trial.restore(key);if(!trial.canCheck())return;trial.checkAnswer();if(trial.phase&&trial.remove)removals=unpackAll(trial);for(let i=0;i<100000&&trial.playing&&trial.playing();i++)trial.tick();}catch(_){return;}
