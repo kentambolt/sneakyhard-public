@@ -3025,6 +3025,38 @@ body[data-home-view="catalogue"] #home .landing-card{z-index:20}
  #game.gravity .board-wrap{width:min(45vw,calc(100dvh - 130px))}
  #game.gravity .side{width:230px}
 }
+/* Quiet Island: Brikpladser, selected by Kent. Only the coast separates land. */
+html:has(#game.island:not([hidden])),body:has(#game.island:not([hidden])){background:#fff}
+#game.island{height:calc(100dvh - 44px);min-height:0;display:flex;flex-direction:column;gap:8px;--island-water:#d9eef5}
+#game.island>.play{display:flex;flex:1;min-height:0;flex-direction:column;gap:8px}
+#game.island .board-wrap{display:flex;flex:1;min-height:0;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%;max-width:none;height:auto;aspect-ratio:auto;container-type:size}
+#game.island .board{flex:none;width:min(440px,100cqw,calc(100cqh - 48px));height:auto;aspect-ratio:1;border-radius:0;background:none;gap:0}
+#game.island .side{display:block;flex:none;width:100%;max-width:440px;margin:0 auto;padding:0;border:0;background:none!important;box-shadow:none}
+#game.island .side>:not(.actions),#game.island #ruleMeter{display:none!important}
+#game.island.prototype-auto-compact #ruleMeter:not(.move-tally-meter){display:none!important}
+#game.island .actions{display:flex;justify-content:center;gap:10px;margin:0}
+#game.island .actions .btn{flex:1;max-width:210px;min-height:44px}
+#game.island .status{flex-basis:100%;height:24px;min-height:24px;margin:0;font:500 13px/24px var(--sans);text-align:center}
+#game.island .status[data-routine=true]{visibility:hidden}
+#islandQuota{flex:none;height:26px;max-width:100%;display:flex;justify-content:center;align-items:center;padding-right:min(88px,20%)}
+#islandQuota[hidden]{display:none}
+#islandQuota svg{display:block;height:26px;max-width:260px;width:auto}
+.island-mode .cell.tile{gap:0;min-width:0;min-height:0}
+.island-mode .cell.tile::before{inset:0;border-radius:0;transform:none;transition:none;box-shadow:none;background:none!important}
+.island-mode .cell.island-water::before{background:var(--island-water)!important;box-shadow:inset 0 0 0 .5px #fff}
+.island-mode .cell.island-painted::before{background:var(--ink)!important;border:solid var(--accent-purple-light);border-width:var(--island-shore-0,0) var(--island-shore-1,0) var(--island-shore-2,0) var(--island-shore-3,0)}
+#game.island .cell.island-clue::before,#game.island .cell.island-legend::before{background:none!important;box-shadow:none!important;border:0}
+.island-mode .island-sub,.island-mode .island-detail{display:none}
+.island-mode .island-main{display:block;max-width:94%;line-height:0}
+.island-mode .island-main svg{display:block;width:100%;height:28px;max-width:100%}
+.island-mode .island-match::after{content:'';position:absolute;right:4%;top:10%;width:4px;height:7px;border:solid var(--good);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);pointer-events:none}
+.island-mode .cell.cursor::after{display:none}
+.island-mode:focus-visible .cell.cursor{outline:2px solid var(--ink);outline-offset:-4px;z-index:3}
+.island-mode .cell:focus-visible{outline:2px solid var(--ink);outline-offset:-4px;z-index:3}
+@media(max-width:780px){#game.island{height:calc(100dvh - 44px)}.app:has(#game.island:not([hidden])){padding:10px 16px 24px}}
+@media(min-width:500px) and (max-height:500px){#game.island{height:calc(100dvh - 20px)}#game.island>.play{flex-direction:row}#game.island .side{width:220px;flex:0 0 220px}#game.island .board{width:min(100cqw,calc(100cqh - 40px))!important;height:auto!important}#game.island .board-wrap{height:auto;align-self:stretch}#game.island.is-solved{--completion-reserve:70px}#game.island.is-solved .board-wrap{--solved-note:40px}}
+@media(min-width:500px) and (max-height:500px){#game.island .board-wrap{flex-direction:row;gap:12px}#game.island .board{width:min(calc(100cqw - 100px),100cqh)!important}#game.island #islandQuota{width:88px;padding:0;max-width:88px}#game.island #islandQuota svg{width:88px;max-width:88px;height:auto}#game.island.is-solved .board-wrap{--solved-note:0px}}
+@media(min-width:500px) and (max-height:500px){.app:has(#game.island:not([hidden])){padding:8px 16px 12px}}
 
 /* LIGHT-THEME-END */
 .guide-title{margin:22px 0 6px;font-size:18px}.guide-links{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0;padding:0;list-style:none}.guide-links a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--border-subtle);border-radius:999px;color:var(--text-primary);font-weight:600;text-decoration:none}.guide-links a:hover{border-color:var(--border-strong);background:var(--bg-card-hover)}.guide-links a:focus-visible{outline:2px solid var(--accent-coral);outline-offset:2px}
@@ -3162,6 +3194,7 @@ body[data-home-view="catalogue"] #home .landing-card{z-index:20}
 
     <section class="play">
       <div class="board-wrap">
+        <div id="islandQuota" class="island-quota" role="img" hidden></div>
         <div class="lever-readings" id="leverReadings" aria-live="polite" hidden><div><span><span data-original-text="Left weight">Venstre vægt</span></span><strong id="leverLeft"></strong></div><div><span><span data-original-text="Right weight">Højre vægt</span></span><strong id="leverRight"></strong></div></div>
         <div id="witnessTop" class="witness-top" hidden><span data-original-text="▲ TOP · your view">▲ Top · your view</span></div>
         <div class="board" id="board" tabindex="0" aria-label="Spillebræt. Brug piletasterne til at flytte." data-i18n-aria-label="Game board. Use the arrow keys to move."></div>
@@ -6237,6 +6270,8 @@ const SIP_DESIGN_ASSETS={"bottle":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR
     const board = $('board');
     const won = G.won();
     const sc=G.scene();
+    $('islandQuota').hidden=!sc.islandQuota;
+    if(sc.islandQuota){PrototypeVisuals.mount($('islandQuota'),QuietIsland.quotaArt(sc.islandQuota.target,sc.islandQuota.current));const label=`Island quota: ${sc.islandQuota.current} of ${sc.islandQuota.target} land cells painted.`;$('islandQuota').setAttribute('aria-label',label);$('islandQuota').setAttribute('data-i18n-aria-label',label);}
     if(G.polygonMode){ink.squareSnap.setAttribute('d',sc.snap?'M '+sc.snap.vertices.map(v=>v.join(' ')).join(' L ')+' Z':'');ink.squareSnap.setAttribute('class','square-snap-outline'+(sc.snap?.conflict?' conflict':''));sc.polygons.forEach((p,i)=>{const el=ink.polygons[i];el.setAttribute('d',p.vertices.length?'M '+p.vertices.map(v=>v.join(' ')).join(' L ')+' Z':'');el.setAttribute('fill',p.colour);el.setAttribute('class','square-piece'+(p.selected?' selected':'')+(p.conflict?' conflict':''));});[...$('clues').children].forEach((btn,i)=>{const p=G.preview(i);btn._squareArt.setAttribute('viewBox','-.2 -.2 '+(p.w+.4)+' '+(p.h+.4));btn._squarePath.setAttribute('d',p.path);btn._squarePath.setAttribute('fill',p.colour);btn.hidden=G.trayHidden?G.trayHidden(i):G.poses()[i].x!==null;if(G.optionLabels&&btn._optionName)btn._optionName.textContent=G.optionLabels()[i];});$('rotatePiece').disabled=G.won();$('flipPiece').disabled=G.won();$('flipPiece').hidden=!!G.noFlip;$('liftPiece').disabled=!G.canLift();}
     board.classList.toggle('pivot-symbols',pivotSymbols);$('pivotSymbols').setAttribute('aria-pressed',String(pivotSymbols));
     $('cubePanel').hidden=!sc.cubeFaces;
@@ -6357,7 +6392,7 @@ const SIP_DESIGN_ASSETS={"bottle":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR
       if(sc.grainCells && sc.grainCells[c]){const t=sc.grainCells[c];cells[c].children[0].textContent=t.main;cells[c].children[1].textContent=t.sub;for(const flag of ['header','amount','time','touch','selected'])cells[c].classList.toggle('grain-'+flag,!!t[flag]);cells[c].setAttribute('aria-label',t.aria);if(t.touch){cells[c].setAttribute('aria-pressed',String(t.selected));cells[c].setAttribute('aria-disabled',String(t.disabled));}}
       if(sc.splitCells && sc.splitCells[c]){const t=sc.splitCells[c];cells[c].children[0].textContent=t.tag;cells[c].children[1].textContent=t.main;cells[c].children[2].textContent=t.sub;for(const flag of ['mirror','prism','source','lit'])cells[c].classList.toggle('split-'+flag,!!t[flag]);cells[c].setAttribute('aria-label',t.aria);if(G.isInteractiveCell(c))cells[c].setAttribute('aria-disabled',String(G.optionDisabled()));}
       if(sc.pegCells && sc.pegCells[c]){const t=sc.pegCells[c];cells[c].children[0].textContent=t.main;cells[c].children[1].textContent=t.sub;cells[c].children[2].textContent=t.detail;for(const flag of ['peg','goal','destination','selected','home'])cells[c].classList.toggle('peg-'+flag,!!t[flag]);cells[c].setAttribute('aria-label',t.aria);cells[c].setAttribute('aria-pressed',String(t.selected));cells[c].classList.toggle('cursor',sc.cursor===c);}
-      if(sc.islandCells){const t=sc.islandCells[c];cells[c].children[0].textContent=t.main;cells[c].children[1].textContent=t.sub;cells[c].children[2].textContent=t.detail;for(const flag of ['painted','water','clue','unclued','match','failed','block','split','legend'])cells[c].classList.toggle('island-'+flag,!!t[flag]);cells[c].setAttribute('aria-label',t.aria);if(G.isInteractiveCell(c))cells[c].setAttribute('aria-pressed',String(t.painted));}
+      if(sc.islandCells){const t=sc.islandCells[c];cells[c].children[0].textContent=t.main;cells[c].children[1].textContent=t.sub;cells[c].children[2].textContent=t.detail;for(const flag of ['painted','water','clue','unclued','match','failed','block','split','legend'])cells[c].classList.toggle('island-'+flag,!!t[flag]);if(t.clue&&t.target!==null){PrototypeVisuals.mount(cells[c].children[0],QuietIsland.quotaArt(t.target,t.current));cells[c].children[0].style.setProperty('width',t.target===0?'28px':Math.max(t.target,t.current)*14+4+'px');}if(t.shore)t.shore.forEach((v,i)=>cells[c].style.setProperty('--island-shore-'+i,v?'2px':'0px'));cells[c].setAttribute('aria-label',t.aria);cells[c].setAttribute('data-i18n-aria-label',t.aria);if(G.isInteractiveCell(c))cells[c].setAttribute('aria-pressed',String(t.painted));}
       if(sc.pullCells && sc.pullCells[c]){const t=sc.pullCells[c];cells[c].children[0].textContent=t.mark;cells[c].children[1].textContent=t.sub;for(const flag of ['crate','goal','home','player','canWalk'])cells[c].classList.toggle('pull-'+flag,!!t[flag]);cells[c].setAttribute('aria-label',t.aria);}
       if(sc.safeCells){const t=sc.safeCells[c],el=cells[c],holder=el._safePiece;el.classList.toggle('safe-dark',t.dark);el.classList.toggle('safe-wall',!!t.wall);el.classList.toggle('safe-occupied',!!t.piece);el.classList.toggle('safe-conflict',t.conflict);if(holder&&holder._piece!==t.piece){holder._piece=t.piece;holder.innerHTML=t.piece?SafeSquares.pieceSvg(t.piece):'';}el.setAttribute('aria-label',t.aria);}
       if(sc.remainderCells){const t=sc.remainderCells[c];cells[c].children[0].textContent=t.main;cells[c].children[1].textContent=t.sub;cells[c].children[2].textContent=t.detail;for(const flag of ['slot','clue','legend','match','failed'])cells[c].classList.toggle('remainder-'+flag,!!t[flag]);cells[c].setAttribute('aria-label',t.aria);}
