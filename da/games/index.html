@@ -2994,6 +2994,38 @@ body[data-home-view="catalogue"] #home .landing-card{z-index:20}
 .pivot-ring-mode .pivot-ball.pivot-ball-free{width:calc(var(--pivot-node-width,15.333%) * .44)}
 #game.pivot #keys{display:none!important}
 
+/* Gravity Pair: Kent chose “Glasur og indlæg”, 6 December 2026. */
+#game.gravity .gravity-mode{box-sizing:border-box;border:12px solid var(--hole);border-radius:18px;background:var(--hole);box-shadow:inset 0 3px 9px #6d438220}
+#game.gravity .gravity-mode .cell.tile::before{inset:0;border-radius:0;background:var(--tile);border:.5px solid #d5c8e250;box-shadow:none;transform:none;transition:none}
+#game.gravity .gravity-mode .cell.hole::before{inset:0;border:0;border-radius:0;background:var(--hole)}
+#game.gravity .gravity-mark,#game.gravity .gravity-mode .ink polyline,#game.gravity #ruleMeter{display:none!important}
+#game.gravity .gravity-mode .ink .goal{fill:none;stroke:none;filter:none;stroke-dasharray:none;opacity:1}
+#game.gravity .gravity-mode .ink .goal circle{stroke-dasharray:none;opacity:1}
+#game.gravity .gravity-mode .ink .gravity-inlay-fill{fill:#dfd3ed;stroke:#8d64c7;stroke-width:.03}
+#game.gravity .gravity-mode .ink .gravity-inlay-inner{fill:none;stroke:#faf7fb;stroke-width:.01}
+#game.gravity .gravity-mode .ink .piece{fill:none;stroke:none;filter:none}
+#game.gravity .gravity-mode .ink .gravity-ball-shadow{fill:#69438a35;stroke:none;filter:url(#gravity-shadow)}
+#game.gravity .gravity-mode .ink .gravity-glaze-ball{fill:url(#gravity-glaze);stroke:none}
+#game.gravity .gravity-mode .ink .gravity-ball-texture circle{fill:#6235a866;stroke:none}
+#game.gravity .gravity-mode .ink .gravity-ball-shine{fill:url(#gravity-shine);stroke:none}
+#game.gravity .clues.gravity-controls{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#game.gravity .clues.gravity-controls .clue{min-height:48px;border-radius:12px}
+#game.gravity .gravity-direction-icon{width:24px;height:24px}
+#game.gravity .gravity-direction-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#game.gravity .side{background:none!important;border:0;box-shadow:none;padding:0}
+#game.gravity .board-wrap{align-self:center}
+@media(max-width:780px){
+ #game.gravity{display:flex;flex-direction:column;gap:8px}
+ #game.gravity .play{flex:1;min-height:0;gap:14px;justify-content:center}
+ #game.gravity .board-wrap{width:min(100%,calc(100dvh - 310px),440px)}
+ #game.gravity .side{width:min(100%,440px);gap:10px}
+}
+@media(min-width:500px) and (max-width:780px) and (max-height:500px){
+ #game.gravity .play{flex-direction:row;gap:20px}
+ #game.gravity .board-wrap{width:min(45vw,calc(100dvh - 130px))}
+ #game.gravity .side{width:230px}
+}
+
 /* LIGHT-THEME-END */
 .guide-title{margin:22px 0 6px;font-size:18px}.guide-links{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0;padding:0;list-style:none}.guide-links a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--border-subtle);border-radius:999px;color:var(--text-primary);font-weight:600;text-decoration:none}.guide-links a:hover{border-color:var(--border-strong);background:var(--bg-card-hover)}.guide-links a:focus-visible{outline:2px solid var(--accent-coral);outline-offset:2px}
 </style>
@@ -5180,6 +5212,7 @@ const LEVELS_SWAP = [
   const homeUrl = () => location.pathname + location.search;
   function productMetrics(){return PUBLIC && LOCALE_DATA.audience==='public' ? window.ProductMetricsClient : null;}
   function goHome(fromHistory) {
+    cancelGravityUI();
     productMetrics()?.leave();
     cancelTradeDrag();
     document.body.removeAttribute('data-feedback-game');document.body.removeAttribute('data-feedback-level');
@@ -5195,6 +5228,7 @@ const LEVELS_SWAP = [
     window.scrollTo(0, homeScroll);
   }
   function openGame(id, li0, moves, fromHistory) {
+    cancelGravityUI();
     cancelTradeDrag();
     if (!fromHistory) {
       if (!game) pushState({ view: id, mine: true }, '#' + id); // from home: a new entry
@@ -5553,6 +5587,7 @@ function tradeArrowIcon(el,arrows){
     });
     if (G.chooseItem && !G.safeMode && !G.pivotMode) G.options.forEach((name, i) => {
       const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'clue'; btn.textContent = name;
+      if(G.gravityMode)makeGravityDirection(btn,i,name);
       if(G.polygonMode){const art=document.createElementNS(SVGNS,'svg'),p=document.createElementNS(SVGNS,'path'),label=document.createElement('span');art.setAttribute('class','square-preview');art.setAttribute('aria-hidden','true');art.appendChild(p);btn.textContent='';btn._squareArt=art;btn._squarePath=p;btn._optionName=label;btn.append(art,label);btn.setAttribute('aria-label','Choose piece '+name);bindSquareTrayDrag(btn,i);}
       if(G.leverMode){btn._leverPinned=(lv.given||[]).some(([,n])=>n===lv.weights[i]);btn.hidden=btn._leverPinned;btn.textContent='';const value=document.createElement('span'),state=document.createElement('small');value.className='lever-option-value';state.className='lever-option-state';btn._optionName=value;btn._leverState=state;const block=document.createElement('span');block.className='lever-option-block';block.setAttribute('aria-hidden','true');btn._leverBlock=block;btn.append(value,state,block);bindLeverTrayDrag(btn,i);}
       if(G.outerMode && i<4){btn.textContent='';const label=document.createElement('span'),mini=document.createElement('span');label.textContent=name;btn._optionName=label;mini.className='outer-mini';mini.setAttribute('aria-hidden','true');btn._outerEdges=[];for(let d=0;d<4;d++){const edge=document.createElement('span');edge.className='outer-edge outer-edge-'+d;mini.appendChild(edge);btn._outerEdges.push(edge);}btn.append(label,mini);}
@@ -5572,7 +5607,7 @@ function tradeArrowIcon(el,arrows){
         const optionName = document.createElement('span'); optionName.textContent = name; btn.appendChild(optionName); btn._optionName = optionName;
         btn.setAttribute('aria-label', `${G.printMode ? 'Stamp '+name : 'Piece '+(i+1)}, fixed offsets ${shape.map(p => p.join(',')).join('; ')}. Marked square is offset zero.`);
       }
-      btn.addEventListener('click', e => { if(btn._squareModel&&btn._squareModel!==G)return;if(btn._squarePointerClick){btn._squarePointerClick=false;if(e.detail!==0)return;}if(btn._leverPointerClick){btn._leverPointerClick=false;if(e.detail!==0)return;}if(btn._safePointerClick){btn._safePointerClick=false;if(e.detail!==0)return;}if(btn._objectPointerClick){btn._objectPointerClick=false;if(e.detail!==0)return;}if(animTimer||(G.pivotMode&&pivotAnimation))return;cancelSquareTrayDrag(); G.chooseItem(i); hintMsg = null; update(); }); if(game.prototype){bindObjectTrayDrag(btn,i);bindMoreTray(btn,i);}cluePanel.appendChild(btn);
+      btn.addEventListener('click', e => { if(btn._squareModel&&btn._squareModel!==G)return;if(btn._squarePointerClick){btn._squarePointerClick=false;if(e.detail!==0)return;}if(btn._leverPointerClick){btn._leverPointerClick=false;if(e.detail!==0)return;}if(btn._safePointerClick){btn._safePointerClick=false;if(e.detail!==0)return;}if(btn._objectPointerClick){btn._objectPointerClick=false;if(e.detail!==0)return;}if(animTimer||(G.pivotMode&&pivotAnimation))return;if(G.gravityMode)cancelGravityGesture();cancelSquareTrayDrag(); G.chooseItem(i); hintMsg = null; update(); }); if(game.prototype){bindObjectTrayDrag(btn,i);bindMoreTray(btn,i);}cluePanel.appendChild(btn);
     });
     if(G.safeMode)mountSafeTray();
     $('side').classList.toggle('two', G.two);
@@ -5675,6 +5710,7 @@ function tradeArrowIcon(el,arrows){
     const sc = G.scene();
     const svg = (tag, attrs) => { const el = document.createElementNS(SVGNS, tag); for (const k in attrs) el.setAttribute(k, attrs[k]); return el; };
     const root = svg('svg', { class: 'ink', viewBox: G.viewBox || `0 0 ${lv.w} ${lv.h}`, 'aria-hidden': 'true' });
+    if(G.gravityMode)mountGravityMaterial(root);
     ink = {
       polygons:(sc.polygons||[]).map(p=>svg('path',{'data-piece':p.i,class:'square-piece'})),
       turning:(sc.turningEdges||[]).map((e,i)=>{const group=svg('g',{class:'turning-gate','data-edge':i});group.append(svg('line',{class:'turning-link'}),svg('polygon',{class:'turning-arrow'}));return group;}),
@@ -5698,7 +5734,7 @@ function tradeArrowIcon(el,arrows){
         group.appendChild(svg('circle', { class: 'door-badge', cx:x-dy*.3, cy:y+dx*.3, r:.13 }));
         const label = svg('text', { class: 'door-label', x:x-dy*.3, y:y+dx*.3 }); label.textContent = gate.label; group.appendChild(label); if(G.doorMode){const objectMark=svg('svg',{x:x-dy*.3+.14,y:y+dx*.3-.13,width:.23,height:.23,viewBox:'0 0 32 32','aria-hidden':'true'});PrototypeVisuals.mount(objectMark,PrototypeVisuals.icon(i?'triangle':'circle'));group.appendChild(objectMark);}return group;
       }),
-      goals: (sc.goals || []).map(([who, c]) => { const [x,y] = center(c, sc.own); return svg('rect', { class: `goal goal-${who}`, x:x-.33, y:y-.33, width:.66, height:.66, rx:.08 }); }),
+      goals: (sc.goals || []).map(([who, c]) => { const [x,y] = center(c, sc.own); return G.gravityMode?makeGravityGoal(svg,x,y,who):svg('rect', { class: `goal goal-${who}`, x:x-.33, y:y-.33, width:.66, height:.66, rx:.08 }); }),
       bridges: (sc.bridges || []).map(b => {
         const group = svg('g', { class: 'bridge-group' });
         const ax = b.a % lv.w + .5, ay = Math.floor(b.a / lv.w) + .5;
@@ -5718,7 +5754,8 @@ function tradeArrowIcon(el,arrows){
       trails: sc.trails.map(([who]) => svg('polyline', { class: `trail-${who}` })),
       pieces: sc.pieces.map(([who]) => {
         const g = svg('g', { class: `piece piece-${who}` });
-        if (G.reflectMode) g.appendChild(svg('circle', { r:.10, cx:0, cy:0 }));
+        if (G.gravityMode) makeGravityBall(svg,g);
+        else if (G.reflectMode) g.appendChild(svg('circle', { r:.10, cx:0, cy:0 }));
         else if (G.trainMode) g.append(svg('rect', { x:-.23, y:-.17, width:.46, height:.3, rx:.07, fill:'var(--ink)', stroke:'var(--tile)', 'stroke-width':.04 }), svg('circle', { class:'train-wheel', r:.065, cx:-.13, cy:.18 }), svg('circle', { class:'train-wheel', r:.065, cx:.13, cy:.18 }));
         else g.appendChild(svg('circle', { r: 0.24, cx: 0, cy: 0 }));
         if(G.gravityMode&&!G.sameBeads){const label=svg('text',{class:'gravity-piece-label',x:0,y:0});label.textContent=who.toUpperCase();g.appendChild(label);}
@@ -5809,6 +5846,7 @@ function tradeArrowIcon(el,arrows){
 
   // ---------- actions ----------
   function step(d) {
+    if(gravityGesture)cancelGravityGesture();
     cancelSquareTrayDrag();
     if (animTimer || G.won()) return;
     const r = G.dir(d);
@@ -5818,6 +5856,7 @@ function tradeArrowIcon(el,arrows){
     update(r.blocked);
   }
   function undo(n = 1) {
+    cancelGravityUI();
     cancelTradeDrag();
     cancelSquareTrayDrag();
     if (animTimer || !G.canUndo()) return;
@@ -5828,6 +5867,7 @@ function tradeArrowIcon(el,arrows){
     update();
   }
   function restart() {
+    cancelGravityUI();
     cancelTradeDrag();
     cancelSquareTrayDrag();
     if (G && G.playing && G.playing()) { stopAnim(); G.stopPlayback(); }
@@ -6012,7 +6052,7 @@ const SIP_DESIGN_ASSETS={"bottle":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR
   function bindObjectTrayDrag(button,i){if(!['labels','spare','seat'].includes(game.id))return;button.addEventListener('pointerdown',e=>{if(e.button!==undefined&&e.button!==0||button.disabled||animTimer||button._mechanicControl?.hidden)return;button._objectPointerClick=false;objectDrag={model:G,button,i,pointerId:e.pointerId,x:e.clientX,y:e.clientY,moved:false};try{button.setPointerCapture(e.pointerId);}catch(_){}});}
   function moveObjectDrag(e){const d=objectDrag;if(!d||d.pointerId!==e.pointerId||d.model!==G)return;if(!d.moved&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<8)return;d.moved=true;e.preventDefault();if(!d.ghost){const frame=MechanicObjects.frame(game.id,game.levels[li],G.scene(),{placements:G.placements?.(),orientations:G.orientations?.(),options:G.options});let ghost=objectGhost;if(!ghost){ghost=objectGhost=document.createElement('div');ghost.id='objectDragGhost';document.body.appendChild(ghost);}ghost.className='object-drag-ghost';ghost.setAttribute('aria-hidden','true');ghost.hidden=false;PrototypeVisuals.mount(ghost,frame.controls[d.i].art);d.ghost=ghost;d.button._mechanicControl.style.setProperty('visibility','hidden');}d.ghost.style.setProperty('left',e.clientX+'px');d.ghost.style.setProperty('top',e.clientY+'px');const c=objectTarget(e);cells.forEach((el,n)=>el.classList.toggle('object-drop',n===c));}
   function finishObjectDrag(e){const d=objectDrag;if(!d||d.pointerId!==e.pointerId)return;moveObjectDrag(e);const c=d.moved&&d.model===G?objectTarget(e):-1;if(d.moved)d.button._objectPointerClick=true;cancelObjectDrag();if(c>=0){G.chooseItem(d.i);G.selectCell(c);board._objectPositions=null;hintMsg=null;update();}}
-  function cancelMotionUI(){cancelMoreUI();finishPivotGesture(null,true);cancelPivotAnimation();pivotPrevious=null;pivotStartFraction=0;cancelObjectDrag();clearObjectMotion();finishSipGesture(null,true);cancelDetailMotion();detailPrevious=null;}
+  function cancelMotionUI(){cancelGravityUI();cancelMoreUI();finishPivotGesture(null,true);cancelPivotAnimation();pivotPrevious=null;pivotStartFraction=0;cancelObjectDrag();clearObjectMotion();finishSipGesture(null,true);cancelDetailMotion();detailPrevious=null;}
   document.addEventListener('pointermove',e=>{movePivotGesture(e);moveObjectDrag(e);moveSipGesture(e);},{passive:false});
   document.addEventListener('pointerup',e=>{finishPivotGesture(e);finishObjectDrag(e);finishSipGesture(e);});
   document.addEventListener('pointercancel',e=>{finishPivotGesture(e,true);finishSipGesture(e,true);if(objectDrag?.pointerId===e.pointerId)cancelObjectDrag();});
@@ -6398,9 +6438,10 @@ const SIP_DESIGN_ASSETS={"bottle":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR
     if(sc.lever){const r=G.currentReading();$('leverLeft').textContent=r.leftTotal+(G.leftTarget!==null?' / '+G.leftTarget:'');$('leverRight').textContent=r.rightTotal+(G.rightTarget!==null?' / '+G.rightTarget:'');$('leverLeft').classList.toggle('met',G.leftTarget!==null&&r.leftTotal===G.leftTarget);$('leverRight').classList.toggle('met',G.rightTarget!==null&&r.rightTotal===G.rightTarget);ink.lever.pivot.setAttribute('points',sc.lever.pivot.map(p=>p.join(',')).join(' '));for(const [key,value]of Object.entries(sc.lever.beam))ink.lever.beam.setAttribute(key,value);sc.lever.pins.forEach((p,i)=>{for(const [key,value]of Object.entries({x1:p.x,y1:p.y,x2:p.x,y2:p.y-sc.lever.wire}))ink.lever.wires[i].setAttribute(key,value);ink.lever.pegs[i].setAttribute('cx',p.x);ink.lever.pegs[i].setAttribute('cy',p.y);});}
     sc.trails.forEach(([, path], k) => ink.trails[k].setAttribute('points', path.map(c => center(c, sc.own).join(',')).join(' ')));
     if (sc.handle) placeHandle(sc.handle);
+    if(G.gravityMode)paintGravity();
     sc.pieces.forEach(([, c, dur], k) => {
       const [x, y] = center(c, sc.own), el = ink.pieces[k];
-      if (!sc.handle) {const off=sc.pieceOffsets?.[k]||[0,0];if(sc.snapPieces&&!(game.prototype&&(G.brakeMode||G.turningMode)))el._at=null;placePiece(el, x+off[0], y+off[1], dur || (G.gravityMode?200:game.prototype?180:90));}
+      if (!sc.handle&&!G.gravityMode) {const off=sc.pieceOffsets?.[k]||[0,0];if(sc.snapPieces&&!(game.prototype&&(G.brakeMode||G.turningMode)))el._at=null;placePiece(el, x+off[0], y+off[1], dur || (game.prototype?180:90));}
       el.classList.remove('blocked');
       el.classList.toggle('endings-active',(!!G.endingsMode||!!G.transferMode)&&sc.activeRoute===k);
       if (blocked === k) { void el.getBoundingClientRect(); el.classList.add('blocked'); }
@@ -6484,6 +6525,96 @@ const SIP_DESIGN_ASSETS={"bottle":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR
     if (strict && (Math.abs(fx - x - 0.5) > 0.36 || Math.abs(fy - y - 0.5) > 0.36)) return -1;
     return y * lv.w + x;
   }
+// GRAVITY-UI-BEGIN
+// Gravity Pair: approved “Glasur og indlæg”. Presentation uses only the current level and state.
+let gravityGesture=null,gravityMotion=null,gravityPrevious=null,gravityRelease=null;
+function gravitySVG(tag,attrs){const el=document.createElementNS(SVGNS,tag);for(const[k,v]of Object.entries(attrs))el.setAttribute(k,v);return el;}
+function mountGravityMaterial(root){
+  const defs=gravitySVG('defs',{}),body=gravitySVG('radialGradient',{id:'gravity-glaze',cx:'.32',cy:'.27',r:'.75'});
+  for(const[offset,color]of [[0,'#bba0ec'],[.42,'#7947cc'],[.8,'#6235a8'],[1,'#48276e']])body.appendChild(gravitySVG('stop',{offset,'stop-color':color}));
+  const shine=gravitySVG('radialGradient',{id:'gravity-shine'});for(const[offset,color,opacity]of [[0,'#fff',.95],[.3,'#fff',.55],[1,'#fff',0]])shine.appendChild(gravitySVG('stop',{offset,'stop-color':color,'stop-opacity':opacity}));
+  const blur=gravitySVG('filter',{id:'gravity-shadow',x:'-50%',y:'-50%',width:'200%',height:'200%'});blur.appendChild(gravitySVG('feGaussianBlur',{stdDeviation:'.035'}));defs.append(body,shine,blur);root.appendChild(defs);
+}
+function makeGravityGoal(svg,x,y,who){
+  const g=svg('g',{class:`goal goal-${who} gravity-inlay`,x:x-.33,y:y-.33});
+  g.append(svg('circle',{cx:x,cy:y,r:.36,class:'gravity-inlay-fill'}),svg('circle',{cx:x,cy:y,r:.31,class:'gravity-inlay-inner'}));return g;
+}
+function makeGravityBall(svg,g){
+  g.append(svg('ellipse',{cx:.05,cy:.15,rx:.34,ry:.22,class:'gravity-ball-shadow'}),svg('circle',{cx:0,cy:0,r:.33,class:'gravity-glaze-ball'}));
+  const texture=svg('g',{class:'gravity-ball-texture'});for(let n=0;n<18;n++)texture.appendChild(svg('circle',{r:.006}));g._gravityTexture=texture;g.append(texture,svg('circle',{cx:-.12,cy:-.16,r:.12,class:'gravity-ball-shine'}));
+}
+function makeGravityDirection(button,d,name){
+  button.textContent='';const label=document.createElement('span');label.className='gravity-direction-label';label.textContent=name;
+  const icon=gravitySVG('svg',{viewBox:'0 0 24 24','aria-hidden':'true',class:'gravity-direction-icon'});
+  icon.appendChild(gravitySVG('path',{d:'M12 19V5M5 12l7-7 7 7',transform:`rotate(${d*90} 12 12)`,fill:'none',stroke:'currentColor','stroke-width':2,'stroke-linecap':'round','stroke-linejoin':'round'}));
+  button.append(label,icon);button.setAttribute('aria-label',name);button.setAttribute('data-i18n-aria-label',name);
+}
+function gravityPoints(p){return p.map(c=>[c%4+.5,Math.floor(c/4)+.485]);}
+function drawGravityPose(points){
+  if(!G?.gravityMode||!ink?.pieces)return;
+  points.forEach(([x,y],i)=>{const el=ink.pieces[i];el._at=[x,y];el.setAttribute('transform',`translate(${x} ${y})`);
+    // Tiny glaze details rotate over the sphere; the reflected light stays fixed.
+    const ax=-y/.33,ay=x/.33;
+    for(let n=0;n<18;n++){const lat=Math.asin(-.9+1.8*n/17),lon=n*2.399,u=Math.cos(lat)*Math.sin(lon),v=Math.sin(lat),w=Math.cos(lat)*Math.cos(lon),px=u*Math.cos(ay)+w*Math.sin(ay),z=-u*Math.sin(ay)+w*Math.cos(ay),py=v*Math.cos(ax)-z*Math.sin(ax),front=v*Math.sin(ax)+z*Math.cos(ax),dot=el._gravityTexture.children[n];dot.setAttribute('cx',px*.32);dot.setAttribute('cy',py*.32);dot.setAttribute('visibility',front>0?'visible':'hidden');}
+  });
+}
+function gravityInterpolate(from,to,t){const lengths=from.map(([x,y],i)=>Math.hypot(to[i][0]-x,to[i][1]-y)),distance=Math.max(...lengths)*t;return from.map(([x,y],i)=>{const f=lengths[i]?Math.min(1,distance/lengths[i]):0;return[x+(to[i][0]-x)*f,y+(to[i][1]-y)*f];});}
+function stopGravityMotion(){if(gravityMotion)cancelAnimationFrame(gravityMotion.raf);gravityMotion=null;}
+function animateGravityPose(from,to){
+  stopGravityMotion();const model=G,drawing=ink;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||from.every((p,i)=>p.every((v,k)=>v===to[i][k]))){drawGravityPose(to);return;}
+  const motion=gravityMotion={model,drawing,raf:0},t0=performance.now();drawGravityPose(from);
+  const tick=now=>{if(gravityMotion!==motion||G!==model||ink!==drawing)return;const t=Math.min(1,(now-t0)/200);drawGravityPose(t===1?to:gravityInterpolate(from,to,1-(1-t)**3));if(t<1)motion.raf=requestAnimationFrame(tick);else gravityMotion=null;};motion.raf=requestAnimationFrame(tick);
+}
+function paintGravity(){
+  const p=G.positions(),next=gravityPoints(p),same=gravityPrevious?.model===G&&gravityPrevious?.drawing===ink;
+  if(gravityGesture?.model===G)return;
+  if(!same){stopGravityMotion();drawGravityPose(next);}
+  else if(p.some((c,i)=>c!==gravityPrevious.positions[i])){
+    const from=gravityRelease||gravityPoints(gravityPrevious.positions);gravityRelease=null;animateGravityPose(from,next);
+  }
+  gravityPrevious={model:G,drawing:ink,positions:p.slice()};
+}
+function cancelGravityGesture(){
+  const d=gravityGesture;gravityGesture=null;gravityRelease=null;
+  if(d){try{board.releasePointerCapture?.(d.pointerId);}catch(_){}if(d.model===G)drawGravityPose(gravityPoints(G.positions()));}
+}
+function cancelGravityUI(){cancelGravityGesture();stopGravityMotion();if(G?.gravityMode&&ink?.pieces)drawGravityPose(gravityPoints(G.positions()));}
+function beginGravityGesture(e){
+  if(!G.gravityMode)return false;
+  if(gravityGesture||G.won()||animTimer||e.isPrimary===false)return true;
+  stopGravityMotion();drawGravityPose(gravityPoints(G.positions()));
+  gravityGesture={model:G,pointerId:e.pointerId,x:e.clientX,y:e.clientY,d:null,peak:0,t:0,to:null};down=null;
+  try{board.setPointerCapture(e.pointerId);}catch(_){}return true;
+}
+function moveGravityGesture(e){
+  const d=gravityGesture;if(!d||e.pointerId!==d.pointerId||d.model!==G)return;
+  const x=e.clientX-d.x,y=e.clientY-d.y;
+  if(d.d===null){if(Math.max(Math.abs(x),Math.abs(y))<8)return;d.d=Math.abs(x)>Math.abs(y)?(x>0?1:3):(y>0?2:0);d.to=GravityPair.move(GravityPair.board(game.levels[li]),G.positions(),d.d);}
+  if(!d.to)return;e.preventDefault();
+  const along=x*[0,1,0,-1][d.d]+y*[-1,0,1,0][d.d];d.peak=Math.max(d.peak,along);
+  d.t=Math.min(Math.max(0,Math.min(1,(along-8)/64)),Math.max(0,1-Math.max(0,d.peak-along-6)/24));
+  drawGravityPose(gravityInterpolate(gravityPoints(G.positions()),gravityPoints(d.to),d.t));
+}
+function finishGravityGesture(e,cancel=false){
+  const d=gravityGesture;if(!d||e&&e.pointerId!==d.pointerId)return;
+  if(!cancel&&e)moveGravityGesture(e);
+  const r=board.getBoundingClientRect(),inside=e&&e.clientX>=r.left&&e.clientY>=r.top&&e.clientX<=r.left+r.width&&e.clientY<=r.top+r.height;
+  const commit=!cancel&&d.model===G&&d.to&&d.t>=.25&&inside;
+  const shown=commit?gravityInterpolate(gravityPoints(G.positions()),gravityPoints(d.to),d.t):null;
+  cancelGravityGesture();if(commit){gravityRelease=shown;step(d.d);}
+}
+document.addEventListener('pointermove',moveGravityGesture,{passive:false});
+document.addEventListener('pointerup',e=>finishGravityGesture(e));
+document.addEventListener('pointercancel',e=>finishGravityGesture(e,true));
+board.addEventListener('pointercancel',e=>finishGravityGesture(e,true));
+board.addEventListener('lostpointercapture',e=>finishGravityGesture(e,true));
+window.addEventListener('blur',cancelGravityUI);window.addEventListener('resize',cancelGravityUI);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelGravityUI();});
+document.addEventListener('keydown',e=>{if(gravityGesture&&['Escape','z','Z','r','R','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','w','a','s','d'].includes(e.key))cancelGravityGesture();});
+for(const id of ['back','info','undo','restart','leverLevel'])$(id).addEventListener('click',cancelGravityUI);
+
+// GRAVITY-UI-END
 // TRADE-INPUT-UI-BEGIN
 // Trade Places gestures: pointer previews never mutate the puzzle or undo history.
 let tradeDrag=null,tradeDropOffset=null;
@@ -6539,6 +6670,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelTrade
     if (!G || squareTrayDrag || (e.button !== undefined && e.button !== 0) || G.cellControls && animTimer) return;
     if(G.input==='lamp'){beginLightBoard(e);return;}
     if(G.tradeMode){beginTradeDrag(e);return;}
+    if(G.gravityMode){beginGravityGesture(e);return;}
     if(G.pivotMode&&beginPivotGesture(e))return;
     if(G.sipMode&&beginSipGesture(e))return;
     if(game.prototype&&beginMoreGesture(e))return;
@@ -6554,12 +6686,14 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelTrade
     }
   });
   board.addEventListener('pointermove', (e) => {
+    if(G?.gravityMode){moveGravityGesture(e);return;}
     if(G?.tradeMode){moveTradeDrag(e);return;}
     if(G?.polygonMode&&down){const r=board.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*12,y=(e.clientY-r.top)/r.height*12,out=x<-.6||y<-.6||x>12.6||y>12.6;if(!(out&&squareBoardOut(e,r)))
       {$('squareDragGhost').setAttribute('data-visible','false');G.pointerMove(x,y);}update();return;}
     if (dragging && !animTimer && !G.won() && G.touch(cellAt(e, true), false)) { hintMsg = null; update(); }
   });
   board.addEventListener('pointerup', (e) => {
+    if(G?.gravityMode){finishGravityGesture(e);return;}
     if(G?.tradeMode){finishTradeDrag(e);return;}
     if(G?.polygonMode&&down){G.pointerEnd();down=null;$('squareDragGhost').setAttribute('data-visible','false');update();return;}
     dragging = false;
