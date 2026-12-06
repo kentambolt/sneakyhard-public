@@ -3186,6 +3186,41 @@ html:has(#game.island:not([hidden])),body:has(#game.island:not([hidden])){backgr
  #game.seam .seam-quota{flex:0 0 160px;width:160px;max-width:160px;margin:0}
  #game.seam .side{width:min(100%,380px);flex:none}
 }
+/* Folded Note: one physical paper, real layer edges and circular punch holes. */
+#game.fold .side>div:first-child,#game.fold .progress,#game.fold .keys,#game.fold #puzzleClues,#game.fold #clues,#game.fold.prototype-auto-compact #gameActions #ruleMeter{display:none!important}
+#game.fold #status[data-routine="true"]{display:none!important}
+#game.fold.compact .board-wrap{display:flex;align-items:center;justify-content:center;width:min(100%,660px);max-width:660px;height:auto;aspect-ratio:auto;container-type:inline-size;padding:12px 0}
+#game.fold.compact .board.fold-mode{width:100%!important;height:auto!important;aspect-ratio:360 / 230!important;max-width:660px!important;background:none;border:0;box-shadow:none;overflow:visible}
+#game.fold .fold-mode .cell::before,#game.fold .fold-mode .cell::after{display:none!important}
+#game.fold .fold-main,#game.fold .fold-sub{display:none}
+#game.fold .fold-row-0{top:10.4%!important;height:18.3%!important}
+#game.fold .fold-row-1,#game.fold .fold-row-2{top:41.3%!important;height:39.1%!important}
+#game.fold .fold-mode:not(.fold-complete) .fold-row-2,#game.fold .fold-complete .fold-row-1,#game.fold .fold-unused{display:none!important}
+#game.fold .fold-mode .cell:focus-visible{outline:2px solid #af4662;outline-offset:-2px;border-radius:4px}
+.fold-material{overflow:visible;pointer-events:none}
+.fold-template-sheet{fill:#f1eaf6;stroke:#d5c8e2;stroke-width:1}
+.fold-template-line{stroke:#d5c8e2;stroke-width:.7;stroke-dasharray:2 3}
+.fold-target-hole{fill:none;stroke:#7947cc;stroke-width:1.5}
+.fold-target-mark{fill:none;stroke:#a48abd;stroke-width:1.2}
+.fold-sheet{fill:#fffdfd;stroke:#b8a3ce;stroke-width:1}
+.fold-leaf-edge{fill:#f9f4fc;stroke:#b8a3ce;stroke-width:.8}
+.fold-panel-line{stroke:#e0d5e9;stroke-width:.7;stroke-dasharray:2 4}
+.fold-guide{stroke:#a48abd;stroke-width:1;stroke-dasharray:3 3}
+.fold-crease-handle{fill:#fffdfd;stroke:#7947cc;stroke-width:1}
+.fold-punched-hole{fill:url(#fold-hole-shade);stroke:#a48abd;stroke-width:1.2}
+.fold-punch-preview{fill:none;stroke:#7947cc;stroke-width:1.5;stroke-dasharray:2 2}
+.fold-punch-preview.chosen{fill:#7947cc18;stroke-dasharray:none}
+.fold-step-paper{fill:none;stroke:#c9b8da;stroke-width:1.3}.fold-step-corner{fill:none;stroke:#c9b8da;stroke-width:1}
+.fold-stage.active .fold-step-paper,.fold-stage.active .fold-step-corner{stroke:#7947cc}
+.fold-stage.done .fold-step-paper{fill:#7947cc;stroke:#7947cc}.fold-stage.done .fold-step-corner{stroke:#cbb6e8}
+.fold-step-hole{fill:#faf7fb;stroke:#a48abd;stroke-width:1}
+.fold-stage-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#game.fold #infoPanel{z-index:30}
+@media(max-width:600px){#game.fold.compact .board-wrap{width:100%;height:auto;padding:16px 0}#game.fold .side{gap:8px}}
+@media(min-width:500px) and (max-height:500px){#game.fold.compact .board-wrap{width:min(100%,400px);height:auto;max-width:400px;padding:0}#game.fold.compact .board.fold-mode{max-width:360px!important}#game.fold .side{width:200px;flex:none}}
+.fold-guide.active{stroke:#7947cc;stroke-width:1.6}.fold-crease-handle.active{fill:#7947cc}
+@media(min-width:500px) and (max-height:500px){#game.fold.compact .board-wrap{max-width:320px}#game.fold.compact .board.fold-mode{max-width:280px!important}}
+@media(min-width:500px) and (max-height:500px){#game.fold.compact .board.fold-mode{max-width:260px!important}}
 
 /* Cut-paper ribbon groups; whole objects use the same material on land and aboard. */
 #game.ferry{height:calc(100dvh - 44px);min-height:0;display:flex;flex-direction:column;gap:8px}
@@ -3352,6 +3387,7 @@ html:has(#game.island:not([hidden])),body:has(#game.island:not([hidden])){backgr
         <div id="witnessTop" class="witness-top" hidden>▲ TOP · your view</div>
         <div id="borrowCue" class="borrow-cue" hidden><svg viewBox="0 0 42 20" aria-hidden="true"><path d="M5 16C5 0 34 0 34 16m-5-5 5 5 5-5"/></svg><span>1 borrow</span></div><div id="borrowGhost" class="borrow-ghost" aria-hidden="true" hidden></div>
         <div class="board" id="board" tabindex="0" aria-label="Game board. Use the arrow keys to move."></div>
+        <span id="foldStage" class="fold-stage-label" role="img" aria-live="polite" hidden></span>
         <div id="seamQuota" class="seam-quota" role="group" aria-label="Seam goals and current quantities" hidden></div>
       </div>
 
@@ -4140,6 +4176,9 @@ window.CompletionNotifications=CompletionDelivery.mount(window,[["light","m2"],[
   if(m=s.match(/^Disc ([A-D]) (clockwise|counterclockwise)$/))return 'Skive '+m[1]+' '+(m[2]==='clockwise'?'med uret':'mod uret');
   if(m=s.match(/^(Left|Middle|Right) (clockwise|counterclockwise)$/))return {Left:'Venstre cirkel',Middle:'Midtercirkel',Right:'Højre cirkel'}[m[1]]+' '+(m[2]==='clockwise'?'med uret':'mod uret');
   if(m=s.match(/^(2|3|4) circles share purple and teal balls\. Turn them until every ball sits in a circle of its own colour; where a purple and a teal circle cross, either colour fits\. Drag the wheels in either direction\.$/))return m[1]+' cirkler deler lilla og blågrønne kugler. Drej dem, til hver kugle er i en cirkel med sin egen farve; hvor en lilla og en blågrøn cirkel krydser, passer begge farver. Træk hjulene begge veje.';
+  if(m=s.match(/^Two folds, then one punch\. Completed folds: (\d+)\. Punch (complete|not yet)\.$/))return `To foldninger og ét hulslag. Foldninger udført: ${m[1]}. Hulslag ${m[2]==='complete'?'udført':'ikke endnu'}.`;
+  if(m=s.match(/^(Aim|Seen) original column (\d+), (not punched|hole|no hole)$/))return `${m[1]==='Aim'?'Mål':'Resultat'}, oprindeligt felt ${m[2]}, ${m[3]==='hole'?'hul':m[3]==='no hole'?'intet hul':'ikke hullet endnu'}`;
+  if(m=s.match(/^Current column (\d+), (\d+) layers(?:, fold at gap (\d+)|, punch here)(, unavailable)?$/))return `Aktuelt felt ${m[1]}, ${m[2]} papirlag, ${m[3]?'fold ved mellemrum '+m[3]:'slå hul her'}${m[4]?', ikke tilgængelig':''}`;
   if(m=s.match(/^(Left half squares|Right half squares|Left red triangles|Left blue circles|Horizontal seam steps): (\d+) of (\d+)\.$/)){const names={'Left half squares':'Venstre halvdels felter','Right half squares':'Højre halvdels felter','Left red triangles':'Røde trekanter til venstre','Left blue circles':'Blå cirkler til venstre','Horizontal seam steps':'Vandrette sømtrin'};return `${names[m[1]]}: ${m[2]} af ${m[3]}.`;}
   if(m=s.match(/^Row (\d+), column (\d+), (blank|red triangle|blue circle)(, (LEFT|RIGHT) of seam)?(?:, choose gap (\d+) after this square|\. Final column, no internal gap after it\.)$/)){const names={blank:'blank','red triangle':'rød trekant','blue circle':'blå cirkel'};return `Række ${m[1]}, kolonne ${m[2]}, ${names[m[3]]}${m[5]?', '+(m[5]==='LEFT'?'venstre':'højre')+' for sømmen':''}${m[6]?'. Vælg mellemrum '+m[6]+' efter dette felt.':'. Sidste kolonne uden indre mellemrum efter feltet.'}`;}
   if(m=s.match(/^Position (\d+): (Purple|Teal) ball, either colour, shared by (2|3|4) loops\.$/))return 'Plads '+m[1]+': '+(m[2]==='Purple'?'lilla':'blågrøn')+' kugle, begge farver passer, deles af '+({2:'to',3:'tre',4:'fire'}[m[3]])+' cirkler.';
@@ -5422,6 +5461,7 @@ const LEVELS_SWAP = [
     window.scrollTo(0, homeScroll);
   }
   function openGame(id, li0, moves, fromHistory) {
+    cancelFoldUI();
     cancelSeamUI();
     cancelFaceUI();
     cancelBorrowUI();
@@ -5753,7 +5793,7 @@ function tradeArrowIcon(el,arrows){
     });
     const cluePanel = $('clues');
     cluePanel.textContent = '';
-    cluePanel.hidden = !!G.seamMode || !!G.faceMode || !!G.gravityMode || !!G.tradeMode || (!G.chooseLie && !G.chooseItem);
+    cluePanel.hidden = !!G.foldMode || !!G.seamMode || !!G.faceMode || !!G.gravityMode || !!G.tradeMode || (!G.chooseLie && !G.chooseItem);
     cluePanel.classList.toggle('square-controls',!!G.polygonMode);
     cluePanel.classList.toggle('inventory', !!G.chooseItem);
     cluePanel.classList.toggle('borrow-controls',!!G.borrowMode);
@@ -6257,7 +6297,7 @@ const SIP_DESIGN_ASSETS={"bottle":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR
   function bindObjectTrayDrag(button,i){if(!['labels','spare','seat'].includes(game.id))return;button.addEventListener('pointerdown',e=>{if(e.button!==undefined&&e.button!==0||button.disabled||animTimer||button._mechanicControl?.hidden)return;button._objectPointerClick=false;objectDrag={model:G,button,i,pointerId:e.pointerId,x:e.clientX,y:e.clientY,moved:false};try{button.setPointerCapture(e.pointerId);}catch(_){}});}
   function moveObjectDrag(e){const d=objectDrag;if(!d||d.pointerId!==e.pointerId||d.model!==G)return;if(!d.moved&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<8)return;d.moved=true;e.preventDefault();if(!d.ghost){const frame=MechanicObjects.frame(game.id,game.levels[li],G.scene(),{placements:G.placements?.(),orientations:G.orientations?.(),options:G.options});let ghost=objectGhost;if(!ghost){ghost=objectGhost=document.createElement('div');ghost.id='objectDragGhost';document.body.appendChild(ghost);}ghost.className='object-drag-ghost';ghost.setAttribute('aria-hidden','true');ghost.hidden=false;PrototypeVisuals.mount(ghost,frame.controls[d.i].art);d.ghost=ghost;d.button._mechanicControl.style.setProperty('visibility','hidden');}d.ghost.style.setProperty('left',e.clientX+'px');d.ghost.style.setProperty('top',e.clientY+'px');const c=objectTarget(e);cells.forEach((el,n)=>el.classList.toggle('object-drop',n===c));}
   function finishObjectDrag(e){const d=objectDrag;if(!d||d.pointerId!==e.pointerId)return;moveObjectDrag(e);const c=d.moved&&d.model===G?objectTarget(e):-1;if(d.moved)d.button._objectPointerClick=true;cancelObjectDrag();if(c>=0){G.chooseItem(d.i);G.selectCell(c);board._objectPositions=null;hintMsg=null;update();}}
-  function cancelMotionUI(){cancelSeamUI();cancelFaceUI();cancelBorrowUI();cancelFerryUI();cancelGravityUI();cancelMoreUI();finishPivotGesture(null,true);cancelPivotAnimation();pivotPrevious=null;pivotStartFraction=0;cancelObjectDrag();clearObjectMotion();finishSipGesture(null,true);cancelDetailMotion();detailPrevious=null;}
+  function cancelMotionUI(){cancelFoldUI();cancelSeamUI();cancelFaceUI();cancelBorrowUI();cancelFerryUI();cancelGravityUI();cancelMoreUI();finishPivotGesture(null,true);cancelPivotAnimation();pivotPrevious=null;pivotStartFraction=0;cancelObjectDrag();clearObjectMotion();finishSipGesture(null,true);cancelDetailMotion();detailPrevious=null;}
   document.addEventListener('pointermove',e=>{movePivotGesture(e);moveObjectDrag(e);moveSipGesture(e);},{passive:false});
   document.addEventListener('pointerup',e=>{finishPivotGesture(e);finishObjectDrag(e);finishSipGesture(e);});
   document.addEventListener('pointercancel',e=>{finishPivotGesture(e,true);finishSipGesture(e,true);if(objectDrag?.pointerId===e.pointerId)cancelObjectDrag();});
@@ -6285,7 +6325,7 @@ const SIP_DESIGN_ASSETS={"bottle":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR
 
 // Prototype-only UI fragment. Snapshots contain current public state, never answers.
   let morePrevious=null,moreAnimation=null,moreGesture=null;
-  const MORE_IDS=new Set(['fold','inside','window','peg','grain','seam','outer','pack','halfway']);
+  const MORE_IDS=new Set(['inside','window','peg','grain','seam','outer','pack','halfway']);
   function moreSvg(tag,attrs={},parent){const el=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const[k,v]of Object.entries(attrs))el.setAttribute(k,v);if(parent)parent.appendChild(el);return el;}
   // Lone Peg (Kent, 4 December 2026): the dragged peg is the board's own peg drawing (the same CSS art), lifted under the
   // pointer; its hole shows empty until the drop or cancel.
@@ -6707,7 +6747,7 @@ const SIP_DESIGN_ASSETS={"bottle":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR
       $('checkAnswer').disabled = !G.canCheck();
       $('checkAnswer').textContent = G.checkLabel ? G.checkLabel() : 'Check answer';
     }
-    if(G.foldMode)$('clues').hidden=G.foldCount()>=2;
+    if(G.foldMode)$('clues').hidden=true;
     const optionLabels = G.optionLabels ? G.optionLabels() : null;
     const outerEdges=G.outerMode?G.cardEdges():null;
     if(G.insideMode) {const current=G.currentCards();[...$('insidePreviews').children].forEach((row,i)=>{row._title.textContent=G.cardLabel(i);row._currentGrid.setAttribute('aria-label',`${G.cardLabel(i)}: ${[...current[i]].map(ch=>ch==='.'?'hole':InsideOut.NAMES[ch]).join(', ')}`);[...row._currentGrid.children].forEach((bit,c)=>{bit.textContent=InsideOut.MARKS[current[i][c]];bit.classList.toggle('hole',current[i][c]==='.');});});}
@@ -6730,6 +6770,7 @@ const SIP_DESIGN_ASSETS={"bottle":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR
     if(G.seamMode)paintSeamUI();else $('seamQuota').hidden=true;
     if(game.prototype)paintMoreMotion(sc);
     if(G.faceMode)paintFaceUI();
+    if(G.foldMode)paintFoldUI();else $('foldStage').hidden=true;
     const rb = $('restart');
     const completed = won && !revealed;
     // Kent, 6 December 2026: the board must not jump when a level is solved. The board keeps the exact size and
@@ -6772,6 +6813,110 @@ const SIP_DESIGN_ASSETS={"bottle":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR
     if (strict && (Math.abs(fx - x - 0.5) > 0.36 || Math.abs(fy - y - 0.5) > 0.36)) return -1;
     return y * lv.w + x;
   }
+// FOLD-UI-BEGIN
+// Paper geometry uses a uniform viewBox: punched holes really are round.
+let foldDraft=null,foldPrevious=null,foldRelease=null,foldBusy=false;
+const foldSvg=(tag,attrs,parent)=>moreSvg(tag,attrs,parent);
+function foldSnapshot(){return{model:G,paper:G.foldedPaper(),count:G.foldCount(),punch:G.punched(),holes:G.result(),folds:JSON.parse(G.serialize()).actions.filter(a=>a[0]==='f').map(a=>a[1])};}
+function foldPaper(parent,paper,{x=0,holes=[],guides=false,selected=-1}={}){
+  const u=360/G.B.w,group=foldSvg('g',{transform:`translate(${x} 0)`},parent),holed=new Set(holes);
+  paper.forEach((layers,i)=>{for(let k=layers.length-1;k>0;k--)foldSvg('rect',{x:u*(i+1),y:112+k*3,width:u,height:55,rx:1, class:'fold-leaf-edge','data-layers':layers.length},group);});
+  foldSvg('rect',{x:u,y:110,width:paper.length*u,height:55,rx:2,class:'fold-sheet'},group);
+  paper.forEach((layers,i)=>{
+    foldSvg('line',{x1:u*(i+1),x2:u*(i+1),y1:112,y2:163,class:'fold-panel-line'},group);
+    if(layers.some(id=>holed.has(id)))foldSvg('circle',{cx:u*(i+1.5),cy:137.5,r:Math.min(7,u*.19),class:'fold-punched-hole'},group);
+    if(guides&&i+1<=Math.floor(paper.length/2)){const cx=u*(i+2);foldSvg('line',{x1:cx,x2:cx,y1:105,y2:170,class:'fold-guide'+(i+1===selected?' active':'')},group);foldSvg('circle',{cx,cy:102,r:4,class:'fold-crease-handle'+(i+1===selected?' active':'')},group);}
+  });return group;
+}
+function foldPose(parent,before,gap,t,holes=[]){
+  parent.textContent='';const u=360/G.B.w,after=FoldedNote.fold(before,gap);
+  if(t>=.8){foldPaper(parent,after,{x:gap*u*(1-(t-.8)/.2),holes});return;}
+  const turn=t/.8,stationary=foldSvg('g',{},parent);foldPaper(stationary,before.slice(gap),{x:gap*u,holes});
+  const flap=foldSvg('g',{transform:`translate(${(gap+1)*u} ${-10*Math.sin(Math.PI*turn)}) scale(${Math.cos(Math.PI*turn)} 1) translate(${-(gap+1)*u} 0)`},parent);
+  foldPaper(flap,before.slice(0,gap),{holes});foldSvg('line',{x1:(gap+1)*u,x2:(gap+1)*u,y1:105,y2:170,class:'fold-guide active'},parent);
+}
+function foldStages(snapshot){
+  const stage=ink.foldArt.stage;stage.textContent='';
+  for(let i=0;i<3;i++){
+    const group=foldSvg('g',{transform:`translate(${146+i*29} 199)`,class:'fold-stage'+(i<snapshot.count||i===2&&snapshot.punch>=0?' done':i===snapshot.count?' active':'')},stage);
+    if(i<2){foldSvg('path',{d:'M0 0h12l5 5v15H0Z',class:'fold-step-paper'},group);foldSvg('path',{d:'M12 0v5h5',class:'fold-step-corner'},group);}
+    else{foldSvg('rect',{x:0,y:0,width:17,height:20,rx:2,class:'fold-step-paper'},group);foldSvg('circle',{cx:8.5,cy:10,r:3.3,class:'fold-step-hole'},group);}
+  }
+  $('foldStage').setAttribute('aria-label',`Two folds, then one punch. Completed folds: ${snapshot.count}. Punch ${snapshot.punch>=0?'complete':'not yet'}.`);
+}
+function drawFoldStatic(snapshot){
+  const art=ink.foldArt;art.current.textContent='';
+  foldPaper(art.current,snapshot.punch>=0?FoldedNote.initialStrip(G.B.w-1):snapshot.paper,{holes:snapshot.holes,guides:snapshot.count<2,selected:G.scene().cursor%G.B.w});
+  if(snapshot.punch<0&&snapshot.count===2&&!foldDraft?.punch){const u=360/G.B.w,c=G.scene().cursor%G.B.w-1;foldSvg('circle',{cx:u*(c+1.5),cy:137.5,r:Math.min(9,u*.24),class:'fold-punch-preview'},art.current);}
+}
+function foldUnfoldPose(snapshot,t){
+  const original=FoldedNote.initialStrip(G.B.w-1),once=FoldedNote.fold(original,snapshot.folds[0]);
+  if(t<.5)foldPose(ink.foldArt.current,once,snapshot.folds[1],1-t*2,snapshot.holes);
+  else foldPose(ink.foldArt.current,original,snapshot.folds[0],1-(t-.5)*2,snapshot.holes);
+}
+function paintFoldUI(){
+  if(!G.foldMode){$('foldStage').hidden=true;foldPrevious=null;return;}
+  $('foldStage').hidden=false;board.classList.toggle('fold-complete',G.punched()>=0);
+  const snapshot=foldSnapshot(),fresh=!ink.foldArt;
+  if(fresh){
+    const root=board.children[board.children.length-1];root.setAttribute('preserveAspectRatio','none');const art=foldSvg('svg',{x:0,y:0,width:G.B.w,height:3,viewBox:'0 0 360 230',preserveAspectRatio:'none',class:'fold-material','aria-hidden':'true'},root),u=360/G.B.w;
+    const defs=foldSvg('defs',{},art),shade=foldSvg('linearGradient',{id:'fold-hole-shade',x1:0,y1:0,x2:0,y2:1},defs);for(const[offset,color]of [[0,'#b8a3ce'],[.2,'#e5dbed'],[.7,'#f1ebf5'],[1,'#faf7fb']])foldSvg('stop',{offset,'stop-color':color},shade);
+    const target=foldSvg('g',{class:'fold-template'},art);foldSvg('rect',{x:u,y:24,width:(G.B.w-1)*u,height:42,rx:2,class:'fold-template-sheet'},target);
+    for(let i=1;i<G.B.w-1;i++)foldSvg('line',{x1:u*(i+1),x2:u*(i+1),y1:26,y2:64,class:'fold-template-line'},target);
+    for(const c of game.levels[li].holes)foldSvg('circle',{cx:u*(c+1.5),cy:45,r:Math.min(7,u*.19),class:'fold-target-hole'},target);
+    const mark=foldSvg('g',{transform:`translate(${u*.5} 45)`,class:'fold-target-mark'},target);foldSvg('circle',{cx:0,cy:0,r:6},mark);foldSvg('path',{d:'M-9 0h18M0-9v18'},mark);
+    ink.foldArt={root:art,target,current:foldSvg('g',{class:'fold-current'},art),stage:foldSvg('g',{},art)};
+  }
+  cells.forEach(cell=>{for(let j=0;j<2;j++)cell.children[j].setAttribute('aria-hidden','true');});foldStages(snapshot);
+  const prior=foldPrevious?.model===G?foldPrevious:null,changed=prior&&(prior.count!==snapshot.count||prior.punch!==snapshot.punch);
+  foldPrevious=snapshot;
+  if(foldDraft?.model===G)return;
+  if(prior&&Math.abs(prior.count-snapshot.count)>1){foldRelease=null;stopMoreAnimation();drawFoldStatic(snapshot);return;}
+  if(!changed&&!fresh&&foldBusy)return;
+  if(!changed||window.matchMedia('(prefers-reduced-motion: reduce)').matches){drawFoldStatic(snapshot);return;}
+  const release=foldRelease;foldRelease=null;stopMoreAnimation();foldBusy=true;const model=G;
+  for(const c of cells)if(c.classList.contains('fold-row-1'))c.classList.add('more-paper-moving');
+  const finish=()=>{foldBusy=false;for(const c of cells)c.classList.remove('more-paper-moving');if(G===model)drawFoldStatic(foldSnapshot());};
+  if(prior.count!==snapshot.count){
+    const forward=snapshot.count>prior.count,before=forward?prior.paper:snapshot.paper,gap=before.length-(forward?snapshot.paper:prior.paper).length,from=release?.model===G?release.t:0;
+    runMoreAnimation(t=>foldPose(ink.foldArt.current,before,gap,forward?from+(1-from)*t:1-t),finish,240);
+  }else{
+    const punched=snapshot.punch>=0?snapshot:prior,forward=snapshot.punch>=0;
+    runMoreAnimation(t=>foldUnfoldPose(punched,forward?t:1-t),finish,280);
+  }
+}
+function cancelFoldUI(){
+  const d=foldDraft;foldDraft=null;foldRelease=null;
+  if(d){try{board.releasePointerCapture?.(d.pointerId);}catch(_){}if(d.model===G)drawFoldStatic(foldSnapshot());}
+  if(G?.foldMode)stopMoreAnimation();
+}
+function foldPointer(e){const r=board.getBoundingClientRect();return{x:(e.clientX-r.left)*360/r.width,y:(e.clientY-r.top)*230/r.height};}
+function beginFoldGesture(e){
+  if(foldDraft||G.won()||G.punched()>=0||animTimer||e.isPrimary===false||e.button!==undefined&&e.button!==0)return;
+  const p=foldPointer(e),u=360/G.B.w,paper=G.foldedPaper(),punch=G.foldCount()===2;if(p.y<95||p.y>185||p.x<u||p.x>(paper.length+1)*u)return;
+  const col=Math.floor(p.x/u)-1,gap=Math.round(p.x/u-1+1e-7);if(punch?(col<0||col>=paper.length):(gap<1||2*gap>paper.length))return;
+  stopMoreAnimation();foldDraft={model:G,pointerId:e.pointerId,x:e.clientX,y:e.clientY,paper,gap,col,punch,moved:false,t:0,peak:0};down=null;
+  try{board.setPointerCapture(e.pointerId);}catch(_){}
+  if(!punch)foldPose(ink.foldArt.current,paper,gap,0);else moveFoldGesture(e);
+}
+function moveFoldGesture(e){
+  const d=foldDraft;if(!d||d.model!==G||e.pointerId!==d.pointerId)return;
+  if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>7)d.moved=true;e.preventDefault();
+  if(d.punch){const p=foldPointer(e),u=360/G.B.w;if(p.y<95||p.y>185||p.x<u||p.x>u*(d.paper.length+1))return;d.col=Math.min(d.paper.length-1,Math.floor(p.x/u)-1);drawFoldStatic(foldSnapshot());foldSvg('circle',{cx:u*(d.col+1.5),cy:137.5,r:Math.min(9,u*.24),class:'fold-punch-preview chosen'},ink.foldArt.current);return;}
+  const along=e.clientX-d.x;d.peak=Math.max(d.peak,along);d.t=Math.min(Math.max(0,Math.min(1,(along-7)/70)),Math.max(0,1-Math.max(0,d.peak-along-5)/25));foldPose(ink.foldArt.current,d.paper,d.gap,d.t);
+}
+function finishFoldGesture(e,cancel=false){
+  const d=foldDraft;if(!d||e&&e.pointerId!==d.pointerId)return;if(e&&!cancel)moveFoldGesture(e);const p=e?foldPointer(e):null;
+  const inside=p&&p.y>=95&&p.y<=185&&p.x>=0&&p.x<=360,valid=!cancel&&d.model===G&&inside&&(d.punch?p.x>=360/G.B.w&&p.x<(d.paper.length+1)*360/G.B.w:!d.moved||d.t>=.25),t=d.t;
+  cancelFoldUI();if(valid){foldRelease={model:G,t:d.moved?t:0};G.action(d.punch?['p',d.col]:['f',d.gap]);hintMsg=null;update();}
+}
+document.addEventListener('pointermove',moveFoldGesture,{passive:false});document.addEventListener('pointerup',e=>finishFoldGesture(e));document.addEventListener('pointercancel',e=>finishFoldGesture(e,true));
+board.addEventListener('lostpointercapture',e=>{if(foldDraft?.pointerId===e.pointerId)cancelFoldUI();});
+window.addEventListener('blur',cancelFoldUI);window.addEventListener('resize',cancelFoldUI);document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelFoldUI();});
+document.addEventListener('keydown',()=>{if(foldDraft)cancelFoldUI();});
+for(const id of ['back','info','undo','restart','leverLevel'])$(id).addEventListener('click',cancelFoldUI);
+
+// FOLD-UI-END
 // SEAM-UI-BEGIN
 // Clues remain exact quantities; dragging edits a draft of one row only.
 let seamDraft=null;
@@ -7257,6 +7402,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelTrade
     if(G.borrowMode){beginBorrowBoard(e);return;}
     if(G.faceMode){beginFaceGesture(e);return;}
     if(G.seamMode){beginSeamGesture(e);return;}
+    if(G.foldMode){beginFoldGesture(e);return;}
     if(G.pivotMode&&beginPivotGesture(e))return;
     if(G.sipMode&&beginSipGesture(e))return;
     if(game.prototype&&beginMoreGesture(e))return;
