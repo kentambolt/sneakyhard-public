@@ -2999,6 +2999,7 @@ body[data-home-view="catalogue"] #home .landing-card{z-index:20}
 #game.gravity .gravity-mode .cell.tile::before{inset:0;border-radius:0;background:var(--tile);border:.5px solid #d5c8e250;box-shadow:none;transform:none;transition:none}
 #game.gravity .gravity-mode .cell.hole::before{inset:0;border:0;border-radius:0;background:var(--hole)}
 #game.gravity .gravity-mark,#game.gravity .gravity-mode .ink polyline,#game.gravity #ruleMeter{display:none!important}
+#game.gravity #clues,#game.gravity .progress,#game.gravity .count,#game.gravity #moves,#game.gravity #remainingMoves{display:none!important}
 #game.gravity .gravity-mode .ink .goal{fill:none;stroke:none;filter:none;stroke-dasharray:none;opacity:1}
 #game.gravity .gravity-mode .ink .goal circle{stroke-dasharray:none;opacity:1}
 #game.gravity .gravity-mode .ink .gravity-inlay-fill{fill:#dfd3ed;stroke:#8d64c7;stroke-width:.03}
@@ -3008,10 +3009,6 @@ body[data-home-view="catalogue"] #home .landing-card{z-index:20}
 #game.gravity .gravity-mode .ink .gravity-glaze-ball{fill:url(#gravity-glaze);stroke:none}
 #game.gravity .gravity-mode .ink .gravity-ball-texture circle{fill:#6235a866;stroke:none}
 #game.gravity .gravity-mode .ink .gravity-ball-shine{fill:url(#gravity-shine);stroke:none}
-#game.gravity .clues.gravity-controls{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-#game.gravity .clues.gravity-controls .clue{min-height:48px;border-radius:12px}
-#game.gravity .gravity-direction-icon{width:24px;height:24px}
-#game.gravity .gravity-direction-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #game.gravity .side{background:none!important;border:0;box-shadow:none;padding:0}
 #game.gravity .board-wrap{align-self:center}
 @media(max-width:780px){
@@ -4001,7 +3998,7 @@ window.CompletionNotifications=CompletionDelivery.mount(window,[["light","m2"],[
   if(m=s.match(/^Collect dots on the way to the flag\. A hollow ring is worth zero\. Use exactly (\d+) steps; you may leave other tiles untouched\.$/))return 'Saml prikker på vej til flaget. En tom ring er nul værd. Brug præcis '+m[1]+' skridt; andre felter må gerne stå urørte.';
   if(m=s.match(/^Target for group ([A-D])\. (.+)$/))return `Mål for gruppe ${m[1]}. ${translate(m[2],'da')}`;
   if(m=s.match(/^(Upper left|Upper right|Shared centre|Lower left|Lower right|Far left|Far right|Position \d+): (\w+) ball, (\w+) target(.*)\.$/)){const places={'Upper left':'Øverst til venstre','Upper right':'Øverst til højre','Shared centre':'Fælles centrum','Lower left':'Nederst til venstre','Lower right':'Nederst til højre','Far left':'Yderst til venstre','Far right':'Yderst til højre'},colours={Coral:'koral',Sky:'lyseblå',Gold:'gul',Mint:'mint',Violet:'violet',Orange:'orange',Cyan:'cyan',Rose:'rosa',Black:'sort',White:'hvid',Purple:'lilla',Teal:'blågrøn'},tail=m[4].includes('shared by 3')?', deles af tre cirkler':m[4].includes('shared')?', deles af to cirkler':/disc [A-D]/.test(m[4])?', skive '+m[4].match(/disc ([A-D])/)[1]:m[4].includes('middle')?', midtercirkel':m[4].includes('left')?', venstre cirkel':', højre cirkel';const neuter={hvid:'hvidt',gul:'gult',lyseblå:'lyseblåt',blågrøn:'blågrønt'},aim=colours[m[3]];return (places[m[1]]||m[1].replace(/^Position (\d+)$/,'Plads $1'))+': '+colours[m[2]]+' kugle, '+(neuter[aim]||aim)+' mål'+tail+'.';}
-  if(s.includes('Use tilt buttons, keys or swipe; tiles are not tap controls.'))return s.replace(/Row (\d+), column (\d+)/,'Række $1, kolonne $2').replace(/goal ([AB])/g,'mål $1').replace(/bead ([AB])/g,'kugle $1').replace(', bead home',', kugle på mål').replace(', goal',', mål').replace(', bead',', kugle').replace('matching bead home','rigtig kugle på mål').replace('Use tilt buttons, keys or swipe; tiles are not tap controls.','Brug vippeknapper, taster eller stryg. Felterne er ikke trykknapper.');
+  if(s.includes('Drag on the board to tilt, or use arrow/WASD keys.'))return s.replace(/Row (\d+), column (\d+)/,'Række $1, kolonne $2').replace(/goal ([AB])/g,'mål $1').replace(/bead ([AB])/g,'kugle $1').replace(', bead home',', kugle på mål').replace(', goal',', mål').replace(', bead',', kugle').replace('matching bead home','rigtig kugle på mål').replace('Drag on the board to tilt, or use arrow/WASD keys.','Træk på brættet for at vippe, eller brug piletaster/WASD.');
 
   if(m=s.match(/^Next top: (.+)\.$/))return'Næste top: '+m[1]+'.';
   if(m=s.match(/^Echo next: (.+)\.$/))return'Næste ekko: '+m[1]+'.';
@@ -5584,7 +5581,7 @@ function tradeArrowIcon(el,arrows){
     });
     const cluePanel = $('clues');
     cluePanel.textContent = '';
-    cluePanel.hidden = !!G.tradeMode || (!G.chooseLie && !G.chooseItem);
+    cluePanel.hidden = !!G.gravityMode || !!G.tradeMode || (!G.chooseLie && !G.chooseItem);
     cluePanel.classList.toggle('square-controls',!!G.polygonMode);
     cluePanel.classList.toggle('inventory', !!G.chooseItem);
     cluePanel.classList.toggle('borrow-controls',!!G.borrowMode);
@@ -5618,9 +5615,8 @@ function tradeArrowIcon(el,arrows){
       btn.addEventListener('click', () => { G.chooseLie(i); hintMsg = null; update(); });
       cluePanel.appendChild(btn);
     });
-    if (G.chooseItem && !G.safeMode && !G.pivotMode) G.options.forEach((name, i) => {
+    if (G.chooseItem && !G.safeMode && !G.pivotMode && !G.gravityMode) G.options.forEach((name, i) => {
       const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'clue'; btn.textContent = name;
-      if(G.gravityMode)makeGravityDirection(btn,i,name);
       if(G.polygonMode){const art=document.createElementNS(SVGNS,'svg'),p=document.createElementNS(SVGNS,'path'),label=document.createElement('span');art.setAttribute('class','square-preview');art.setAttribute('aria-hidden','true');art.appendChild(p);btn.textContent='';btn._squareArt=art;btn._squarePath=p;btn._optionName=label;btn.append(art,label);btn.setAttribute('aria-label','Choose piece '+name);bindSquareTrayDrag(btn,i);}
       if(G.leverMode){btn._leverPinned=(lv.given||[]).some(([,n])=>n===lv.weights[i]);btn.hidden=btn._leverPinned;btn.textContent='';const value=document.createElement('span'),state=document.createElement('small');value.className='lever-option-value';state.className='lever-option-state';btn._optionName=value;btn._leverState=state;const block=document.createElement('span');block.className='lever-option-block';block.setAttribute('aria-hidden','true');btn._leverBlock=block;btn.append(value,state,block);bindLeverTrayDrag(btn,i);}
       if(G.outerMode && i<4){btn.textContent='';const label=document.createElement('span'),mini=document.createElement('span');label.textContent=name;btn._optionName=label;mini.className='outer-mini';mini.setAttribute('aria-hidden','true');btn._outerEdges=[];for(let d=0;d<4;d++){const edge=document.createElement('span');edge.className='outer-edge outer-edge-'+d;mini.appendChild(edge);btn._outerEdges.push(edge);}btn.append(label,mini);}
@@ -6577,12 +6573,6 @@ function makeGravityGoal(svg,x,y,who){
 function makeGravityBall(svg,g){
   g.append(svg('ellipse',{cx:.05,cy:.15,rx:.34,ry:.22,class:'gravity-ball-shadow'}),svg('circle',{cx:0,cy:0,r:.33,class:'gravity-glaze-ball'}));
   const texture=svg('g',{class:'gravity-ball-texture'});for(let n=0;n<18;n++)texture.appendChild(svg('circle',{r:.006}));g._gravityTexture=texture;g.append(texture,svg('circle',{cx:-.12,cy:-.16,r:.12,class:'gravity-ball-shine'}));
-}
-function makeGravityDirection(button,d,name){
-  button.textContent='';const label=document.createElement('span');label.className='gravity-direction-label';label.textContent=name;
-  const icon=gravitySVG('svg',{viewBox:'0 0 24 24','aria-hidden':'true',class:'gravity-direction-icon'});
-  icon.appendChild(gravitySVG('path',{d:'M12 19V5M5 12l7-7 7 7',transform:`rotate(${d*90} 12 12)`,fill:'none',stroke:'currentColor','stroke-width':2,'stroke-linecap':'round','stroke-linejoin':'round'}));
-  button.append(label,icon);button.setAttribute('aria-label',name);button.setAttribute('data-i18n-aria-label',name);
 }
 function gravityPoints(p){return p.map(c=>[c%4+.5,Math.floor(c/4)+.485]);}
 function drawGravityPose(points){
