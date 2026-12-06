@@ -1,43 +1,45 @@
 {
   "format": 1,
-  "games": 11,
-  "levels": 126,
-  "htmlSha256": "73b98f41e61cf20b1338e5d6a6e22aff41d9c484662c1a1715d629199799066b",
+  "games": 12,
+  "levels": 134,
+  "htmlSha256": "bdbe87de767ea331c2f32ed59b43f0274a4bb4cd7eb3c2f09be7e4f1f779f6cb",
   "localized": {
-    "da/index.html": "0b6649178a17d7b76da61315744d5f4eb3e1f73b49f1c2b37197233b7cc3df00"
+    "da/index.html": "dcd304c720907e44bbfef00629e333c064632f22245c30fb45c68b2433df62b7"
   },
   "guides": {
-    "square-one/index.html": "983430b2203dac0dd3fec2dc5bacb939beb650a6383f48cb04735ce65b5e3fc1",
-    "da/square-one/index.html": "4b7693171cca49433c8255f9de06213d27c7360e778c3d5bff447db1821cb439",
-    "trade-places/index.html": "3e9c54e5a9f9dc7b322cdaa659271c3f06772436a7d1e654b83f47c70d2fecf1",
-    "da/trade-places/index.html": "582b91f6f9cf1c175568b80d63c51696fa1e3c22c9ccff7efa9fe90e6ad6205c",
-    "one-path/index.html": "48426a6a595de5fb55f758b8c8f35f49efb6c9407525c5b3be13379abb06596b",
-    "da/one-path/index.html": "f08a6ce96c8e3bef83491622b51813787f7b7b50848661be0fa928eddbc93fc2",
-    "lockstep/index.html": "f47688d6e53e2fe1f48ff388ce02841ee8987e9433a8e1bdc28f5a267794cc47",
-    "da/lockstep/index.html": "fbb984f29def76f13a9767cc1deaeb0b382a2329bb3e4e2faba104f65bd06ae5",
-    "black-ice/index.html": "d11e28206229171ad9c31bc86316b0207d488d1d4235a62ca192888ce78a97d6",
-    "da/black-ice/index.html": "528f211c569d78599ee7a917422af737cc7e390029682538c920efabbb9295b7",
-    "crossroads/index.html": "0e84f5d9d511eccacc18f177987d65f212d38574f4ae48ec610fc3d596e9f5d2",
-    "da/crossroads/index.html": "aff84f753e1752753ddf245a5871e2a5861f98e21d0b16c38ace18fe7f541ef4",
-    "checkpoints/index.html": "6ade9f1196b417278b8c5243f38806afd22a844d2161bf3fd06c9cf346d6c023",
-    "da/checkpoints/index.html": "42e3bb9e8362c9dbf0ada6391893e60749a2386acfd914690913005ed52c7fda",
-    "one-sip/index.html": "88be96d8c337a9e802a3f1412bb4d2b468ca137a982bcba2c935acfdcda5723c",
-    "da/one-sip/index.html": "bda57d5bdb461236825b06d0b92ab827b9ab5bdbb09e8cb91286afcd4e48a895",
-    "small-lever/index.html": "98fd11ecb355a502fc408cb014d79ebf2ad3a6c684cb0493ad36036d0f4c2483",
-    "da/small-lever/index.html": "c246188fc1ec322f922b145f121e20709d9c2a673a3876abbb04d555eb220479",
-    "blind-spot/index.html": "7a5bc4c80ddacd4e81eb9992a29bec7192dfeca4b016f526fc9aad5c1b5e1d1f",
-    "da/blind-spot/index.html": "b4b6cbbc45d18054c1a26f52fc9921224e85d1a85be8da26a89f1a17738f161d",
-    "safe-squares/index.html": "f360b3d8f7a329c83edb04aade507bd5b4a10f351bf7b8e8780a2f457d89e5e5",
-    "da/safe-squares/index.html": "c748a41c0719c744566859e940d5c4092a50af02599bb20ad7aa2936be253a4f"
+    "square-one/index.html": "dea41c6d23f02abd7f3e5de231d87796d7e865d10e41d7523e89c89fd53e7577",
+    "da/square-one/index.html": "3b36429a0f28efd5347619cd30ee69a317fa5c680d96c3cb77269d617577bd4b",
+    "trade-places/index.html": "b35adba45d4f02370413675ac7960dd9ca17e2cb28a7798d9edfd0c01278b842",
+    "da/trade-places/index.html": "47e9bfab634f174aa55150aaeed3ddc44d988648a16850a20044f3d657697814",
+    "one-path/index.html": "8c59d2979a3c85548b315cf173adfa0e473700ab2e301f62c8c5b0c8cd4c308b",
+    "da/one-path/index.html": "932d383d0fbd0dd6981cd54135cf2e3a66d5b71ce4a9674400f21bccd5ffd14e",
+    "lockstep/index.html": "67256c3ac7b8f8dbec9ccaeccf8daacbdf81d5e4550199f208cd5502a146e00c",
+    "da/lockstep/index.html": "072d9d628b08698d68b33829ad7eeab7c883331a6911f57a905bc8d36ad4bb2e",
+    "black-ice/index.html": "1f7c9ebbd08fc98269e5182337d72b30baf3a393e335ad2ecccd07b11e925c2d",
+    "da/black-ice/index.html": "1e9bfb8c62c7aaeee13cf3171cb526325da61afbae19c9dec6785531d76de15a",
+    "crossroads/index.html": "434b944bd22be3f86190b6bd60edc3e7c4f04b5e1c19cb2758a3ed6097b0bc98",
+    "da/crossroads/index.html": "1440a54c3f7b2c922b1b3542f849c5672eb1e194760e9624740955646cf35471",
+    "checkpoints/index.html": "27fd6b6b5f6a23f43a610c56fd3cc6d3367e79f4b63361209f5a7c98ad149214",
+    "da/checkpoints/index.html": "c7f1ec1e0fa2e5f7a784e4833922df94b933d05d5f265f1a3e0c1a956b939917",
+    "one-sip/index.html": "19a2696f5a845bb2c4e56a01f0991336f00a90b0f551108c42d3bfedc0e0e23a",
+    "da/one-sip/index.html": "0777a4baeb0215b450be308f352b962fbb3bf82eca6b6bcdc1749df32054592d",
+    "small-lever/index.html": "683e0ea0bff438ad11fdafdeec247d67f17fa0b4db6471d3fc1147e0fb26c8c8",
+    "da/small-lever/index.html": "3408ff09d109c0ec69038e14cec475f3728b776b593e72a70d012cb2afa6b549",
+    "blind-spot/index.html": "559c8ec3c09b84394bcb3a9c19178d5bbccb628f0bed971a6c4cfc0c96b00fab",
+    "da/blind-spot/index.html": "301dff9597fc1e1fdddf3ca513a9879d8ced39e0cd5d8a44272d4c71ef1ebf87",
+    "safe-squares/index.html": "dd8f4dd6182fb62585954ab0fb2302a44520eded0fba551dbba851447d2f7bee",
+    "da/safe-squares/index.html": "2c8d251f2ed3935103a28a34f9f6ff8bf614cf17348908821293e9e3917cdc3f",
+    "shared-pivot/index.html": "62818953d2ab9f190bb70b1ff05e3b6ad0c77f61a41648c1c4a5556da2bf59c2",
+    "da/shared-pivot/index.html": "09cbe117e6bbe243d0c9970b5c46dac2ce12d504ec77b84065aa97e75541100f"
   },
   "privacy": {
     "privacy/index.html": "27ed0389ea768dadf346f9a6ef883a1f14980e5a53237a170ed3817262ca2048",
     "da/privacy/index.html": "7fe5367a0115467a30b95cef631f496ec3c8c8adf00ce08235d615fcfceeb314"
   },
   "catalogues": {
-    "games/index.html": "5e6098ef672cfd03f6029272ce424e16e866ac573c887c802e48e24782962fe5",
-    "da/games/index.html": "cb349cbbc7167da7d43f3bf721e2c7acb2647a4a44c0c331e95a39e4d5221e30",
-    "preview/games/index.html": "3b237756dbb17f6276f70de813169a40373514291a4d32a92e242c6e4f9fe61f"
+    "games/index.html": "8aca989f75ebf78766d04baeae73684fd3e4d9ffbc8a3cb05a38458555837adc",
+    "da/games/index.html": "6745075b154632763e44a5ee0c1d5708e1786d2f04c6ca4da95777a78a418407",
+    "preview/games/index.html": "4a6c65c56554e1cb4ae92a4e38d8975c21c56eca1c2f1d2085b45eeedc05b0b4"
   },
   "brandAssets": {
     "assets/brand/sneakyhard-original.png": "e0e6498d6690f107d11442fab018cf0e29c2aeb26998c6c4a3252e583d99ea03"
@@ -54,6 +56,7 @@
     "assets/thumbnails/post.jpg": "626782233abe632885fec45a71d335c77f9e1a4c1938697ebca5fd88d12f88ce",
     "assets/thumbnails/light.jpg": "bb806fc9e26b7ffcb273ec327524630c757100337ef3e2d6d8de3db47e60f536",
     "assets/thumbnails/safe.jpg": "870fda47d380e056b55be0dd06b8a10c9ce5c146d21972877197306a89930fe4",
+    "assets/thumbnails/pivot.jpg": "4ae9372191f1b0a0df92d564062d15826b51c467d98c16415207dd16251e7f5d",
     "assets/social/home-en.jpg": "d3bb382a9e154592f006ffbd969d3431427f5487bbdb1f5f00ed078e2c6663a8",
     "assets/social/home-da.jpg": "0c07c953796f20aeb8d04f472e2407cfa78ec0dc147d874d006ee9e2df667d60",
     "assets/social/square-en.jpg": "ebd6eef00ac72ae51a0a674267f22a4d86439c755a96bfde4352ad1576256587",
@@ -77,6 +80,8 @@
     "assets/social/light-en.jpg": "f27546ec92009cf7be09c2361ec97dd46ba621b0a55eae96b19eae58ec42f3db",
     "assets/social/light-da.jpg": "d0062bb39de6a7072b06086a032fb8a595c2c6f1cbb04182f2b62b74d76f5f99",
     "assets/social/safe-en.jpg": "975e8b0d33834f320e30a73bc9a2ea1275d7debde67913dbb1405df938820b9c",
-    "assets/social/safe-da.jpg": "b8f9ee52f823ff7d82bbd6c382b3595edaabd4a47187735eca1ec1d6c987eb3a"
+    "assets/social/safe-da.jpg": "b8f9ee52f823ff7d82bbd6c382b3595edaabd4a47187735eca1ec1d6c987eb3a",
+    "assets/social/pivot-en.jpg": "fdb5b8c3c362f25acb8e7b10ae307235047eebe125b4cd0f648cdf6fb7a3e324",
+    "assets/social/pivot-da.jpg": "ef0b1247ef024f924c9ec3ca569dd3c09950bbc3842941d85e74e1d05d4cc099"
   }
 }
