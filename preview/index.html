@@ -2799,6 +2799,11 @@ body[data-home-view="catalogue"] #home .landing-card{z-index:20}
 /* Square Packing: one tray button stands for all identical squares, so it gets the whole row; the frame of a packing
    puzzle has sharp corners because squares sit flush in them. */
 #game.square.square-frame .board.polygon-mode{border-radius:0}
+#game.square.square-frame .square-piece{stroke:none;fill-opacity:1}
+#game.square.square-frame .square-piece.selected{stroke:none;fill:#796bdc}
+#game.square.square-frame .square-piece.conflict{stroke:none;fill:#cb8192}
+#game.square.square-frame .square-snap-outline{display:none}
+#game.square.square-frame .square-piece:focus-visible{outline:none;stroke:none;fill:#6654c5}
 #game.square.square-single .square-controls,#game.square.square-single .square-controls:has(> .clue:nth-child(3):last-child),#game.square.square-single .square-controls:has(> .clue:nth-child(4):last-child){grid-template-columns:minmax(0,1fr)}
 #game.square.square-single .square-controls .clue{justify-content:flex-start;justify-self:start;width:auto;min-width:min(100%,190px);min-height:56px;padding:8px 16px 8px 10px;gap:12px;font-weight:600}
 #game.square.square-single .square-preview{width:38px;height:38px}
@@ -4288,10 +4293,10 @@ body:has(#game.seat:not([hidden])){background:#fff}
 //
 // The engine speaks the page's polygon interface (the one Square One uses): board coordinates run 0..12 across
 // the frame, pieces are drawn from scene().polygons, the tray from preview(i), and pointerStart / pointerMove /
-// pointerEnd drive dragging. Snapping is magnetic: the frame and the edges of placed squares pull a dragged square
-// from about 30% of its side away, the nearest spot wins (one touching two things gets a small bonus), and a spot that overlaps or leaves
-// the frame is never chosen. A drop with no free contact spot that near is pulled to the nearest one within a whole side, so a
-// square, straight or turned, does not stay stuck inside another. The level is won as soon as every square is inside the frame without overlap.
+// pointerEnd drive dragging. Finite contact boundaries pull from about 30% of a side away (a little more at a corner).
+// The nearest legal position wins, with a small bonus for real simultaneous contacts. Extended edge lines are not contacts.
+// Only an overlapping drop searches up to a whole side for a free position; a distant free drop stays under the pointer.
+// The level is won as soon as every square is inside the frame without overlap.
 (function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else root.SquarePacking=factory();})(typeof self!=='undefined'?self:this,function(){
   const SIDES={5:2+Math.SQRT1_2,10:3+Math.SQRT1_2,17:4+Math.SQRT1_2},B=12,EPS=1e-6,COLOUR='#9086F8';
   const rad=a=>a*Math.PI/180;
@@ -4300,6 +4305,10 @@ body:has(#game.seat:not([hidden])){background:#fff}
   // Separating-axis test; touching edges do not overlap.
   function overlaps(a,b,tol=EPS){for(const poly of [a,b])for(let k=0;k<4;k++){const e=[poly[(k+1)%4][0]-poly[k][0],poly[(k+1)%4][1]-poly[k][1]],l=Math.hypot(...e),ax=[-e[1]/l,e[0]/l],pa=a.map(p=>p[0]*ax[0]+p[1]*ax[1]),pb=b.map(p=>p[0]*ax[0]+p[1]*ax[1]);if(Math.min(Math.max(...pa),Math.max(...pb))-Math.max(Math.min(...pa),Math.min(...pb))<=tol)return false;}return true;}
   const inside=(poly,tol=EPS)=>poly.every(([x,y])=>x>=-tol&&y>=-tol&&x<=B+tol&&y<=B+tol);
+  const cross=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+  function hull(points){const ps=points.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]),half=arr=>{const out=[];for(const p of arr){while(out.length>1&&cross(out.at(-2),out.at(-1),p)<=1e-10)out.pop();out.push(p);}return out;};return half(ps).slice(0,-1).concat(half(ps.slice().reverse()).slice(0,-1));}
+  function project(p,a,b){const dx=b[0]-a[0],dy=b[1]-a[1],u=Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy)));return[a[0]+u*dx,a[1]+u*dy];}
+  function intersection(a,b,c,d){const ux=b[0]-a[0],uy=b[1]-a[1],vx=d[0]-c[0],vy=d[1]-c[1],det=ux*vy-uy*vx;if(Math.abs(det)<1e-10)return null;const dx=c[0]-a[0],dy=c[1]-a[1],s=(dx*vy-dy*vx)/det,t=(dx*uy-dy*ux)/det;return s>=-1e-9&&s<=1+1e-9&&t>=-1e-9&&t<=1+1e-9?[a[0]+s*ux,a[1]+s*uy]:null;}
   function validate(lv){if(!lv||!SIDES[lv.n]||lv.w!==12||lv.h!==12)throw new Error('Square Packing needs n = 5, 10 or 17 on the 12-unit board');return lv;}
   // A reference packing in board units, from the k + 1/sqrt2 construction: staircases in two opposite corners,
   // single squares in the other two, 45-degree squares on the anti-diagonal. Used by tests and the builder only.
@@ -4316,20 +4325,24 @@ body:has(#game.seat:not([hidden])){background:#fff}
     const current=()=>{const a=copy();if(draft)a[selected]={...draft};return a;};
     // Keep the whole square on the board.
     const clamp=(x,y,angle)=>{const e=angle%90?t*Math.SQRT1_2:t/2;return{x:Math.max(e,Math.min(B-e,x)),y:Math.max(e,Math.min(B-e,y))};};
-    // Magnetic snap: constraint lines from the frame and from placed squares close enough to touch (x, y).
-    // Far squares are ignored: their lines are alignments, not contacts, and pulled the 45-degree squares apart.
-    function snap(i,x,y,angle){return snapWithin(i,x,y,angle,reach)||snapWithin(i,x,y,angle,t)||clamp(x,y,angle);}
-    // Candidate spots within `r` of (x, y): on one contact line, or where two meet. Returns the nearest spot that
+    // Magnetic snap to finite contact segments, independent of straight/45-degree orientation.
+    function snap(i,x,y,angle){const near=snapWithin(i,x,y,angle,reach);if(near)return near;const raw=clamp(x,y,angle),v=corners(raw.x,raw.y,angle,t),blocked=tiles.some((o,j)=>j!==i&&o.x!==null&&overlaps(v,poly(o,j)));return blocked?snapWithin(i,x,y,angle,t)||raw:raw;}
+    // Candidate spots near (x, y): on one finite contact segment, or where two meet. Returns the nearest spot that
     // neither overlaps nor leaves the frame, or null. snap() tries the normal reach first; when that finds nothing (the
     // drop would overlap), it pulls from up to a whole side away, so a square never stays stuck in another one.
-    function snapWithin(i,x,y,angle,r){const rel=corners(0,0,angle,t),xs=rel.map(p=>p[0]),ys=rel.map(p=>p[1]),lines=[];
-      const add=(a,b,c)=>{if(Math.abs(a*x+b*y-c)<r)lines.push({a,b,c});};
-      add(1,0,-Math.min(...xs));add(1,0,B-Math.max(...xs));add(0,1,-Math.min(...ys));add(0,1,B-Math.max(...ys));
-      tiles.forEach((o,j)=>{if(j===i||o.x===null||Math.hypot(o.x-x,o.y-y)>t*Math.SQRT2+r)return;const q=corners(o.x,o.y,o.angle,t);for(const ang of [angle,angle+90,o.angle,o.angle+90]){const a=Math.cos(rad(ang)),b=Math.sin(rad(ang)),A=rel.map(p=>p[0]*a+p[1]*b),Bp=q.map(p=>p[0]*a+p[1]*b);add(a,b,Math.max(...Bp)-Math.min(...A));add(a,b,Math.min(...Bp)-Math.max(...A));}});
-      const cand=[];for(const l of lines){const d=l.c-l.a*x-l.b*y;cand.push({x:x+l.a*d,y:y+l.b*d,contacts:1});}
-      for(let a=0;a<lines.length;a++)for(let b=0;b<a;b++){const u=lines[a],v=lines[b],det=u.a*v.b-v.a*u.b;if(Math.abs(det)>.1){const p={x:(u.c*v.b-v.c*u.b)/det,y:(u.a*v.c-v.a*u.c)/det};if(Math.hypot(p.x-x,p.y-y)<r*1.4)cand.push({...p,contacts:2});}}
-      const ok=p=>{const v=corners(p.x,p.y,angle,t);return inside(v,1e-4)&&tiles.every((o,j)=>j===i||o.x===null||!overlaps(v,corners(o.x,o.y,o.angle,t),1e-4));};
-      const cost=p=>Math.hypot(p.x-x,p.y-y)-(p.contacts===2?.35*reach:0);cand.sort((a,b)=>cost(a)-cost(b));const best=cand.find(ok);return best?{x:best.x,y:best.y}:null;}
+    function snapWithin(i,x,y,angle,r){
+      const rel=corners(0,0,angle,t),e=angle%90?t*Math.SQRT1_2:t/2,segments=[],at=[x,y],add=(a,b,owner)=>segments.push({a,b,owner});
+      const frame=[[e,e],[B-e,e],[B-e,B-e],[e,B-e]];frame.forEach((p,k)=>add(p,frame[(k+1)%4],'wall'+k));
+      // The boundary of other - moving is exactly the set of touching translations.
+      // Its finite segments include vertex/edge, partial edge/edge and corner contacts.
+      tiles.forEach((o,j)=>{if(j===i||o.x===null||Math.hypot(o.x-x,o.y-y)>t*Math.SQRT2+r*1.4)return;const q=poly(o,j),boundary=hull(q.flatMap(a=>rel.map(b=>[a[0]-b[0],a[1]-b[1]])));boundary.forEach((a,k)=>add(a,boundary[(k+1)%boundary.length],j));});
+      const nearby=segments.filter(s=>Math.hypot(...project(at,s.a,s.b).map((v,k)=>v-at[k]))<=r*1.4+EPS),cand=[];
+      for(const s of nearby){cand.push(project(at,s.a,s.b),s.a,s.b);}
+      for(let a=0;a<nearby.length;a++)for(let b=0;b<a;b++){const u=nearby[a],v=nearby[b];if(u.owner===v.owner)continue;const p=intersection(u.a,u.b,v.a,v.b);if(p)cand.push(p);}
+      const ok=p=>{const v=corners(p[0],p[1],angle,t);return inside(v,1e-8)&&tiles.every((o,j)=>j===i||o.x===null||!overlaps(v,poly(o,j),1e-8));};
+      const scored=cand.filter(p=>Math.hypot(p[0]-x,p[1]-y)<=r*1.4+EPS&&ok(p)).map(p=>{const owners=new Set(nearby.filter(s=>{const q=project(p,s.a,s.b);return Math.hypot(q[0]-p[0],q[1]-p[1])<1e-7;}).map(s=>s.owner));return{p,cost:Math.hypot(p[0]-x,p[1]-y)-Math.min(2,owners.size-1)*.35*reach};});
+      scored.sort((a,b)=>a.cost-b.cost);const clean=v=>Math.abs(v-e)<1e-8?e:Math.abs(v-(B-e))<1e-8?B-e:v;return scored.length?{x:clean(scored[0].p[0]),y:clean(scored[0].p[1])}:null;
+    }
     function apply(i,next){if(won()&&next)return false;const before=tiles[i];if(next&&before.x!==null&&Math.abs(before.x-next.x)<1e-9&&Math.abs(before.y-next.y)<1e-9&&before.angle===next.angle)return false;
       history.push({i,before:{...before}});tiles[i]=next?{...next}:{x:null,y:null,angle:before.angle};selected=i;return true;}
     const firstFree=()=>tiles.findIndex(q=>q.x===null);
@@ -4512,9 +4525,9 @@ body:has(#game.seat:not([hidden])){background:#fff}
  function card(id,lv){if(!kinds[id])throw Error('Missing mechanic card '+id);const a=[],add=(...s)=>a.push(...s),I=(kind,x,y,scale=1,value=1)=>add(group(x,y,scale,icon(kind,value).nodes)),arrow=(x,y,colour=C.blue)=>add(p(`M${x} ${y}h18m-5-5 5 5-5 5`,{stroke:colour})),ball=(x,y,colour=C.blue,rad=7)=>add(c(x,y,rad,{fill:colour,stroke:'#ffffff50','stroke-width':1})),tile=(x,y,colour=C.dark)=>add(r(x,y,22,22,{fill:colour}));
   switch(id){
    case 'squarepack':{// The empty frame and identical squares waiting beside it, one turned 45 degrees: the set, never a packing.
-    add(r(8,8,64,64,{rx:2,fill:'#f4eefb',stroke:C.line,'stroke-width':1.5}));
-    for(const[x,y]of [[80,10],[100,10],[80,32],[100,32]])add(r(x,y,16,16,{rx:1.5,fill:'#9086F8',stroke:'#6f63d8','stroke-width':1}));
-    add(p('M98 54l11 11-11 11-11-11Z',{fill:'#9086F8',stroke:'#6f63d8','stroke-width':1}));
+    add(r(8,8,64,64,{rx:0,fill:'#f4eefb',stroke:C.line,'stroke-width':1.5}));
+    for(const[x,y]of [[80,10],[100,10],[80,32],[100,32]])add(r(x,y,16,16,{rx:0,fill:'#9086F8',stroke:'none'}));
+    add(p('M98 54l11 11-11 11-11-11Z',{fill:'#9086F8',stroke:'none'}));
     break;}
    case 'safe':{// An empty chessboard and the five kinds of piece waiting beside it: the set, never a placement.
     const paths=(typeof SafeSquares!=='undefined'?SafeSquares:require('./safe-squares')).PIECE_PATHS;

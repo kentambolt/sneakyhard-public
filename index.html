@@ -2814,6 +2814,11 @@ body[data-home-view="catalogue"] #home .landing-card{z-index:20}
 /* Square Packing: one tray button stands for all identical squares, so it gets the whole row; the frame of a packing
    puzzle has sharp corners because squares sit flush in them. */
 #game.square.square-frame .board.polygon-mode{border-radius:0}
+#game.square.square-frame .square-piece{stroke:none;fill-opacity:1}
+#game.square.square-frame .square-piece.selected{stroke:none;fill:#796bdc}
+#game.square.square-frame .square-piece.conflict{stroke:none;fill:#cb8192}
+#game.square.square-frame .square-snap-outline{display:none}
+#game.square.square-frame .square-piece:focus-visible{outline:none;stroke:none;fill:#6654c5}
 #game.square.square-single .square-controls,#game.square.square-single .square-controls:has(> .clue:nth-child(3):last-child),#game.square.square-single .square-controls:has(> .clue:nth-child(4):last-child){grid-template-columns:minmax(0,1fr)}
 #game.square.square-single .square-controls .clue{justify-content:flex-start;justify-self:start;width:auto;min-width:min(100%,190px);min-height:56px;padding:8px 16px 8px 10px;gap:12px;font-weight:600}
 #game.square.square-single .square-preview{width:38px;height:38px}
