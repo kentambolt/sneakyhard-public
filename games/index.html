@@ -3531,6 +3531,12 @@ body:has(#game.ferry:not([hidden])){background:#fff}
 .ferry-announcement{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.ferry-full>.ferry-capacity-tint{animation:none;opacity:.65}}
 
+.ferry-sailing-controls{display:none}
+#game.ferry .ferry-sailing-controls{display:flex;gap:8px;width:100%;min-height:48px}
+#game.ferry .ferry-sailing-controls>.btn{flex:1;min-width:0}
+#game.ferry #ferrySailBack{min-height:48px;background:linear-gradient(165deg,#9743df,#7334bd);color:#fff;border:1px solid #aa72d6;border-radius:999px;box-shadow:inset 0 2px 2px #ffffff38,0 3px 4px #56327233;font-weight:700;font-size:22px}
+#game.ferry #ferrySailBack[hidden]{display:none}
+
 /* Living clues belong to characters, props and chairs, never separate rule cards. */
 body:has(#game.seat:not([hidden])){background:#fff}
 #game.seat.compact .board.seat-mode{max-width:min(500px,calc((100dvh - 228px) * var(--seat-w) / var(--seat-h)))!important}
@@ -3736,7 +3742,7 @@ body:has(#game.seat:not([hidden])){background:#fff}
         <div class="inside-previews" id="insidePreviews" aria-label="Cards in current poses and upright front and back references" hidden></div>
         <div class="strip-previews" id="stripPreviews" hidden></div>
         <p class="lever-task" id="leverTask" hidden></p>
-        <button class="btn go" id="ferrySail" hidden>Sail</button>
+        <div class="ferry-sailing-controls"><button class="btn go" id="ferrySailBack" hidden>Sail left</button><button class="btn go" id="ferrySail" hidden>Sail</button></div>
         <div class="clues" id="clues" role="group" aria-label="Choose the one false clue" hidden></div>
         <button class="btn pivot-display" id="pivotSymbols" type="button" aria-pressed="false" hidden>Symbols</button><div class="polygon-actions" id="polygonActions" hidden><button class="btn" id="rotatePiece" type="button">Rotate<svg class="ui-inline-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4.6h-4.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="btn" id="flipPiece" type="button">Flip<svg class="ui-inline-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 12h15M8.5 8l-4 4 4 4M15.5 8l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="btn" id="liftPiece" type="button">Remove</button></div>
         <div class="actions" id="gameActions">
@@ -7982,50 +7988,61 @@ for(const id of ['back','info','undo','restart','leverLevel'])$(id).addEventList
 (function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else root.FerryArt=factory();})(typeof self!=='undefined'?self:this,function(){
  const FERRY_DESIGN_ASSETS={};
  const assets=Object.keys(FERRY_DESIGN_ASSETS).length?FERRY_DESIGN_ASSETS:typeof module==='object'&&module.exports?require('./ferry-design-assets')():{};
- const names=['Rabbit','Goat','Carrots','Cabbages'],danish=['Kanin','Ged','Gulerødder','Kål'];
+ const names=['Rabbit','Goat','Carrots','Cabbages','Fox','Wolf'],danish=['Kanin','Ged','Gulerødder','Kål','Ræv','Ulv'];
  let basketClipSerial=0;
  const n=(tag,attrs={},children=[])=>({tag,attrs,children}),path=(d,fill,more={})=>n('path',{d,fill,...more}),rect=(x,y,width,height,fill,more={})=>n('rect',{x,y,width,height,rx:7,fill,...more}),circle=(cx,cy,r,fill)=>n('circle',{cx,cy,r,fill}),use=(i,x,y,size=36)=>n('use',{href:'#ferry-item-'+i,x,y,width:size,height:size});
  const image=(key,x,y,width,height,more={})=>n('image',{href:assets[key],x,y,width,height,preserveAspectRatio:'none',...more});
  function symbols(){return n('defs',{},[
-  ...['rabbit','goat','carrot','cabbage'].map((key,i)=>n('symbol',{id:'ferry-item-'+i,viewBox:'0 0 40 40'},[image(key,0,0,40,40, {preserveAspectRatio:'xMidYMid meet'})])),
+  ...['rabbit','goat','carrot','cabbage','fox','wolf'].map((key,i)=>n('symbol',{id:'ferry-item-'+i,viewBox:'0 0 40 40'},[image(key,0,0,40,40, {preserveAspectRatio:'xMidYMid meet'})])),
   n('filter',{id:'ferry-reject-tint'},[n('feColorMatrix',{type:'matrix',values:'0 0 0 0 .85 0 0 0 0 .12 0 0 0 0 .2 0 0 0 1 0'})]),
   n('filter',{id:'ferry-paper-shadow',x:'-30%',y:'-30%',width:'170%',height:'180%'},[n('feDropShadow',{dx:0,dy:2,stdDeviation:1.6,'flood-color':'#473f24','flood-opacity':.23})])
  ]);}
  function boatGeometry(lv){return {width:lv.capacity*45+58,step:38,cargoX:49,seatY:12,seatWidth:33,seatHeight:32,gap:5,hullY:-2,hullHeight:75};}
+ function bankRegion(lv,b){return lv.banks===3?{x:[4,142,280][b],w:76,dropX:[1,135,269][b],dropW:90}:lv.weights.length>4?{x:b?256:8,w:96,dropX:b?246:3,dropW:110}:{x:b?240:8,w:112,dropX:b?224:3,dropW:132};}
+ const bankOf=(lv,s,i)=>Math.floor(s.mask/(lv.banks??2)**i)%(lv.banks??2);
  function layout(lv,s,selected){
-  const geometry=boatGeometry(lv),step=geometry.step,boat={x:s.boat?360-geometry.width-8:8,y:319,w:geometry.width,h:69},groups=[];let slot=0;
-  for(let i=0;i<4;i++){const aboard=!!(selected>>i&1),bank=s.mask>>i&1,count=lv.weights[i],unit=aboard?step:Math.min(34,100/count),w=aboard?count*step-geometry.gap:112;
-   groups.push({i,count,aboard,bank,x:aboard?boat.x+geometry.cargoX+slot*step:bank?240:8,y:aboard?boat.y+geometry.seatY:51+i*62,w,h:52,unit,slot,goal:lv.goal>>i&1});if(aboard)slot+=count;
+  const geometry=boatGeometry(lv),step=geometry.step,boat={x:8+(360-geometry.width-16)*s.boat/((lv.banks??2)-1),y:319,w:geometry.width,h:69},groups=[];let slot=0;
+  for(let i=0;i<lv.weights.length;i++){const aboard=!!(selected>>i&1),bank=bankOf(lv,s,i),count=lv.weights[i],region=bankRegion(lv,bank),unit=aboard?step:Math.min(lv.banks===3?26:34,(region.w-12)/count),w=aboard?count*step-geometry.gap:region.w;
+   groups.push({i,count,aboard,bank,x:aboard?boat.x+geometry.cargoX+slot*step:region.x,y:aboard?boat.y+geometry.seatY:lv.weights.length===6?44+i*41:lv.weights.length===5?45+i*50:51+i*62,w,h:lv.weights.length===6?39:52,unit,slot,goal:bankOf(lv,{mask:lv.goal},i)});if(aboard)slot+=count;
   }return {boat,groups,step,used:slot};
  }
  function group(lv,p){
-  const a=[],size=p.aboard?Math.round(p.unit*(p.count>1?1.2:1.07)):p.count===1?78:Math.min(48,p.unit+10),total=p.count*p.unit,offset=(p.w-total)/2;
+  const a=[],size=p.aboard?Math.round(p.unit*(p.count>1?1.2:1.07)):p.count===1?(lv.weights.length===6?40:lv.weights.length===5?58:lv.banks===3?64:78):Math.min(lv.weights.length===6?40:48,p.unit+10),total=p.count*p.unit,offset=(p.w-total)/2;
   let basket;
   if(p.count>1){
    // The entire container belongs to the moving group and is above every seat.
    // Per-render IDs also separate hidden catalogue clips from the active scene.
-   const id='ferry-basket-front-'+(++basketClipSerial);basket={x:p.aboard?-3:0,y:p.aboard?-3-boatGeometry(lv).seatY:17,w:p.w+(p.aboard?6:0),h:p.aboard?60:34,id};
+   const id='ferry-basket-front-'+(++basketClipSerial);basket={x:p.aboard?-3:0,y:p.aboard?-3-boatGeometry(lv).seatY:lv.weights.length===6?14:17,w:p.w+(p.aboard?6:0),h:p.aboard?60:lv.weights.length===6?25:34,id};
    a.push(n('defs',{},[n('clipPath',{id,clipPathUnits:'objectBoundingBox'},[path('M0 .44H.018Q.025 .56 .09 .58Q.5 .62 .91 .58Q.975 .56 .982 .44H1V1H0Z','#fff')])]),image('basket',basket.x,basket.y,basket.w,basket.h,{'data-ferry-basket-layer':'back','aria-hidden':'true'}));
   }
-  for(let k=0;k<p.count;k++)a.push(use(p.i,offset+k*p.unit+(p.unit-size)/2,p.aboard&&p.count>1?-14:p.i<2&&!p.aboard&&p.count===1?-24:p.i<2?-10:-4,size));
+  const animal=p.i<2||p.i>=4;let objectY;
+  if(p.aboard)objectY=p.count>1?-14:animal?-10:-4;
+  else if(lv.weights.length===6)objectY=0;
+  else if(lv.weights.length===5&&p.i===4)objectY=p.count===1?-2:2;
+  else if(animal&&p.count===1)objectY=lv.weights.length===5?-10:lv.banks===3?-16:p.i===1?-21:-24;
+  else objectY=animal?-10:-4;
+  for(let k=0;k<p.count;k++)a.push(use(p.i,offset+k*p.unit+(p.unit-size)/2,objectY,size));
   if(basket)a.push(image('basket',basket.x,basket.y,basket.w,basket.h,{'clip-path':`url(#${basket.id})`,'data-ferry-basket-layer':'front','aria-hidden':'true'}));
-  a.push(rect(0,0,p.w,52,'transparent',{class:'ferry-hit'}),n('g',{class:'ferry-warning','aria-hidden':'true'},[circle(p.w-7,5,7,'#b02f57'),path(`M${p.w-7} 1v5m0 2v1`,'none',{stroke:'#fff','stroke-width':1.7,'stroke-linecap':'round'})]));return a;
+  a.push(rect(0,0,p.w,p.h,'transparent',{class:'ferry-hit'}),n('g',{class:'ferry-warning','aria-hidden':'true'},[circle(p.w-7,5,7,'#b02f57'),path(`M${p.w-7} 1v5m0 2v1`,'none',{stroke:'#fff','stroke-width':1.7,'stroke-linecap':'round'})]));return a;
  }
- function background(lv,s){const a=[symbols(),image('landscape',0,0,360,400)];
-  a.push(rect(s.boat?224:3,36,132,260,'none',{class:'ferry-bank-drop','aria-hidden':'true'}));
-  const x=s.boat?12:325;a.push(n('g',{transform:`translate(${x} 12)`,class:'ferry-unattended','aria-hidden':'true'},[path('M0 8Q10-4 20 8 10 20 0 8Z','none',{stroke:'#887296','stroke-width':1.5}),path('M1 18 19 0','none',{stroke:'#af4662','stroke-width':2})]));return a;
+ function background(lv,s){const a=[symbols(),image(lv.banks===3?'landscape-middle':'landscape',0,0,360,400)];
+  const region=bankRegion(lv,s.boat);a.push(rect(region.dropX,36,region.dropW,260,'none',{class:'ferry-bank-drop','aria-hidden':'true'}));
+  for(let bank=0;bank<(lv.banks??2);bank++){const r=bankRegion(lv,bank),x=r.x+r.w-23;a.push(n('g',{transform:`translate(${x} 12)`,class:'ferry-unattended','data-ferry-unattended':bank,visibility:bank===s.boat?'hidden':'visible','aria-hidden':'true'},[path('M0 8Q10-4 20 8 10 20 0 8Z','none',{stroke:'#887296','stroke-width':1.5}),path('M1 18 19 0','none',{stroke:'#af4662','stroke-width':2})]));}return a;
  }
  function boat(lv){const geometry=boatGeometry(lv),a=[image('boat',0,geometry.hullY,geometry.width,geometry.hullHeight,{class:'ferry-hull'}),image('boat',0,geometry.hullY,geometry.width,geometry.hullHeight,{class:'ferry-capacity-tint','aria-hidden':'true',filter:'url(#ferry-reject-tint)'})];
   for(let i=0;i<lv.capacity;i++)a.push(image('seat',geometry.cargoX+i*geometry.step,geometry.seatY,geometry.seatWidth,geometry.seatHeight,{class:'ferry-seat','data-ferry-seat':i}));
   a.push(image('operator',-3,-32,53,85,{preserveAspectRatio:'xMidYMid meet'}));return a;
  }
  function label(lv,p,lang='en'){
-  const da=lang==='da',name=(da?danish:names)[p.i],side=p.bank?(da?'højre bred':'right bank'):(da?'venstre bred':'left bank');
+  const da=lang==='da',name=(da?danish:names)[p.i],side=p.bank===0?(da?'venstre bred':'left bank'):lv.banks===3&&p.bank===1?(da?'midterbred':'middle bank'):(da?'højre bred':'right bank');
   return da?`${name}, ${p.count} i én gruppe. ${p.aboard?'I båden':side}. ${p.aboard?'Tryk for at tage hele gruppen af.':'Tryk eller træk hele gruppen til båden.'}`:`${name}, ${p.count} in one group. ${p.aboard?'In the boat':side}. ${p.aboard?'Press to unload the whole group.':'Press or drag the whole group into the boat.'}`;
  }
  function card(lv){const l=layout(lv,{mask:lv.start,boat:0},0);return {viewBox:'0 0 360 400',kind:'ferry',level:lv.id,nodes:[...background(lv,{boat:0}),n('g',{transform:`translate(${l.boat.x} ${l.boat.y})`},boat(lv)),...l.groups.map(p=>n('g',{transform:`translate(${p.x} ${p.y})`},group(lv,p)))]};}
- function help(){return n('svg',{viewBox:'0 0 280 88',class:'ferry-help-key',role:'img','aria-label':'Rabbit and goat eat carrots and cabbages without supervision.'},[image('rabbit',4,2,48,54,{preserveAspectRatio:'xMidYMid meet'}),image('goat',57,2,48,54,{preserveAspectRatio:'xMidYMid meet'}),path('M119 28h39m-9-8 9 8-9 8','none',{stroke:'#7947cc','stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round'}),image('carrot',172,2,46,54,{preserveAspectRatio:'xMidYMid meet'}),image('cabbage',226,2,48,54,{preserveAspectRatio:'xMidYMid meet'})]);}
- return {n,path,rect,use,symbols,boatGeometry,layout,group,background,boat,label,names,danish,card,help};
+ function help(lv={weights:[1,1,1,1]}){const rows=1+(lv.weights.length>=5?1:0)+(lv.weights.length>=6?1:0),a=[image('rabbit',4,2,43,48,{preserveAspectRatio:'xMidYMid meet'}),image('goat',51,2,43,48,{preserveAspectRatio:'xMidYMid meet'}),image('carrot',172,2,43,48,{preserveAspectRatio:'xMidYMid meet'}),image('cabbage',225,2,43,48,{preserveAspectRatio:'xMidYMid meet'})];
+  for(let row=0;row<rows;row++){const y=24+row*56;a.push(path(`M112 ${y}h39m-9-8 9 8-9 8`,'none',{stroke:'#7947cc','stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round'}));if(row===1)a.push(image('fox',35,58,45,48,{preserveAspectRatio:'xMidYMid meet'}),image('rabbit',196,58,45,48,{preserveAspectRatio:'xMidYMid meet'}));if(row===2)a.push(image('wolf',35,114,45,48,{preserveAspectRatio:'xMidYMid meet'}),image('rabbit',166,114,32,42,{preserveAspectRatio:'xMidYMid meet'}),image('goat',202,114,32,42,{preserveAspectRatio:'xMidYMid meet'}),image('fox',238,114,32,42,{preserveAspectRatio:'xMidYMid meet'}));}
+  return n('svg',{viewBox:'0 0 280 '+(rows*56),class:'ferry-help-key',role:'img'},a);}
+
+ return {n,path,rect,use,symbols,boatGeometry,bankRegion,bankOf,layout,group,background,boat,label,names,danish,card,help};
 });
 
 // Basket groups stage whole existing travellers; only sailing changes the game history.
@@ -8035,10 +8052,11 @@ function cancelFerryFeedback(){
  if(!ferryView)return;ferryView.boat.classList.remove('ferry-full');ferryView.tooltip.setAttribute('visibility','hidden');ferryView.announcement.textContent='';
  ferryView.groups.forEach((el,i)=>{el.classList.remove('ferry-risk');const label=FerryArt.label(ferryView.level,ferryView.layout.groups[i],ferryLang());el.setAttribute('aria-label',label);el.setAttribute('data-i18n-aria-label',label);const warning=Array.from(el.children).find(c=>c.getAttribute('class')==='ferry-warning');if(warning){warning.setAttribute('aria-hidden','true');warning.setAttribute('tabindex','-1');}});
 }
-function ferryConflictPairs(){const s=G.positions(),next=s.mask^G.cargo(),left=s.boat?next:15^next;return game.levels[li].edges.filter(([a,b])=>(left>>a&1)&&(left>>b&1));}
+function ferryConflictPairs(dest){const g=GuardedFerry.board(game.levels[li]);return GuardedFerry.conflicts(g,G.positions(),G.cargo(),dest);}
 function ferryConflictReason(i,pairs){
- const da=ferryLang()==='da',names=da?['Kanin','Ged','Gulerødder','Kål']:['Rabbit','Goat','Carrots','Cabbages'],others=pairs.filter(p=>p.includes(i)).map(p=>p.find(k=>k!==i)),list=[...new Set(others)].map(k=>names[k].toLowerCase()).join(da?' og ':' and ');
- return i<2?`${names[i]} ${da?'spiser':'eats'} ${list} ${da?'uden opsyn.':'without supervision.'}`:`${names[i]} ${da?'bliver spist af':'are eaten by'} ${list}.`;
+ const da=ferryLang()==='da',names=da?FerryArt.danish:FerryArt.names,byPredator=new Map();
+ for(const pair of pairs.filter(p=>p.includes(i))){const predator=pair.includes(5)?5:pair.includes(4)?4:pair[0],prey=pair.find(k=>k!==predator);if(!byPredator.has(predator))byPredator.set(predator,[]);byPredator.get(predator).push(names[prey].toLowerCase());}
+ return [...byPredator].map(([p,prey])=>names[p]+' '+(p>=4?(da?'jager':'hunts'):(da?'spiser':'eats'))+' '+prey.join(da?' og ':' and ')+' '+(da?'uden opsyn.':'without supervision.')).join(' ');
 }
 function ferryShowTooltip(i){
  if(ferryFeedback?.kind!=='unsafe'||ferryFeedback.model!==G)return;
@@ -8055,9 +8073,9 @@ function ferryWireWarning(el,i){
  for(const event of ['pointerenter','focus'])warning.addEventListener(event,()=>ferryShowTooltip(i));
  for(const event of ['pointerleave','blur'])warning.addEventListener(event,()=>ferryView?.tooltip.setAttribute('visibility','hidden'));
 }
-function ferryReject(kind){
+function ferryReject(kind,dest){
  if(kind==='full'&&ferryFeedback?.kind==='full')return;
- cancelFerryFeedback();const feedback=ferryFeedback={kind,model:G,pairs:kind==='unsafe'?ferryConflictPairs():[]};
+ cancelFerryFeedback();const feedback=ferryFeedback={kind,model:G,pairs:kind==='unsafe'?ferryConflictPairs(dest):[]};
  if(kind==='full'){
   ferryView.boat.classList.add('ferry-full');ferryView.announcement.textContent=ferrySay('No room for this whole group.','Der er ikke plads til hele gruppen.');
   feedback.timer=setTimeout(()=>{if(ferryFeedback===feedback&&G===feedback.model)cancelFerryFeedback();},650);
@@ -8066,19 +8084,19 @@ function ferryReject(kind){
 function ferryElement(spec){const el=document.createElementNS(SVGNS,spec.tag);for(const[k,v]of Object.entries(spec.attrs||{}))el.setAttribute(k,v);for(const c of spec.children||[])el.appendChild(ferryElement(c));return el;}
 function ferryLang(){return SneakyI18n.getLanguage()==='da'?'da':'en';}
 function ferrySay(en,da){return ferryLang()==='da'?da:en;}
-function syncFerryHelpKey(){const key=$('infoDetails').querySelector?.('.ferry-help-key');if(key)key.setAttribute('aria-label',ferrySay('Rabbit and goat eat carrots and cabbages without supervision.','Kanin og ged spiser gulerødder og kål uden opsyn.'));}
-function appendFerryHelpKey(details){const key=ferryElement(FerryArt.help());key.setAttribute('data-no-translate','true');details.appendChild(key);syncFerryHelpKey();}
+function syncFerryHelpKey(){const key=$('infoDetails').querySelector?.('.ferry-help-key');if(!key)return;const n=game.levels[li].weights.length;key.setAttribute('aria-label',ferrySay('Rabbit and goat eat vegetables.'+(n>=5?' Fox hunts rabbit.':'')+(n>=6?' Wolf hunts rabbit, goat and fox.':''),'Kanin og ged spiser grøntsager.'+(n>=5?' Ræv jager kanin.':'')+(n>=6?' Ulv jager kanin, ged og ræv.':'')));}
+function appendFerryHelpKey(details){const key=ferryElement(FerryArt.help(game.levels[li]));key.setAttribute('data-no-translate','true');details.appendChild(key);syncFerryHelpKey();}
 function ferryPose(el,p){el.setAttribute('transform',`translate(${p.x} ${p.y})`);}
 function cancelFerryMotion(){if(ferryMotion)cancelAnimationFrame(ferryMotion.raf);ferryMotion=null;}
 function cancelFerryDrag(){const d=ferryDrag;ferryDrag=null;if(d){try{board.releasePointerCapture?.(d.pointerId);}catch(_){}if(d.model===G&&ferryView?.model===G)ferryPose(d.el,d.from);ferryView?.root.classList.remove('ferry-dropping','ferry-unloading');}}
 function cancelFerryUI(){cancelFerryFeedback();cancelFerryDrag();cancelFerryMotion();ferryPrevious=null;if(G?.ferryMode&&ferryView?.model===G){const p=FerryArt.layout(ferryView.level,G.positions(),G.cargo());ferryPose(ferryView.boat,p.boat);p.groups.forEach((g,i)=>ferryPose(ferryView.groups[i],g));}}
 function ferryToggle(i){
  cancelFerryDrag();
- if(!G?.ferryMode||G.won()||animTimer||G.optionDisabled(i))return;
+ if(!G?.ferryMode||G.won()||animTimer||!Number.isInteger(i)||i<0||i>=G.groupCount||G.optionDisabled(i))return;
  const lv=game.levels[li],selected=G.cargo();if(!(selected>>i&1)&&GuardedFerry.weight(GuardedFerry.board(lv),selected)+lv.weights[i]>lv.capacity){ferryReject('full');return;}
  cancelFerryFeedback();cancelFerryMotion();G.chooseItem(i);hintMsg=null;update();
 }
-function ferrySail(){cancelFerryDrag();if(!G?.ferryMode||animTimer||G.won())return;if(!G.canCross()){ferryReject('unsafe');return;}cancelFerryFeedback();G.chooseItem(4);hintMsg=null;update();}
+function ferrySail(destination){cancelFerryDrag();if(!G?.ferryMode||animTimer||G.won())return;const dest=Number.isInteger(destination)?destination:G.destination();if(dest<0||dest>=G.bankCount||Math.abs(dest-G.positions().boat)!==1)return;if(!G.canCross(dest)){ferryReject('unsafe',dest);return;}cancelFerryFeedback();G.cross(dest);hintMsg=null;update();}
 function mountFerry(){
  const lv=game.levels[li];if(GuardedFerry.weight(GuardedFerry.board(lv),G.cargo())>lv.capacity)G.clearCheck();
  const root=ferryElement({tag:'svg',attrs:{class:'ferry-scene',viewBox:'0 0 360 400',role:'group','data-no-translate':'true'}}),layout=FerryArt.layout(lv,G.positions(),G.cargo());
@@ -8094,16 +8112,19 @@ function paintFerry(){
  if(!ferryView||ferryView.model!==G||ferryView.root.parentNode!==board&&board.contains&&!board.contains(ferryView.root)){cancelFerryUI();mountFerry();}
  const lv=game.levels[li],state=G.positions(),cargo=G.cargo(),layout=FerryArt.layout(lv,state,cargo),same=ferryPrevious?.model===G,prior=ferryPrevious;
  cancelFerryMotion();ferryView.layout=layout;const language=ferryLang();
- ferryView.root.setAttribute('aria-label',ferrySay('Ferry. Move every group from left to right.','Færge. Flyt alle grupper fra venstre mod højre.'));
+ ferryView.root.setAttribute('aria-label',lv.banks===3?ferrySay('Ferry with a middle bank. Move every group from left to right. Only the ferryman’s current bank is guarded.','Færge med midterbred. Flyt alle grupper fra venstre mod højre. Kun færgemandens aktuelle bred er bevogtet.'):ferrySay('Ferry. Move every group from left to right.','Færge. Flyt alle grupper fra venstre mod højre.'));
  const pairs=ferryFeedback?.kind==='unsafe'&&ferryFeedback.model===G?ferryFeedback.pairs:[],risk=pairs.reduce((m,[a,b])=>m|1<<a|1<<b,0);
  layout.groups.forEach((p,i)=>{const el=ferryView.groups[i];if(ferryView.units[i]!==p.aboard){el.textContent='';for(const a of FerryArt.group(lv,p))el.appendChild(ferryElement(a));ferryView.units[i]=p.aboard;}ferryPose(el,p);const label=FerryArt.label(lv,p,language)+(risk>>i&1?' '+ferryConflictReason(i,pairs):'');el.setAttribute('aria-label',label);el.setAttribute('data-i18n-aria-label',label);el.setAttribute('aria-pressed',String(p.aboard));el.setAttribute('aria-disabled',String(G.won()||G.optionDisabled(i)));el.classList.toggle('unavailable',!p.aboard&&p.bank!==state.boat);el.classList.toggle('ferry-risk',!!(risk>>i&1));});
  ferryPose(ferryView.boat,layout.boat);ferryView.boat.setAttribute('aria-label',ferrySay(`Boat: ${layout.used} of ${lv.capacity} places filled.`,`Båd: ${layout.used} af ${lv.capacity} pladser fyldt.`));ferryView.boat.setAttribute('data-i18n-aria-label',ferryView.boat.getAttribute('aria-label'));
  layout.groups.forEach((p,i)=>{const el=ferryView.groups[i];ferryWireWarning(el,i);const warning=Array.from(el.children).find(c=>c.getAttribute('class')==='ferry-warning');if(warning){warning.setAttribute('aria-hidden',String(!(risk>>i&1)));warning.setAttribute('tabindex',risk>>i&1?'0':'-1');if(risk>>i&1)warning.setAttribute('aria-label',ferryConflictReason(i,pairs));}});
  board.setAttribute('data-no-translate','true');board.setAttribute('aria-label',ferrySay('Move every group from left to right. Each item takes one boat place.','Flyt alle grupper fra venstre mod højre. Hver genstand fylder én bådplads.'));board.setAttribute('data-i18n-aria-label',board.getAttribute('aria-label'));
- const btn=$('ferrySail');btn.setAttribute('data-no-translate','true');btn.hidden=G.won()&&!revealed;btn.disabled=!!animTimer;btn.textContent=ferrySay('Sail','Sejl');btn.setAttribute('aria-label',ferrySay(cargo?'Sail with the selected groups':'Sail alone',cargo?'Sejl med de valgte grupper':'Sejl alene'));btn.setAttribute('data-i18n-aria-label',btn.getAttribute('aria-label'));
+ const btn=$('ferrySail'),back=$('ferrySailBack'),middle=lv.banks===3&&state.boat===1;back.hidden=!middle;back.disabled=!!animTimer;back.setAttribute('data-no-translate','true');back.textContent=ferrySay('← Sail','← Sejl');back.setAttribute('aria-label',ferrySay('Sail to the left bank','Sejl til venstre bred'));back.setAttribute('data-i18n-aria-label',back.getAttribute('aria-label'));
+ btn.setAttribute('data-no-translate','true');btn.hidden=G.won()&&!revealed;btn.disabled=!!animTimer;btn.textContent=lv.banks===3?(G.destination()>state.boat?ferrySay('Sail →','Sejl →'):ferrySay('← Sail','← Sejl')):ferrySay('Sail','Sejl');const side=G.destination()===0?ferrySay('left bank','venstre bred'):G.destination()===G.bankCount-1?ferrySay('right bank','højre bred'):ferrySay('middle bank','midterbredden');btn.setAttribute('aria-label',lv.banks===3?ferrySay('Sail to the '+side,'Sejl til '+side):ferrySay(cargo?'Sail with the selected groups':'Sail alone',cargo?'Sejl med de valgte grupper':'Sejl alene'));btn.setAttribute('data-i18n-aria-label',btn.getAttribute('aria-label'));
  $('clues').hidden=true;$('puzzleClues').hidden=true;$('ruleMeter').hidden=true;
  // The unattended mark follows the boat's bank; it is fixed during each crossing.
- if(ferryView.root.querySelector){const mark=ferryView.root.querySelector('.ferry-unattended');if(mark)mark.setAttribute('transform',`translate(${state.boat?12:325} 12)`);const target=ferryView.root.querySelector('.ferry-bank-drop');if(target)target.setAttribute('x',state.boat?224:3);}
+ for(const mark of ferryView.root.querySelectorAll?.('[data-ferry-unattended]')||[])mark.setAttribute('visibility',Number(mark.getAttribute('data-ferry-unattended'))===state.boat?'hidden':'visible');
+ const target=ferryView.root.querySelector?.('.ferry-bank-drop');if(target)target.setAttribute('x',FerryArt.bankRegion(lv,state.boat).dropX);
+
  ferryPrevious={model:G,layout,state,cargo,moves:G.moves()};
  if(!same||ferryDrag||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const changed=layout.groups.some((p,i)=>p.x!==prior.layout.groups[i].x||p.y!==prior.layout.groups[i].y)||layout.boat.x!==prior.layout.boat.x;if(!changed)return;
@@ -8117,13 +8138,13 @@ function beginFerryDrag(e,i){
 function moveFerryDrag(e){const d=ferryDrag;if(!d||e.pointerId!==d.pointerId||d.model!==G)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;if(!d.moved&&Math.hypot(dx,dy)<7)return;d.moved=true;e.preventDefault();const r=board.getBoundingClientRect();ferryPose(d.el,{x:d.from.x+dx*360/r.width,y:d.from.y+dy*400/r.height});ferryView.root.classList.toggle('ferry-unloading',d.from.aboard);ferryView.root.classList.toggle('ferry-dropping',!d.from.aboard&&ferryView.layout.used+d.from.count<=ferryView.level.capacity);}
 function finishFerryDrag(e,cancel=false){
  const d=ferryDrag;if(!d||e.pointerId!==d.pointerId)return;if(!cancel)moveFerryDrag(e);const r=board.getBoundingClientRect(),x=(e.clientX-r.left)*360/r.width,y=(e.clientY-r.top)*400/r.height,b=ferryView?.layout.boat,inside=x>=0&&x<=360&&y>=0&&y<=400;
- const target=d.from.aboard?inside&&y<310&&(G.positions().boat?x>222:x<138):inside&&b&&x>=b.x&&x<=b.x+b.w&&y>=b.y-5&&y<=b.y+b.h;
+ const target=d.from.aboard?inside&&y<305&&x>=FerryArt.bankRegion(ferryView.level,G.positions().boat).dropX&&x<=FerryArt.bankRegion(ferryView.level,G.positions().boat).dropX+FerryArt.bankRegion(ferryView.level,G.positions().boat).dropW:inside&&b&&x>=b.x&&x<=b.x+b.w&&y>=b.y-5&&y<=b.y+b.h;
  cancelFerryDrag();if(!cancel&&d.model===G&&(!d.moved||target))ferryToggle(d.i);
 }
 document.addEventListener('pointermove',moveFerryDrag,{passive:false});document.addEventListener('pointerup',e=>finishFerryDrag(e));document.addEventListener('pointercancel',e=>finishFerryDrag(e,true));board.addEventListener('lostpointercapture',e=>finishFerryDrag(e,true));
 window.addEventListener('blur',cancelFerryUI);window.addEventListener('resize',()=>{cancelFerryUI();if(G?.ferryMode)update();});document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelFerryUI();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){cancelFerryDrag();cancelFerryFeedback();}});document.addEventListener('sneakylanguagechange',()=>{if(G?.ferryMode){ferryView?.tooltip.setAttribute('visibility','hidden');paintFerry();syncFerryHelpKey();}});
-$('ferrySail').addEventListener('click',ferrySail);
+$('ferrySail').addEventListener('click',()=>ferrySail());$('ferrySailBack').addEventListener('click',()=>ferrySail(G.positions().boat-1));
 window.addEventListener('popstate',cancelFerryUI);
 for(const id of ['info','back','undo','restart','leverLevel','menuLevels','menuRules','menuMade','menuShare'])$(id).addEventListener('click',cancelFerryUI);
 
@@ -8492,7 +8513,8 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelTrade
     if((G.borrowMode||G.remainderMode)&&!e.ctrlKey&&/^[0-9]$/.test(k)){e.preventDefault();G.chooseDigit(Number(k));hintMsg=null;update();return;}
     if(G.faceMode&&!e.ctrlKey&&/^[2-5]$/.test(k)){e.preventDefault();if(!animTimer){G.chooseItem(Number(k)-2);hintMsg=null;update();}return;}
     if(G.sipMode&&!e.ctrlKey&&(/^[1-5]$/.test(k)&&Number(k)<=G.jugCount||k==='f'||k==='e')){e.preventDefault();if(!animTimer&&!sipDrag){G.selectCell(k==='f'?G.jugCount:k==='e'?G.jugCount+1:Number(k)-1);hintMsg=null;update();}return;}
-    if(G.ferryMode&&!e.ctrlKey&&/^[1-4]$/.test(k)){e.preventDefault();ferryToggle(Number(k)-1);return;}
+    if(G.ferryMode&&game.levels[li].banks===3&&['arrowleft','arrowright'].includes(k)){e.preventDefault();ferrySail(G.positions().boat+(k==='arrowleft'?-1:1));return;}
+    if(G.ferryMode&&!e.ctrlKey&&/^[1-6]$/.test(k)){e.preventDefault();ferryToggle(Number(k)-1);return;}
     if (!e.ctrlKey && (false || G.carouselMode && /^[12]$/.test(k) || G.halfwayMode && /^[1-5]$/.test(k) || G.outerMode && /^[1-4]$/.test(k) || G.seamMode && /^[1-4]$/.test(k) || G.foldMode && /^[1-6]$/.test(k) || G.clockMode && /^[12]$/.test(k) || G.minuteMode && /^[1-4]$/.test(k) || G.weightMode && /^[12]$/.test(k) || G.spareMode && /^[1-5]$/.test(k) || G.circuitMode && /^[1-6]$/.test(k) || G.buttonsMode && /^[123]$/.test(k) || G.insideMode && /^[1-5]$/.test(k) || (G.endingsMode||G.transferMode) && /^[12]$/.test(k))) { e.preventDefault(); if(!animTimer) { G.chooseItem(Number(k)-1); hintMsg=null; update(); } return; }
     if(G.ferryMode&&(k==='enter'||k===' ')&&!G.won()){e.preventDefault();ferrySail();return;}
     if (e.target && ['BUTTON','INPUT','SELECT','TEXTAREA'].includes(e.target.tagName.toUpperCase()) && (k === 'enter' || k === ' ')) return;
