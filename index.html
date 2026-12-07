@@ -3373,6 +3373,37 @@ html:has(#game.island:not([hidden])),body:has(#game.island:not([hidden])){backgr
 #home .card:is([data-game="borrow"],[data-game="face"],[data-game="seam"],[data-game="fold"],[data-game="clock"],[data-game="minute"],[data-game="border"],[data-game="weight"],[data-game="spare"],[data-game="ping"],[data-game="circuit"],[data-game="seat"]){grid-template-rows:120px auto 1fr auto}
 #home .card .mini:is(.borrow-mini,.face-mini,.seam-mini,.fold-mini,.clock-mini,.minute-mini,.border-mini,.weight-mini,.spare-mini,.ping-mini,.circuit-mini,.seat-mini){box-sizing:border-box;width:min(100%,180px);height:120px;max-height:120px;aspect-ratio:3/2;padding:0}
 
+/* Narrow, near-square windows have vertical room: keep diagrams above their actions. */
+@media (min-width:500px) and (max-width:640px) and (min-height:420px) and (max-height:650px){
+ #game:is(.borrow,.face,.fold,.minute,.border,.weight,.spare,.ping,.circuit,.seat).compact{--prototype-board-space:calc(100dvh - 222px)}
+ #game:is(.borrow,.face,.fold,.minute,.border,.weight,.spare,.ping,.circuit,.seat).compact>.play{flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important}
+ #game:is(.borrow,.face,.fold,.minute,.border,.weight,.spare,.ping,.circuit,.seat).compact .board-wrap{flex:none!important;width:100%!important;max-width:100%!important;height:auto!important;aspect-ratio:auto!important;container-type:inline-size!important;padding:0!important;transform:none!important;align-self:center!important;justify-content:center!important;pointer-events:none}
+ #game:is(.borrow,.face,.fold,.minute,.border,.weight,.spare,.ping,.circuit,.seat).compact .board{pointer-events:auto}
+ #game:is(.borrow,.face,.fold,.minute,.border,.weight,.spare,.ping,.circuit,.seat).compact .side{flex:none!important;width:min(100%,420px)!important;max-width:420px!important;gap:8px!important}
+ #game.borrow .borrow-cue{box-sizing:border-box;height:28px;margin:0 auto 4px;padding:3px 10px;font-size:12px}
+ #game.borrow.compact .board.borrow-mode{max-width:min(500px,calc((var(--prototype-board-space) - 84px) * 5 / 3))!important}
+ #game.borrow .borrow-controls{grid-template-columns:repeat(8,minmax(0,1fr))!important;gap:6px!important;max-width:none!important;margin:0 auto!important}
+ #game.borrow .borrow-controls .clue{padding:0!important;min-height:44px;height:44px}
+ #game.face.compact .board-wrap{padding:16px 0 54px!important}
+ #game.face.compact .board.face-mode{max-width:min(600px,calc((var(--prototype-board-space) - 70px) * var(--w) / 1.55))!important}
+ #game.fold.compact .board.fold-mode{max-width:min(600px,calc(var(--prototype-board-space) * 360 / 230))!important}
+ #game.minute.compact .board.minute-mode{max-width:min(500px,calc(var(--prototype-board-space) * 360 / var(--minute-h)))!important}
+ #game.border.compact .board.border-mode{max-width:min(420px,var(--prototype-board-space))!important}
+ #game.weight.compact .board.weight-mode{max-width:min(500px,calc(var(--prototype-board-space) * var(--weight-w) / var(--weight-h)))!important}
+ #game.spare.compact .board.spare-mode{max-width:min(500px,calc(var(--prototype-board-space) * var(--spare-w) / var(--spare-h)))!important}
+ #game.ping.compact .board.ping-mode{max-width:min(360px,calc(var(--prototype-board-space) * var(--ping-w) / var(--ping-h)))!important}
+ #game.circuit.compact .board.circuit-mode{max-width:min(400px,calc(var(--prototype-board-space) * var(--circuit-w) / var(--circuit-h)))!important}
+ #game.seat.compact .board.seat-mode{max-width:min(500px,calc(var(--prototype-board-space) * var(--seat-w) / var(--seat-h)))!important}
+}
+@media (min-width:500px) and (max-width:640px) and (min-height:420px) and (max-height:500px){#game:is(.borrow,.face,.fold,.minute,.border,.weight,.spare,.ping,.circuit,.seat).compact{--prototype-board-space:calc(100dvh - 190px)}}
+@media (min-width:500px) and (max-width:640px) and (min-height:501px) and (max-height:650px){
+ html:has(#game:is(.borrow,.face,.fold,.minute,.border,.weight,.spare,.ping,.circuit,.seat).compact){scrollbar-gutter:stable}
+ #game:is(.borrow,.face,.fold,.minute,.border,.weight,.spare,.ping,.circuit,.seat) #gameActions.completion-panel{grid-template-columns:1fr 1fr;gap:18px!important;padding:10px 24px calc(10px + env(safe-area-inset-bottom))!important}
+ #game:is(.borrow,.face,.fold,.minute,.border,.weight,.spare,.ping,.circuit,.seat) #gameActions.completion-panel #status{height:30px;min-height:30px;max-height:30px;font-size:23px;line-height:30px}
+ #game:is(.borrow,.face,.fold,.minute,.border,.weight,.spare,.ping,.circuit,.seat) #gameActions.completion-panel #status::before{width:30px;height:30px;flex-basis:30px}
+ #game:is(.borrow,.face,.fold,.minute,.border,.weight,.spare,.ping,.circuit,.seat) #gameActions.completion-panel #restart{grid-column:2;grid-row:1;min-height:44px}
+}
+
 /* Cut-paper ribbon groups; whole objects use the same material on land and aboard. */
 body:has(#game.ferry:not([hidden])){background:#fff}
 #game.ferry #gameName{font-size:clamp(22px,6.6vw,32px)!important;line-height:1.15!important;letter-spacing:-.7px}
