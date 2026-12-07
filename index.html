@@ -5759,6 +5759,7 @@ document.addEventListener('sneakylanguagechange',()=>{syncMenuLanguage();if(game
     if(game.prototype||['sip','lever','light','safe'].includes(game.id)){const essential=new Set(G.essentialInstructions||[]);if(G.seatMode)appendSeatHelpKey(details);for(const text of G.instructions||[]){if(essential.has(text)&&!G.minuteMode&&!G.seatMode)continue;const p=document.createElement('p');p.textContent=text;details.appendChild(p);}}
     $('infoPanel').hidden = false;
     pushState({ view: game.id, info: true, mine: true });
+    if(['borrow','face','seam','fold','clock','minute','border','weight','spare','ping','circuit','seat'].includes(game.id))$('infoClose').focus?.();
   }
   function closeInfo() {
     if ($('infoPanel').hidden) return;
