@@ -6996,6 +6996,23 @@ const SIP_DESIGN_ASSETS={"bottle":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR
     if (strict && (Math.abs(fx - x - 0.5) > 0.36 || Math.abs(fy - y - 0.5) > 0.36)) return -1;
     return y * lv.w + x;
   }
+// PROTOTYPE-MOTION-PREFERENCE-BEGIN
+// Only the twelve prototypes in the current design pass. No preference is changed here.
+const prototypeMotionCancels=new Map([
+ ['borrow',cancelBorrowUI],['face',cancelFaceUI],['seam',cancelSeamUI],['fold',cancelFoldUI],
+ ['clock',cancelClockUI],['minute',cancelMinuteUI],['border',cancelBorderUI],['weight',cancelWeightUI],
+ ['spare',cancelSpareUI],['ping',cancelPingUI],['circuit',cancelCircuitUI],['seat',cancelSeatUI]
+]);
+const prototypeMotionPreference=window.matchMedia?.('(prefers-reduced-motion: reduce)');
+function onPrototypeMotionPreference(event){
+ if(!event.matches)return;
+ const cancel=prototypeMotionCancels.get(game?.id);if(!cancel)return;
+ cancel();update();
+}
+if(prototypeMotionPreference?.addEventListener)prototypeMotionPreference.addEventListener('change',onPrototypeMotionPreference);
+else prototypeMotionPreference?.addListener?.(onPrototypeMotionPreference);
+
+// PROTOTYPE-MOTION-PREFERENCE-END
 // SEAT-UI-BEGIN
 // Portrait references describe clues; the five movable markers each have one persistent node.
 let seatDraft=null,seatPrevious=null,seatRelease=false,seatBusy=false,seatRestoreFocus=null;
@@ -7385,11 +7402,12 @@ function mountClockArt(){
   ink.clockArt={root:art,wires,dials,pulse:moreSvg('circle',{r:4.3,opacity:0,class:'clock-signal-pulse'},art)};
 }
 function paintClockUI(){
+  const release=clockRelease;clockRelease=null;
   const now={model:G,state:G.positions(),moves:G.moves()},prior=clockPrevious?.model===G?clockPrevious:null,fresh=!ink.clockArt;if(fresh)mountClockArt();clockPrevious=now;
   if(clockDraft?.model===G)return;
   if(prior&&prior.moves===now.moves&&!fresh&&clockBusy)return;
   if(!prior||Math.abs(prior.moves-now.moves)!==1||window.matchMedia('(prefers-reduced-motion: reduce)').matches){drawClockState(now.state);return;}
-  const release=clockRelease;clockRelease=null;stopMoreAnimation();const forward=now.moves>prior.moves,start=forward?prior.state:now.state,end=forward?now.state:prior.state,side=[0,1].find(i=>start[i]!==end[i]),flipped=start[3-side]!==end[3-side];
+  stopMoreAnimation();const forward=now.moves>prior.moves,start=forward?prior.state:now.state,end=forward?now.state:prior.state,side=[0,1].find(i=>start[i]!==end[i]),flipped=start[3-side]!==end[3-side];
   if(side===undefined){drawClockState(now.state);return;}const from=release?.model===G?(flipped&&release.t<.999?release.t*.65:release.t):0;
   if(forward&&from>=.999){drawClockState(now.state);return;}clockBusy=true;const model=G;
   runMoreAnimation(t=>drawClockForward(start,end,side,forward?from+(1-from)*t:1-t),()=>{clockBusy=false;if(G===model)drawClockState(G.positions());},flipped?280:200);
@@ -7462,6 +7480,7 @@ function foldUnfoldPose(snapshot,t){
   else foldPose(ink.foldArt.current,original,snapshot.folds[0],1-(t-.5)*2,snapshot.holes);
 }
 function paintFoldUI(){
+  const release=foldRelease;foldRelease=null;
   if(!G.foldMode){$('foldStage').hidden=true;foldPrevious=null;return;}
   $('foldStage').hidden=false;board.classList.toggle('fold-complete',G.punched()>=0);
   const snapshot=foldSnapshot(),fresh=!ink.foldArt;
@@ -7481,7 +7500,7 @@ function paintFoldUI(){
   if(prior&&Math.abs(prior.count-snapshot.count)>1){foldRelease=null;stopMoreAnimation();drawFoldStatic(snapshot);return;}
   if(!changed&&!fresh&&foldBusy)return;
   if(!changed||window.matchMedia('(prefers-reduced-motion: reduce)').matches){drawFoldStatic(snapshot);return;}
-  const release=foldRelease;foldRelease=null;stopMoreAnimation();foldBusy=true;const model=G;
+  stopMoreAnimation();foldBusy=true;const model=G;
   for(const c of cells)if(c.classList.contains('fold-row-1'))c.classList.add('more-paper-moving');
   const finish=()=>{foldBusy=false;for(const c of cells)c.classList.remove('more-paper-moving');if(G===model)drawFoldStatic(foldSnapshot());};
   if(prior.count!==snapshot.count){
