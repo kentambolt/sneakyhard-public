@@ -7872,6 +7872,7 @@ for(const id of ['back','info','undo','restart','leverLevel'])$(id).addEventList
  const FERRY_DESIGN_ASSETS={};
  const assets=Object.keys(FERRY_DESIGN_ASSETS).length?FERRY_DESIGN_ASSETS:typeof module==='object'&&module.exports?require('./ferry-design-assets')():{};
  const names=['Rabbit','Goat','Carrots','Cabbages'],danish=['Kanin','Ged','Gulerødder','Kål'];
+ let basketClipSerial=0;
  const n=(tag,attrs={},children=[])=>({tag,attrs,children}),path=(d,fill,more={})=>n('path',{d,fill,...more}),rect=(x,y,width,height,fill,more={})=>n('rect',{x,y,width,height,rx:7,fill,...more}),circle=(cx,cy,r,fill)=>n('circle',{cx,cy,r,fill}),use=(i,x,y,size=36)=>n('use',{href:'#ferry-item-'+i,x,y,width:size,height:size});
  const image=(key,x,y,width,height,more={})=>n('image',{href:assets[key],x,y,width,height,preserveAspectRatio:'none',...more});
  function symbols(){return n('defs',{},[
@@ -7885,9 +7886,16 @@ for(const id of ['back','info','undo','restart','leverLevel'])$(id).addEventList
   }return {boat,groups,step,used:slot};
  }
  function group(lv,p){
-  const a=[],size=p.aboard?48:p.count===1?78:Math.min(48,p.unit+10),total=p.count*p.unit,offset=(p.w-total)/2;
-  for(let k=0;k<p.count;k++)a.push(use(p.i,offset+k*p.unit+(p.unit-size)/2,p.i<2&&!p.aboard&&p.count===1?-24:p.i<2?-10:-4,size));
-  if(p.count>1)a.push(image('ribbon',3,24,p.w-6,21,{class:'ferry-ribbon'}));
+  const a=[],size=p.aboard?(p.count>1?54:48):p.count===1?78:Math.min(48,p.unit+10),total=p.count*p.unit,offset=(p.w-total)/2;
+  let basket;
+  if(p.count>1){
+   // The entire container belongs to the moving group and is above every seat.
+   // Per-render IDs also separate hidden catalogue clips from the active scene.
+   const id='ferry-basket-front-'+(++basketClipSerial);basket={x:p.aboard?-3:0,y:p.aboard?-10:17,w:p.w+(p.aboard?6:0),h:p.aboard?60:34,id};
+   a.push(n('defs',{},[n('clipPath',{id,clipPathUnits:'objectBoundingBox'},[path('M0 .42Q.5 .78 1 .42V1H0Z','#fff')])]),image('basket',basket.x,basket.y,basket.w,basket.h,{'data-ferry-basket-layer':'back','aria-hidden':'true'}));
+  }
+  for(let k=0;k<p.count;k++)a.push(use(p.i,offset+k*p.unit+(p.unit-size)/2,p.aboard&&p.count>1?-12:p.i<2&&!p.aboard&&p.count===1?-24:p.i<2?-10:-4,size));
+  if(basket)a.push(image('basket',basket.x,basket.y,basket.w,basket.h,{'clip-path':`url(#${basket.id})`,'data-ferry-basket-layer':'front','aria-hidden':'true'}));
   a.push(n('g',{class:'ferry-warning','aria-hidden':'true'},[circle(p.w-7,5,7,'#b02f57'),path(`M${p.w-7} 1v5m0 2v1`,'none',{stroke:'#fff','stroke-width':1.7,'stroke-linecap':'round'})]),rect(0,0,p.w,52,'transparent',{class:'ferry-hit'}));return a;
  }
  function background(lv,s){const a=[symbols(),image('landscape',0,0,360,400)];
@@ -7908,7 +7916,7 @@ for(const id of ['back','info','undo','restart','leverLevel'])$(id).addEventList
  return {n,path,rect,use,symbols,layout,group,background,boat,label,names,danish,card,help};
 });
 
-// Ribbon groups stage whole existing travellers; only sailing changes the game history.
+// Basket groups stage whole existing travellers; only sailing changes the game history.
 let ferryView=null,ferryDrag=null,ferryMotion=null,ferryPrevious=null;
 function ferryElement(spec){const el=document.createElementNS(SVGNS,spec.tag);for(const[k,v]of Object.entries(spec.attrs||{}))el.setAttribute(k,v);for(const c of spec.children||[])el.appendChild(ferryElement(c));return el;}
 function ferryLang(){return SneakyI18n.getLanguage()==='da'?'da':'en';}
@@ -7939,11 +7947,11 @@ function paintFerry(){
  if(!ferryView||ferryView.model!==G||ferryView.root.parentNode!==board&&board.contains&&!board.contains(ferryView.root)){cancelFerryUI();mountFerry();}
  const lv=game.levels[li],state=G.positions(),cargo=G.cargo(),layout=FerryArt.layout(lv,state,cargo),same=ferryPrevious?.model===G,prior=ferryPrevious;
  cancelFerryMotion();ferryView.layout=layout;const language=ferryLang();
- ferryView.root.setAttribute('aria-label',ferrySay('Ferry. Move each ribbon group to its flag.','Færge. Flyt hver båndgruppe til dens flag.'));
+ ferryView.root.setAttribute('aria-label',ferrySay('Ferry. Move each group to its flag.','Færge. Flyt hver gruppe til dens flag.'));
  const next=state.mask^cargo,leftBehind=state.boat?next:15^next,risk=cargo?lv.edges.filter(([a,b])=>(leftBehind>>a&1)&&(leftBehind>>b&1)).reduce((m,[a,b])=>m|1<<a|1<<b,0):0;
  layout.groups.forEach((p,i)=>{const el=ferryView.groups[i];if(ferryView.units[i]!==p.aboard){el.textContent='';for(const a of FerryArt.group(lv,p))el.appendChild(ferryElement(a));ferryView.units[i]=p.aboard;}ferryPose(el,p);const label=FerryArt.label(lv,p,language)+(risk>>i&1?ferrySay(' Would be left with an incompatible group.',' Ville blive efterladt med en uforenelig gruppe.'):'');el.setAttribute('aria-label',label);el.setAttribute('data-i18n-aria-label',label);el.setAttribute('aria-pressed',String(p.aboard));el.setAttribute('aria-disabled',String(G.won()||G.optionDisabled(i)));el.classList.toggle('unavailable',!p.aboard&&p.bank!==state.boat);el.classList.toggle('ferry-risk',!!(risk>>i&1));});
  ferryPose(ferryView.boat,layout.boat);ferryView.boat.setAttribute('aria-label',ferrySay(`Boat: ${layout.used} of ${lv.capacity} places filled.`,`Båd: ${layout.used} af ${lv.capacity} pladser fyldt.`));ferryView.boat.setAttribute('data-i18n-aria-label',ferryView.boat.getAttribute('aria-label'));
- board.setAttribute('data-no-translate','true');board.setAttribute('aria-label',ferrySay('Move each ribbon group to its flag. Each item takes one boat place.','Flyt hver båndgruppe til dens flag. Hver genstand fylder én bådplads.'));board.setAttribute('data-i18n-aria-label',board.getAttribute('aria-label'));
+ board.setAttribute('data-no-translate','true');board.setAttribute('aria-label',ferrySay('Move each group to its flag. Each item takes one boat place.','Flyt hver gruppe til dens flag. Hver genstand fylder én bådplads.'));board.setAttribute('data-i18n-aria-label',board.getAttribute('aria-label'));
  const btn=$('ferrySail');btn.setAttribute('data-no-translate','true');btn.hidden=G.won()&&!revealed;btn.disabled=!G.canCross()||!!animTimer;btn.textContent=ferrySay('Sail','Sejl');btn.setAttribute('aria-label',ferrySay(cargo?'Sail with the selected groups':'Sail alone',cargo?'Sejl med de valgte grupper':'Sejl alene'));btn.setAttribute('data-i18n-aria-label',btn.getAttribute('aria-label'));
  $('clues').hidden=true;$('puzzleClues').hidden=true;$('ruleMeter').hidden=true;
  // The unattended mark follows the boat's bank; it is fixed during each crossing.
