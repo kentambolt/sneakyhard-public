@@ -3453,6 +3453,7 @@ html:has(#game.island:not([hidden])),body:has(#game.island:not([hidden])){backgr
 }
 
 /* Cut-paper ribbon groups; whole objects use the same material on land and aboard. */
+html:has(#game.ferry:not([hidden])){scrollbar-gutter:stable!important}
 body:has(#game.ferry:not([hidden])){background:#fff}
 #game.ferry #gameName{font-size:clamp(22px,6.6vw,32px)!important;line-height:1.15!important;letter-spacing:-.7px}
 #game.ferry #gameName em{color:inherit}
@@ -3480,6 +3481,7 @@ body:has(#game.ferry:not([hidden])){background:#fff}
 #game.ferry .actions{margin:0;justify-content:center}
 @media(max-height:500px) and (orientation:landscape){#game.ferry .play{flex-direction:row}#game.ferry .side{width:180px}#game.ferry .board-wrap{width:auto}#game.ferry .board{width:min(100cqw,calc(100cqh * .9))}}
 @media(max-width:600px){body:has(#game.ferry:not([hidden])){padding-inline:0}body:has(#game.ferry:not([hidden]))>.app{padding-inline:8px}}
+@media(max-width:780px) and (min-height:501px){#game.ferry .side{min-height:128px}#game.ferry.is-solved>.play{padding-bottom:0!important}}
 
 /* LIGHT-THEME-END */
 .guide-title{margin:22px 0 6px;font-size:18px}.guide-links{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0;padding:0;list-style:none}.guide-links a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--border-subtle);border-radius:999px;color:var(--text-primary);font-weight:600;text-decoration:none}.guide-links a:hover{border-color:var(--border-strong);background:var(--bg-card-hover)}.guide-links a:focus-visible{outline:2px solid var(--accent-coral);outline-offset:2px}
@@ -7878,19 +7880,18 @@ for(const id of ['back','info','undo','restart','leverLevel'])$(id).addEventList
  ]);}
  function layout(lv,s,selected){
   const step=45,boat={x:s.boat?360-(lv.capacity*step+58)-8:8,y:319,w:lv.capacity*step+58,h:69},groups=[];let slot=0;
-  for(let i=0;i<4;i++){const aboard=!!(selected>>i&1),bank=s.mask>>i&1,count=lv.weights[i],unit=aboard?step:Math.min(34,112/count),w=aboard?count*step-4:124;
-   groups.push({i,count,aboard,bank,x:aboard?boat.x+49+slot*step:bank?228:8,y:aboard?boat.y+7:43+i*62,w,h:52,unit,slot,goal:lv.goal>>i&1});if(aboard)slot+=count;
+  for(let i=0;i<4;i++){const aboard=!!(selected>>i&1),bank=s.mask>>i&1,count=lv.weights[i],unit=aboard?step:Math.min(34,100/count),w=aboard?count*step-4:112;
+   groups.push({i,count,aboard,bank,x:aboard?boat.x+49+slot*step:bank?240:8,y:aboard?boat.y+7:51+i*62,w,h:52,unit,slot,goal:lv.goal>>i&1});if(aboard)slot+=count;
   }return {boat,groups,step,used:slot};
  }
  function group(lv,p){
   const a=[],size=p.aboard?48:p.count===1?78:Math.min(48,p.unit+10),total=p.count*p.unit,offset=(p.w-total)/2;
-  if(!p.aboard&&p.i<2)a.push(image('tag',0,0,p.w,52,{class:'ferry-paper'}));
   for(let k=0;k<p.count;k++)a.push(use(p.i,offset+k*p.unit+(p.unit-size)/2,p.i<2&&!p.aboard&&p.count===1?-24:p.i<2?-10:-4,size));
   if(p.count>1)a.push(image('ribbon',3,24,p.w-6,21,{class:'ferry-ribbon'}));
   a.push(n('g',{class:'ferry-warning','aria-hidden':'true'},[circle(p.w-7,5,7,'#b02f57'),path(`M${p.w-7} 1v5m0 2v1`,'none',{stroke:'#fff','stroke-width':1.7,'stroke-linecap':'round'})]),rect(0,0,p.w,52,'transparent',{class:'ferry-hit'}));return a;
  }
- function background(lv,s){const a=[symbols(),image('landscape',0,0,360,400),image('dock',0,316,84,71),image('dock',0,316,84,71,{transform:'translate(360 0) scale(-1 1)'})];
-  for(let i=0;i<4;i++){const b=lv.goal>>i&1,x=b?226:134,y=45+i*62;a.push(n('g',{class:'ferry-goal','aria-hidden':'true'},[path(`M${x} ${y}v27`,'none',{stroke:'#957dad','stroke-width':1.5}),path(`M${x} ${y}h${b?-25:25}l${b?5:-5} 17H${x}Z`,'#f1e7f8'),use(i,b?x-22:x+3,y+1,15)]));}
+ function background(lv,s){const a=[symbols(),image('landscape',0,0,360,400)];
+  for(let i=0;i<4;i++){const b=lv.goal>>i&1,x=b?226:134,y=53+i*62;a.push(n('g',{class:'ferry-goal','aria-hidden':'true'},[path(`M${x} ${y}v27`,'none',{stroke:'#957dad','stroke-width':1.5}),path(`M${x} ${y}h${b?-25:25}l${b?5:-5} 17H${x}Z`,'#f1e7f8'),use(i,b?x-22:x+3,y+1,15)]));}
   a.push(rect(s.boat?224:3,36,132,260,'none',{class:'ferry-bank-drop','aria-hidden':'true'}));
   const x=s.boat?12:325;a.push(n('g',{transform:`translate(${x} 12)`,class:'ferry-unattended','aria-hidden':'true'},[path('M0 8Q10-4 20 8 10 20 0 8Z','none',{stroke:'#887296','stroke-width':1.5}),path('M1 18 19 0','none',{stroke:'#af4662','stroke-width':2})]));return a;
  }
