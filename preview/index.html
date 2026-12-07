@@ -3421,6 +3421,22 @@ html:has(#game.island:not([hidden])),body:has(#game.island:not([hidden])){backgr
  #game.borrow #gameActions.completion-panel #restart{grid-column:2;grid-row:1;min-height:44px}
 }
 
+/* A short landscape result must leave the complete paper, clues and goal rail visible. */
+@media (min-width:500px) and (max-width:780px) and (min-height:320px) and (max-height:419px){
+ html:has(#game:is(.face,.fold,.clock,.minute,.border):is(.compact,.stack-shared)){scrollbar-gutter:stable}
+ #game:is(.face,.fold,.clock,.minute,.border):is(.compact,.stack-shared){--short-board-space:calc(100dvh - 186px)}
+ #game:is(.face,.fold,.clock,.minute,.border):is(.compact,.stack-shared)>.play{flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important}
+ #game:is(.face,.fold,.clock,.minute,.border):is(.compact,.stack-shared) .board-wrap{flex:none!important;width:100%!important;max-width:100%!important;height:auto!important;aspect-ratio:auto!important;container-type:inline-size!important;padding:0!important;transform:none!important;align-self:center!important;justify-content:center!important;pointer-events:none}
+ #game:is(.face,.fold,.clock,.minute,.border):is(.compact,.stack-shared) .board{pointer-events:auto}
+ #game:is(.face,.fold,.clock,.minute,.border):is(.compact,.stack-shared) .side{flex:none!important;width:min(100%,420px)!important;max-width:420px!important;gap:8px!important}
+ #game.face.compact .board-wrap{padding:16px 0 54px!important}
+ #game.face.compact .board.face-mode{max-width:min(600px,calc((100dvh - 250px) * var(--w) / 1.55))!important}
+ #game.fold.compact .board.fold-mode{max-width:min(260px,calc(var(--short-board-space) * 360 / 230))!important}
+ #game.clock.stack-shared .board.clock-mode{max-width:min(260px,calc(var(--short-board-space) * 360 / 245))!important}
+ #game.minute.compact .board.minute-mode{max-width:min(180px,calc(var(--short-board-space) * 360 / var(--minute-h)))!important}
+ #game.border.compact .board.border-mode{max-width:min(180px,var(--short-board-space))!important}
+}
+
 /* Cut-paper ribbon groups; whole objects use the same material on land and aboard. */
 body:has(#game.ferry:not([hidden])){background:#fff}
 #game.ferry #gameName{font-size:clamp(22px,6.6vw,32px)!important;line-height:1.15!important;letter-spacing:-.7px}
