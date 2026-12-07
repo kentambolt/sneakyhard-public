@@ -2,9 +2,9 @@
   "format": 1,
   "games": 12,
   "levels": 134,
-  "htmlSha256": "a2af96a033ed4dc74fafacb5e4f466ee8c5ab529bf836ad4f024e3493165814b",
+  "htmlSha256": "776523a664c80962f098805e31748e387bccf61beab46d7f36a41e608aa7eafc",
   "localized": {
-    "da/index.html": "390b7912e19866eb73de389d0661a313dbe0595819df02cea922dabfd4d13ab3"
+    "da/index.html": "715309fd823c25f00de0b41cf4b795cf49acbe04483457b4ce5fad579ad638c4"
   },
   "guides": {
     "square-one/index.html": "dea41c6d23f02abd7f3e5de231d87796d7e865d10e41d7523e89c89fd53e7577",
@@ -37,9 +37,9 @@
     "da/privacy/index.html": "7fe5367a0115467a30b95cef631f496ec3c8c8adf00ce08235d615fcfceeb314"
   },
   "catalogues": {
-    "games/index.html": "4cb93c67692b2565a3babfc44427a96f2106eea6b9c04fdd818811ecebf02a52",
-    "da/games/index.html": "0ef0cfb2b932933e09f039d659d4b71ba41e71c45c47e89857abb01580f955df",
-    "preview/games/index.html": "d6827defd751fee7b13efd9498cfec11e3eafea8af8e53f49620ccf89ecbc607"
+    "games/index.html": "05a57635876b0c6587d58c20cac5cd3d239659e4091ce69ce3df25546d361149",
+    "da/games/index.html": "616b66088016b086b230426abef715f3e3b5fef7b93d694c7002038c1c7725a8",
+    "preview/games/index.html": "0ad60a0bb25a5e38579424974a6743cd5d77114b8185e8ef2b0141ff4ac97b7c"
   },
   "brandAssets": {
     "assets/brand/sneakyhard-original.png": "e0e6498d6690f107d11442fab018cf0e29c2aeb26998c6c4a3252e583d99ea03"
