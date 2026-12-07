@@ -3369,6 +3369,10 @@ html:has(#game.island:not([hidden])),body:has(#game.island:not([hidden])){backgr
 #game.border.compact .board.border-mode,#game.weight.compact .board.weight-mode{pointer-events:auto}
 @media(min-width:500px) and (max-height:500px){#game.borrow.compact .board-wrap{width:330px!important;max-width:330px!important;flex:0 1 330px!important;height:auto!important;aspect-ratio:auto!important;align-self:flex-start;justify-content:flex-start;padding:0!important;container-type:inline-size!important;min-width:0!important}#game.borrow .borrow-cue{box-sizing:border-box;height:28px;margin:0 auto 4px;padding:3px 10px;font-size:12px}#game.borrow.compact .board.borrow-mode{margin-top:0;width:100%!important;height:auto!important;max-width:min(260px,calc((100dvh - 210px) * 5 / 3))!important}}
 
+/* These prototype diagrams need room for their actual shapes, marks and distance clues. */
+#home .card:is([data-game="borrow"],[data-game="face"],[data-game="seam"],[data-game="fold"],[data-game="clock"],[data-game="minute"],[data-game="border"],[data-game="weight"],[data-game="spare"],[data-game="ping"],[data-game="circuit"],[data-game="seat"]){grid-template-rows:120px auto 1fr auto}
+#home .card .mini:is(.borrow-mini,.face-mini,.seam-mini,.fold-mini,.clock-mini,.minute-mini,.border-mini,.weight-mini,.spare-mini,.ping-mini,.circuit-mini,.seat-mini){box-sizing:border-box;width:min(100%,180px);height:120px;max-height:120px;aspect-ratio:3/2;padding:0}
+
 /* Cut-paper ribbon groups; whole objects use the same material on land and aboard. */
 #game.ferry{height:calc(100dvh - 44px);min-height:0;display:flex;flex-direction:column;gap:8px}
 #game.ferry .play{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;gap:6px}
@@ -7210,7 +7214,7 @@ function mountWeightArt(geo){
  const scales=game.levels[li].weighings.map((row,n)=>{
   const y=10+n*68,g=moreSvg('g',{class:'weight-recorded-scale',role:'img','aria-label':weightDescription(row),'data-left':row.left,'data-right':row.right,'data-result':row.result},art),left=25+row.result*9,right=25-row.result*9;
   moreSvg('path',{d:`M160 ${y+55}h40M180 ${y+55}V${y+25}M173 ${y+34}L180 ${y+25} 187 ${y+34}Z`,class:'weight-stand'},g);moreSvg('line',{x1:80,y1:y+left,x2:280,y2:y+right,class:'weight-beam'},g);moreSvg('circle',{cx:180,cy:y+25,r:3,class:'weight-scale-pivot'},g);
-  for(const [mask,x,dy]of [[row.left,80,left],[row.right,280,right]]){const ids=Array.from({length:6},(_,i)=>i).filter(i=>mask&(1<<i)),panY=y+dy+25;moreSvg('path',{d:`M${x} ${y+dy}L${x-42} ${panY}H${x+42}Z`,class:'weight-pan-cord'},g);moreSvg('path',{d:`M${x-44} ${panY}Q${x} ${panY+13} ${x+44} ${panY}`,class:'weight-pan-dish'},g);ids.forEach((i,k)=>weightCoin(g,i,x+(k-(ids.length-1)/2)*25,panY-11,10,true));}
+  for(const [mask,x,dy]of [[row.left,80,left],[row.right,280,right]]){const ids=Array.from({length:6},(_,i)=>i).filter(i=>mask&(1<<i)),panY=y+dy+25;moreSvg('path',{d:`M${x} ${y+dy}L${x-42} ${panY}H${x+42}Z`,class:'weight-pan-cord'},g);moreSvg('path',{d:`M${x-44} ${panY}Q${x} ${panY+13} ${x+44} ${panY}`,class:'weight-pan-dish'},g);ids.forEach((i,k)=>weightCoin(g,i,x+(k-(ids.length-1)/2)*27,panY-14,13,true));}
   return g;
  });
  const roles=geo.roles.map((p,i)=>{const g=moreSvg('g',{class:'weight-answer-role',role:'button',tabindex:0,'aria-label':i?'Choose the light coin':'Choose the heavy coin','data-role':i},art);moreSvg('circle',{cx:p.x,cy:p.y,r:27,class:'weight-answer-well'},g);moreSvg('text',{x:p.x,y:p.y+45,'text-anchor':'middle',class:'weight-role-label','aria-hidden':'true'},g).textContent=i?'Light coin':'Heavy coin';g.addEventListener('click',e=>{if(e.detail===0&&!G.won()){G.chooseItem(i);update();}});g.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)&&!G.won()){e.preventDefault();e.stopPropagation();G.chooseItem(i);update();}});return g;});
