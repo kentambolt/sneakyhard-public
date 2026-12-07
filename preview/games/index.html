@@ -4498,7 +4498,7 @@ html:has(#game.island:not([hidden])),body:has(#game.island:not([hidden])){backgr
   if(m=s.match(/^(Left|Right) dial, hand (\d+), aim (\d+), (\d+) marks, (counterclockwise|clockwise)\. Tap for one tick\.$/))return `${m[1]==='Left'?'Venstre':'Højre'} urskive, viser på ${m[2]}, mål ${m[3]}, ${m[4]} mærker, ${m[5]==='clockwise'?'med uret':'mod uret'}. Tryk for ét tik.`;
   if(m=s.match(/^Two folds, then one punch\. Completed folds: (\d+)\. Punch (complete|not yet)\.$/))return `To foldninger og ét hulslag. Foldninger udført: ${m[1]}. Hulslag ${m[2]==='complete'?'udført':'ikke endnu'}.`;
   if(m=s.match(/^(Aim|Seen) original column (\d+), (not punched|hole|no hole)$/))return `${m[1]==='Aim'?'Mål':'Resultat'}, oprindeligt felt ${m[2]}, ${m[3]==='hole'?'hul':m[3]==='no hole'?'intet hul':'ikke hullet endnu'}`;
-  if(m=s.match(/^Current column (\d+), (\d+) layers(?:, fold at gap (\d+)|, punch here)(, unavailable)?$/))return `Aktuelt felt ${m[1]}, ${m[2]} papirlag, ${m[3]?'fold ved mellemrum '+m[3]:'slå hul her'}${m[4]?', ikke tilgængelig':''}`;
+  if(m=s.match(/^Current column (\d+), (\d+) layers?(?:, fold at gap (\d+)|, punch here)(, unavailable)?$/))return `Aktuelt felt ${m[1]}, ${m[2]} papirlag, ${m[3]?'fold ved mellemrum '+m[3]:'slå hul her'}${m[4]?', ikke tilgængelig':''}`;
   if(m=s.match(/^(Left half squares|Right half squares|Left red triangles|Left blue circles|Horizontal seam steps): (\d+) of (\d+)\.$/)){const names={'Left half squares':'Venstre halvdels felter','Right half squares':'Højre halvdels felter','Left red triangles':'Røde trekanter til venstre','Left blue circles':'Blå cirkler til venstre','Horizontal seam steps':'Vandrette sømtrin'};return `${names[m[1]]}: ${m[2]} af ${m[3]}.`;}
   if(m=s.match(/^Row (\d+), column (\d+), (blank|red triangle|blue circle)(, (LEFT|RIGHT) of seam)?(?:, choose gap (\d+) after this square|\. Final column, no internal gap after it\.)$/)){const names={blank:'blank','red triangle':'rød trekant','blue circle':'blå cirkel'};return `Række ${m[1]}, kolonne ${m[2]}, ${names[m[3]]}${m[5]?', '+(m[5]==='LEFT'?'venstre':'højre')+' for sømmen':''}${m[6]?'. Vælg mellemrum '+m[6]+' efter dette felt.':'. Sidste kolonne uden indre mellemrum efter feltet.'}`;}
   if(m=s.match(/^Position (\d+): (Purple|Teal) ball, either colour, shared by (2|3|4) loops\.$/))return 'Plads '+m[1]+': '+(m[2]==='Purple'?'lilla':'blågrøn')+' kugle, begge farver passer, deles af '+({2:'to',3:'tre',4:'fire'}[m[3]])+' cirkler.';
@@ -5357,7 +5357,7 @@ html:has(#game.island:not([hidden])),body:has(#game.island:not([hidden])){backgr
    serialize:()=>JSON.stringify({actions,cursor,checked}),restore(raw){try{const s=JSON.parse(raw);if(!Array.isArray(s.actions)||s.actions.length>3||!Number.isInteger(s.cursor)||s.cursor<0)return;const rebuilt=[first()];for(const a of s.actions){const next=apply(rebuilt.at(-1),a);if(!next)return;rebuilt.push(next);}const last=rebuilt.at(-1),max=last.folds.length<2?Math.floor(last.paper.length/2):last.paper.length;if(s.cursor>=max)return;states=rebuilt;actions=s.actions.map(a=>a.slice());cursor=s.cursor;checked=s.checked===true&&state().punch>=0;solved=checked&&holes().join(',')===lv.holes.join(',');}catch(_){/* Ignore malformed snapshots atomically. */}},
    statusExtra:()=>state().folds.length<2?`Fold ${state().folds.length+1} of 2: choose gap 1–${limit()} in the current ${state().paper.length}-column paper. Left part folds rightwards.`:state().punch<0?`Punch one of the ${state().paper.length} current Paper columns, then check. A punch cuts every overlapping layer.`:'Compare Seen with Aim. Check to submit; Undo lifts the punch so you can change it.',
    hintMessage:'A single fold can give two layers; four holes require the second fold to overlap already folded layers. Work backwards from the distances between the four target holes.',
-   scene(){const result=holes(),s=state(),foldCells=Array.from({length:lv.w*3},(_,c)=>{const row=Math.floor(c/lv.w),col=c%lv.w-1,header=col<0,unused=row===1&&col>=s.paper.length,hole=!header&&(row===0?lv.holes.includes(col):row===2?result.includes(col):col===s.punch),disabled=row!==1||header||solved||s.punch>=0||col>=limit();return{row,header,unused,hole,moving:row===1&&!header&&!unused&&s.folds.length<2&&col<=cursor,crease:row===1&&!header&&!unused&&s.folds.length<2&&col===cursor,mismatch:checked&&row===2&&!header&&lv.holes.includes(col)!==result.includes(col),main:header?['Aim','Paper','Seen'][row]:unused?'':row===1?(hole?'⊙':String(s.paper[col].length)+'×'):row===2&&s.punch<0?'?':hole?'○':'·',sub:header?'':unused?'':String(col+1),disabled,aria:header?['Aim unfolded','Current folded paper','Seen unfolded'][row]:row===1?(unused?'No paper here':`Current column ${col+1}, ${s.paper[col].length} layers${s.folds.length<2?`, fold at gap ${col+1}`:', punch here'}${disabled?', unavailable':''}`):`${row===0?'Aim':'Seen'} original column ${col+1}, ${row===2&&s.punch<0?'not punched':hole?'hole':'no hole'}`};});return{own:new Uint8Array(lv.w*3),order:new Int32Array(lv.w*3),next:[],trails:[],pieces:[],rings:[],selected:lv.w+cursor+1,cursor:lv.w+cursor+1,foldCells};},
+   scene(){const result=holes(),s=state(),foldCells=Array.from({length:lv.w*3},(_,c)=>{const row=Math.floor(c/lv.w),col=c%lv.w-1,header=col<0,unused=row===1&&col>=s.paper.length,hole=!header&&(row===0?lv.holes.includes(col):row===2?result.includes(col):col===s.punch),disabled=row!==1||header||solved||s.punch>=0||col>=limit();return{row,header,unused,hole,moving:row===1&&!header&&!unused&&s.folds.length<2&&col<=cursor,crease:row===1&&!header&&!unused&&s.folds.length<2&&col===cursor,mismatch:checked&&row===2&&!header&&lv.holes.includes(col)!==result.includes(col),main:header?['Aim','Paper','Seen'][row]:unused?'':row===1?(hole?'⊙':String(s.paper[col].length)+'×'):row===2&&s.punch<0?'?':hole?'○':'·',sub:header?'':unused?'':String(col+1),disabled,aria:header?['Aim unfolded','Current folded paper','Seen unfolded'][row]:row===1?(unused?'No paper here':`Current column ${col+1}, ${s.paper[col].length} ${s.paper[col].length===1?'layer':'layers'}${s.folds.length<2?`, fold at gap ${col+1}`:', punch here'}${disabled?', unavailable':''}`):`${row===0?'Aim':'Seen'} original column ${col+1}, ${row===2&&s.punch<0?'not punched':hole?'hole':'no hole'}`};});return{own:new Uint8Array(lv.w*3),order:new Int32Array(lv.w*3),next:[],trails:[],pieces:[],rings:[],selected:lv.w+cursor+1,cursor:lv.w+cursor+1,foldCells};},
   };return game;
  }
  return{initialStrip,fold,validate,outcomes,solutions,apply,createGame};
@@ -10851,6 +10851,7 @@ const SIP_DESIGN_ASSETS={"bottle":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR
   window.addEventListener('resize', () => { if (solvedHeld.length) releaseSolvedHold(); });
   function update(blocked) {
     const borrowFocusBeforeUpdate=G?.borrowMode?document.activeElement:null;
+    const foldFocusBeforeUpdate=G?.foldMode?document.activeElement:null;
     autoCheckAnswer();
     const board = $('board');
     const won = G.won();
@@ -11120,7 +11121,7 @@ const SIP_DESIGN_ASSETS={"bottle":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR
     if(G.borderMode)paintBorderUI();
     if(G.minuteMode)paintMinuteUI();
     if(G.clockMode)paintClockUI();
-    if(G.foldMode)paintFoldUI();else $('foldStage').hidden=true;
+    if(G.foldMode)paintFoldUI(foldFocusBeforeUpdate);else $('foldStage').hidden=true;
     const rb = $('restart');
     const completed = won && !revealed;
     // Kent, 6 December 2026: the board must not jump when a level is solved. The board keeps the exact size and
@@ -11646,7 +11647,7 @@ function foldUnfoldPose(snapshot,t){
   if(t<.5)foldPose(ink.foldArt.current,once,snapshot.folds[1],1-t*2,snapshot.holes);
   else foldPose(ink.foldArt.current,original,snapshot.folds[0],1-(t-.5)*2,snapshot.holes);
 }
-function paintFoldUI(){
+function paintFoldUI(focusedElement=document.activeElement){
   const release=foldRelease;foldRelease=null;
   if(!G.foldMode){$('foldStage').hidden=true;foldPrevious=null;return;}
   $('foldStage').hidden=false;board.classList.toggle('fold-complete',G.punched()>=0);
@@ -11660,7 +11661,11 @@ function paintFoldUI(){
     const mark=foldSvg('g',{transform:`translate(${u*.5} 45)`,class:'fold-target-mark'},target);foldSvg('circle',{cx:0,cy:0,r:6},mark);foldSvg('path',{d:'M-9 0h18M0-9v18'},mark);
     ink.foldArt={root:art,target,current:foldSvg('g',{class:'fold-current'},art),stage:foldSvg('g',{},art)};
   }
-  cells.forEach(cell=>{for(let j=0;j<2;j++)cell.children[j].setAttribute('aria-hidden','true');});foldStages(snapshot);
+  const scene=G.scene();
+  cells.forEach((cell,c)=>{for(let j=0;j<2;j++)cell.children[j].setAttribute('aria-hidden','true');if(G.isInteractiveCell(c))cell.setAttribute('tabindex',scene.foldCells[c].disabled?'-1':'0');});
+  const focused=cells.indexOf(focusedElement);
+  if(focused>=0&&scene.foldCells[focused].disabled){const target=scene.foldCells[scene.cursor]?.disabled?scene.foldCells.findIndex(c=>c.row===1&&!c.disabled):scene.cursor;(target>=0?cells[target]:$(G.won()?'restart':'undo')).focus?.();}
+  foldStages(snapshot);
   const prior=foldPrevious?.model===G?foldPrevious:null,changed=prior&&(prior.count!==snapshot.count||prior.punch!==snapshot.punch);
   foldPrevious=snapshot;
   if(foldDraft?.model===G)return;
