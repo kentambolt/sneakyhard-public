@@ -7934,22 +7934,23 @@ for(const id of ['back','info','undo','restart','leverLevel'])$(id).addEventList
   ...['rabbit','goat','carrot','cabbage'].map((key,i)=>n('symbol',{id:'ferry-item-'+i,viewBox:'0 0 40 40'},[image(key,0,0,40,40, {preserveAspectRatio:'xMidYMid meet'})])),
   n('filter',{id:'ferry-paper-shadow',x:'-30%',y:'-30%',width:'170%',height:'180%'},[n('feDropShadow',{dx:0,dy:2,stdDeviation:1.6,'flood-color':'#473f24','flood-opacity':.23})])
  ]);}
+ function boatGeometry(lv){return {width:lv.capacity*45+58,step:38,cargoX:49,seatY:12,seatWidth:33,seatHeight:32,gap:5,hullY:-2,hullHeight:75};}
  function layout(lv,s,selected){
-  const step=45,boat={x:s.boat?360-(lv.capacity*step+58)-8:8,y:319,w:lv.capacity*step+58,h:69},groups=[];let slot=0;
-  for(let i=0;i<4;i++){const aboard=!!(selected>>i&1),bank=s.mask>>i&1,count=lv.weights[i],unit=aboard?step:Math.min(34,100/count),w=aboard?count*step-4:112;
-   groups.push({i,count,aboard,bank,x:aboard?boat.x+49+slot*step:bank?240:8,y:aboard?boat.y+7:51+i*62,w,h:52,unit,slot,goal:lv.goal>>i&1});if(aboard)slot+=count;
+  const geometry=boatGeometry(lv),step=geometry.step,boat={x:s.boat?360-geometry.width-8:8,y:319,w:geometry.width,h:69},groups=[];let slot=0;
+  for(let i=0;i<4;i++){const aboard=!!(selected>>i&1),bank=s.mask>>i&1,count=lv.weights[i],unit=aboard?step:Math.min(34,100/count),w=aboard?count*step-geometry.gap:112;
+   groups.push({i,count,aboard,bank,x:aboard?boat.x+geometry.cargoX+slot*step:bank?240:8,y:aboard?boat.y+geometry.seatY:51+i*62,w,h:52,unit,slot,goal:lv.goal>>i&1});if(aboard)slot+=count;
   }return {boat,groups,step,used:slot};
  }
  function group(lv,p){
-  const a=[],size=p.aboard?(p.count>1?54:48):p.count===1?78:Math.min(48,p.unit+10),total=p.count*p.unit,offset=(p.w-total)/2;
+  const a=[],size=p.aboard?Math.round(p.unit*(p.count>1?1.2:1.07)):p.count===1?78:Math.min(48,p.unit+10),total=p.count*p.unit,offset=(p.w-total)/2;
   let basket;
   if(p.count>1){
    // The entire container belongs to the moving group and is above every seat.
    // Per-render IDs also separate hidden catalogue clips from the active scene.
-   const id='ferry-basket-front-'+(++basketClipSerial);basket={x:p.aboard?-3:0,y:p.aboard?-10:17,w:p.w+(p.aboard?6:0),h:p.aboard?60:34,id};
+   const id='ferry-basket-front-'+(++basketClipSerial);basket={x:p.aboard?-3:0,y:p.aboard?-3-boatGeometry(lv).seatY:17,w:p.w+(p.aboard?6:0),h:p.aboard?60:34,id};
    a.push(n('defs',{},[n('clipPath',{id,clipPathUnits:'objectBoundingBox'},[path('M0 .42Q.5 .78 1 .42V1H0Z','#fff')])]),image('basket',basket.x,basket.y,basket.w,basket.h,{'data-ferry-basket-layer':'back','aria-hidden':'true'}));
   }
-  for(let k=0;k<p.count;k++)a.push(use(p.i,offset+k*p.unit+(p.unit-size)/2,p.aboard&&p.count>1?-12:p.i<2&&!p.aboard&&p.count===1?-24:p.i<2?-10:-4,size));
+  for(let k=0;k<p.count;k++)a.push(use(p.i,offset+k*p.unit+(p.unit-size)/2,p.aboard&&p.count>1?-14:p.i<2&&!p.aboard&&p.count===1?-24:p.i<2?-10:-4,size));
   if(basket)a.push(image('basket',basket.x,basket.y,basket.w,basket.h,{'clip-path':`url(#${basket.id})`,'data-ferry-basket-layer':'front','aria-hidden':'true'}));
   a.push(n('g',{class:'ferry-warning','aria-hidden':'true'},[circle(p.w-7,5,7,'#b02f57'),path(`M${p.w-7} 1v5m0 2v1`,'none',{stroke:'#fff','stroke-width':1.7,'stroke-linecap':'round'})]),rect(0,0,p.w,52,'transparent',{class:'ferry-hit'}));return a;
  }
@@ -7958,8 +7959,8 @@ for(const id of ['back','info','undo','restart','leverLevel'])$(id).addEventList
   a.push(rect(s.boat?224:3,36,132,260,'none',{class:'ferry-bank-drop','aria-hidden':'true'}));
   const x=s.boat?12:325;a.push(n('g',{transform:`translate(${x} 12)`,class:'ferry-unattended','aria-hidden':'true'},[path('M0 8Q10-4 20 8 10 20 0 8Z','none',{stroke:'#887296','stroke-width':1.5}),path('M1 18 19 0','none',{stroke:'#af4662','stroke-width':2})]));return a;
  }
- function boat(lv){const width=lv.capacity*45+58,a=[image('boat',0,-2,width,75,{class:'ferry-hull'})];
-  for(let i=0;i<lv.capacity;i++)a.push(image('seat',49+i*45,7,41,46,{class:'ferry-seat','data-ferry-seat':i}));
+ function boat(lv){const geometry=boatGeometry(lv),a=[image('boat',0,geometry.hullY,geometry.width,geometry.hullHeight,{class:'ferry-hull'})];
+  for(let i=0;i<lv.capacity;i++)a.push(image('seat',geometry.cargoX+i*geometry.step,geometry.seatY,geometry.seatWidth,geometry.seatHeight,{class:'ferry-seat','data-ferry-seat':i}));
   a.push(image('operator',-3,-32,53,85,{preserveAspectRatio:'xMidYMid meet'}));return a;
  }
  function label(lv,p,lang='en'){
@@ -7968,7 +7969,7 @@ for(const id of ['back','info','undo','restart','leverLevel'])$(id).addEventList
  }
  function card(lv){const l=layout(lv,{mask:lv.start,boat:0},0);return {viewBox:'0 0 360 400',kind:'ferry',level:lv.id,nodes:[...background(lv,{boat:0}),n('g',{transform:`translate(${l.boat.x} ${l.boat.y})`},boat(lv)),...l.groups.map(p=>n('g',{transform:`translate(${p.x} ${p.y})`},group(lv,p)))]};}
  function help(){return n('svg',{viewBox:'0 0 280 88',class:'ferry-help-key',role:'img','aria-label':'Rabbit and goat eat carrots and cabbages without supervision.'},[image('rabbit',4,2,48,54,{preserveAspectRatio:'xMidYMid meet'}),image('goat',57,2,48,54,{preserveAspectRatio:'xMidYMid meet'}),path('M119 28h39m-9-8 9 8-9 8','none',{stroke:'#7947cc','stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round'}),image('carrot',172,2,46,54,{preserveAspectRatio:'xMidYMid meet'}),image('cabbage',226,2,48,54,{preserveAspectRatio:'xMidYMid meet'})]);}
- return {n,path,rect,use,symbols,layout,group,background,boat,label,names,danish,card,help};
+ return {n,path,rect,use,symbols,boatGeometry,layout,group,background,boat,label,names,danish,card,help};
 });
 
 // Basket groups stage whole existing travellers; only sailing changes the game history.
