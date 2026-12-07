@@ -3221,6 +3221,39 @@ html:has(#game.island:not([hidden])),body:has(#game.island:not([hidden])){backgr
 .fold-guide.active{stroke:#7947cc;stroke-width:1.6}.fold-crease-handle.active{fill:#7947cc}
 @media(min-width:500px) and (max-height:500px){#game.fold.compact .board-wrap{max-width:320px}#game.fold.compact .board.fold-mode{max-width:280px!important}}
 @media(min-width:500px) and (max-height:500px){#game.fold.compact .board.fold-mode{max-width:260px!important}}
+/* Crossed Clocks: real marks, target sockets and causal crossed chime wires. */
+#game.clock .side>div:first-child,#game.clock .progress,#game.clock .keys,#game.clock #puzzleClues,#game.clock #clues,#game.clock.prototype-auto-compact #gameActions #ruleMeter{display:none!important}
+#game.clock #status[data-routine="true"]{display:none!important}
+#game.clock.stack-shared .board-wrap{display:flex;align-items:center;justify-content:center;max-width:660px;width:min(100%,660px);height:auto;aspect-ratio:auto;container-type:inline-size;padding:8px 0}
+#game.clock.stack-shared .board.clock-mode{width:100%!important;height:auto!important;aspect-ratio:360 / 245!important;max-width:660px!important;background:none;border:0;box-shadow:none;overflow:visible}
+#game.clock .clock-mode .cell::before,#game.clock .clock-mode .cell::after{display:none!important}
+#game.clock .clock-mode .cell>*{display:none!important}
+.clock-material{overflow:visible;pointer-events:none}
+.clock-dial-0{color:#7947cc}.clock-dial-1{color:#af4662}
+.clock-case-shadow{fill:#dfd1ea}.clock-case{fill:#f1eaf6;stroke:#c9b8da;stroke-width:1}.clock-faceplate{fill:#fffdfd;stroke:#e0d5e9;stroke-width:1}
+.clock-tick{fill:currentColor;opacity:.85}.clock-target-socket{fill:#fffdfd;stroke:currentColor;stroke-width:2}
+.clock-at-target .clock-target-socket{fill:currentColor;fill-opacity:.16}
+.clock-pointer{stroke:currentColor;stroke-width:4;stroke-linecap:round}.clock-pointer-tip{fill:currentColor;stroke:#fffdfd;stroke-width:1}
+.clock-pivot{fill:currentColor;stroke:#fffdfd;stroke-width:1.5}.clock-chime{fill:#fffdfd;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.clock-turn-arc{fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round}.clock-turn-head{fill:currentColor}
+.clock-wire{fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.35}.clock-wire-0{stroke:#7947cc}.clock-wire-1{stroke:#af4662}.clock-wire[data-active="true"]{opacity:1;stroke-width:2.6}
+.clock-wire-bridge{fill:none;stroke:#faf7fb;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.clock-signal-pulse{fill:#7947cc;stroke:#fffdfd;stroke-width:1}.clock-signal-pulse[data-side="1"]{fill:#af4662}
+#game.clock .clock-mode .cell:focus-visible{outline:none}
+#game.clock .clock-mode:has(.cell:nth-child(1):focus-visible) .clock-dial-0 .clock-faceplate,#game.clock .clock-mode:has(.cell:nth-child(2):focus-visible) .clock-dial-1 .clock-faceplate{stroke:currentColor;stroke-width:2;stroke-dasharray:4 3}
+#game.clock #infoPanel{z-index:30}
+@media(max-width:600px){#game.clock.stack-shared .board-wrap{width:100%;height:auto;padding:16px 0}#game.clock .side{gap:8px}}
+@media(min-width:500px) and (max-height:500px){#game.clock.stack-shared .board-wrap{max-width:320px;width:min(100%,320px);height:auto;padding:0}#game.clock.stack-shared .board.clock-mode{max-width:260px!important}#game.clock .side{width:200px;flex:none}}
+
+#game.clock #gameActions #ruleMeter{display:none!important}
+#game.clock.stack-shared .board-wrap{flex:0 1 auto!important;min-height:0!important;width:min(100%,660px)!important;max-width:660px!important;height:auto!important;container-type:inline-size!important;display:flex!important;gap:0;padding:8px 0!important}
+#game.clock.stack-shared .board.clock-mode{width:100%!important;max-width:660px!important;aspect-ratio:360 / 245!important}
+#game.clock .ink .clock-wire,#game.clock .ink .clock-wire-bridge{display:block!important}
+@media(max-width:600px){#game.clock.stack-shared .board-wrap{width:100%!important;padding:16px 0!important}}
+@media(min-width:500px) and (max-height:500px){#game.clock.stack-shared .board-wrap{max-width:320px!important;width:min(100%,320px)!important;padding:0!important}#game.clock.stack-shared .board.clock-mode{max-width:260px!important}}
+#game.clock .clock-material .clock-wire{stroke-width:1.8;opacity:.85}
+#game.clock .clock-material .clock-wire[data-active="true"]{stroke-width:2.8;opacity:1}
+#game.clock .clock-material .clock-wire-bridge{stroke-width:6;stroke:#faf7fb;opacity:1}
 
 /* Cut-paper ribbon groups; whole objects use the same material on land and aboard. */
 #game.ferry{height:calc(100dvh - 44px);min-height:0;display:flex;flex-direction:column;gap:8px}
@@ -4176,6 +4209,8 @@ window.CompletionNotifications=CompletionDelivery.mount(window,[["light","m2"],[
   if(m=s.match(/^Disc ([A-D]) (clockwise|counterclockwise)$/))return 'Skive '+m[1]+' '+(m[2]==='clockwise'?'med uret':'mod uret');
   if(m=s.match(/^(Left|Middle|Right) (clockwise|counterclockwise)$/))return {Left:'Venstre cirkel',Middle:'Midtercirkel',Right:'Højre cirkel'}[m[1]]+' '+(m[2]==='clockwise'?'med uret':'mod uret');
   if(m=s.match(/^(2|3|4) circles share purple and teal balls\. Turn them until every ball sits in a circle of its own colour; where a purple and a teal circle cross, either colour fits\. Drag the wheels in either direction\.$/))return m[1]+' cirkler deler lilla og blågrønne kugler. Drej dem, til hver kugle er i en cirkel med sin egen farve; hvor en lilla og en blågrøn cirkel krydser, passer begge farver. Træk hjulene begge veje.';
+  if(m=s.match(/^Left (counterclockwise|clockwise) · Right (counterclockwise|clockwise)\. Landing at the bell reverses the other arrow\.$/))return `Venstre ${m[1]==='clockwise'?'med uret':'mod uret'} · Højre ${m[2]==='clockwise'?'med uret':'mod uret'}. Landing ved klokken vender den anden pil.`;
+  if(m=s.match(/^(Left|Right) dial, hand (\d+), aim (\d+), (\d+) marks, (counterclockwise|clockwise)\. Tap for one tick\.$/))return `${m[1]==='Left'?'Venstre':'Højre'} urskive, viser på ${m[2]}, mål ${m[3]}, ${m[4]} mærker, ${m[5]==='clockwise'?'med uret':'mod uret'}. Tryk for ét tik.`;
   if(m=s.match(/^Two folds, then one punch\. Completed folds: (\d+)\. Punch (complete|not yet)\.$/))return `To foldninger og ét hulslag. Foldninger udført: ${m[1]}. Hulslag ${m[2]==='complete'?'udført':'ikke endnu'}.`;
   if(m=s.match(/^(Aim|Seen) original column (\d+), (not punched|hole|no hole)$/))return `${m[1]==='Aim'?'Mål':'Resultat'}, oprindeligt felt ${m[2]}, ${m[3]==='hole'?'hul':m[3]==='no hole'?'intet hul':'ikke hullet endnu'}`;
   if(m=s.match(/^Current column (\d+), (\d+) layers(?:, fold at gap (\d+)|, punch here)(, unavailable)?$/))return `Aktuelt felt ${m[1]}, ${m[2]} papirlag, ${m[3]?'fold ved mellemrum '+m[3]:'slå hul her'}${m[4]?', ikke tilgængelig':''}`;
@@ -5461,6 +5496,7 @@ const LEVELS_SWAP = [
     window.scrollTo(0, homeScroll);
   }
   function openGame(id, li0, moves, fromHistory) {
+    cancelClockUI();
     cancelFoldUI();
     cancelSeamUI();
     cancelFaceUI();
@@ -5793,7 +5829,7 @@ function tradeArrowIcon(el,arrows){
     });
     const cluePanel = $('clues');
     cluePanel.textContent = '';
-    cluePanel.hidden = !!G.foldMode || !!G.seamMode || !!G.faceMode || !!G.gravityMode || !!G.tradeMode || (!G.chooseLie && !G.chooseItem);
+    cluePanel.hidden = !!G.clockMode || !!G.foldMode || !!G.seamMode || !!G.faceMode || !!G.gravityMode || !!G.tradeMode || (!G.chooseLie && !G.chooseItem);
     cluePanel.classList.toggle('square-controls',!!G.polygonMode);
     cluePanel.classList.toggle('inventory', !!G.chooseItem);
     cluePanel.classList.toggle('borrow-controls',!!G.borrowMode);
@@ -6297,7 +6333,7 @@ const SIP_DESIGN_ASSETS={"bottle":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR
   function bindObjectTrayDrag(button,i){if(!['labels','spare','seat'].includes(game.id))return;button.addEventListener('pointerdown',e=>{if(e.button!==undefined&&e.button!==0||button.disabled||animTimer||button._mechanicControl?.hidden)return;button._objectPointerClick=false;objectDrag={model:G,button,i,pointerId:e.pointerId,x:e.clientX,y:e.clientY,moved:false};try{button.setPointerCapture(e.pointerId);}catch(_){}});}
   function moveObjectDrag(e){const d=objectDrag;if(!d||d.pointerId!==e.pointerId||d.model!==G)return;if(!d.moved&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<8)return;d.moved=true;e.preventDefault();if(!d.ghost){const frame=MechanicObjects.frame(game.id,game.levels[li],G.scene(),{placements:G.placements?.(),orientations:G.orientations?.(),options:G.options});let ghost=objectGhost;if(!ghost){ghost=objectGhost=document.createElement('div');ghost.id='objectDragGhost';document.body.appendChild(ghost);}ghost.className='object-drag-ghost';ghost.setAttribute('aria-hidden','true');ghost.hidden=false;PrototypeVisuals.mount(ghost,frame.controls[d.i].art);d.ghost=ghost;d.button._mechanicControl.style.setProperty('visibility','hidden');}d.ghost.style.setProperty('left',e.clientX+'px');d.ghost.style.setProperty('top',e.clientY+'px');const c=objectTarget(e);cells.forEach((el,n)=>el.classList.toggle('object-drop',n===c));}
   function finishObjectDrag(e){const d=objectDrag;if(!d||d.pointerId!==e.pointerId)return;moveObjectDrag(e);const c=d.moved&&d.model===G?objectTarget(e):-1;if(d.moved)d.button._objectPointerClick=true;cancelObjectDrag();if(c>=0){G.chooseItem(d.i);G.selectCell(c);board._objectPositions=null;hintMsg=null;update();}}
-  function cancelMotionUI(){cancelFoldUI();cancelSeamUI();cancelFaceUI();cancelBorrowUI();cancelFerryUI();cancelGravityUI();cancelMoreUI();finishPivotGesture(null,true);cancelPivotAnimation();pivotPrevious=null;pivotStartFraction=0;cancelObjectDrag();clearObjectMotion();finishSipGesture(null,true);cancelDetailMotion();detailPrevious=null;}
+  function cancelMotionUI(){cancelClockUI();cancelFoldUI();cancelSeamUI();cancelFaceUI();cancelBorrowUI();cancelFerryUI();cancelGravityUI();cancelMoreUI();finishPivotGesture(null,true);cancelPivotAnimation();pivotPrevious=null;pivotStartFraction=0;cancelObjectDrag();clearObjectMotion();finishSipGesture(null,true);cancelDetailMotion();detailPrevious=null;}
   document.addEventListener('pointermove',e=>{movePivotGesture(e);moveObjectDrag(e);moveSipGesture(e);},{passive:false});
   document.addEventListener('pointerup',e=>{finishPivotGesture(e);finishObjectDrag(e);finishSipGesture(e);});
   document.addEventListener('pointercancel',e=>{finishPivotGesture(e,true);finishSipGesture(e,true);if(objectDrag?.pointerId===e.pointerId)cancelObjectDrag();});
@@ -6309,7 +6345,7 @@ const SIP_DESIGN_ASSETS={"bottle":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR
   function cancelDetailMotion(){if(detailMotion){cancelAnimationFrame(detailMotion.raf);detailMotion.apply(1);}detailMotion=null;}
   function paintDetailMotion(sc){
     const now={model:G,moves:G.moves(),positions:G.positions?.(),clock:sc.clockCells?.map(s=>s&&{...s.hand}),water:sc.sipCells?.map(s=>({y:s.waterY,h:s.waterHeight}))},prior=detailPrevious;detailPrevious=now;cancelDetailMotion();if(sc.sipCells)sc.sipCells.forEach((s,c)=>{sipWater(cells[c].children[3],s.waterY,s.waterHeight);});if(!prior||prior.model!==G||Math.abs(prior.moves-now.moves)!==1||reducedMotion())return;const operations=[],rect=board.getBoundingClientRect();
-    if(sc.clockCells)sc.clockCells.forEach((s,c)=>{if(prior.positions[c]===now.positions[c])return;const line=cells[c].children[1]._motionHand,from=prior.clock[c],dir=now.moves>prior.moves?(prior.positions[c+2]?-1:1):(now.positions[c+2]?1:-1);operations.push(t=>{const p=GameMotion.arc(from,{x:.5,y:.5,radius:.33},dir*2*Math.PI/s.period,t);line.setAttribute('x2',.5+(p.x-.5)*.7);line.setAttribute('y2',.5+(p.y-.5)*.7);});});
+    if(sc.clockCells&&!G.clockMode)sc.clockCells.forEach((s,c)=>{if(prior.positions[c]===now.positions[c])return;const line=cells[c].children[1]._motionHand,from=prior.clock[c],dir=now.moves>prior.moves?(prior.positions[c+2]?-1:1):(now.positions[c+2]?1:-1);operations.push(t=>{const p=GameMotion.arc(from,{x:.5,y:.5,radius:.33},dir*2*Math.PI/s.period,t);line.setAttribute('x2',.5+(p.x-.5)*.7);line.setAttribute('y2',.5+(p.y-.5)*.7);});});
     if(sc.sipCells)sc.sipCells.forEach((s,c)=>{const before=prior.water[c],after=now.water[c],water=cells[c].children[3].children[0];if(before.h===after.h)return;operations.push(t=>{sipWater(cells[c].children[3],before.y+(after.y-before.y)*t,before.h+(after.h-before.h)*t);});});
     if(sc.carousel){const exchange=prior.positions[5]!==now.positions[5],direction=now.moves>prior.moves?1:-1;now.positions.forEach((value,i)=>{if(!value)return;const j=prior.positions.indexOf(value);if(i===j)return;const from=j===5?PocketCarousel.HOLD:PocketCarousel.POINTS[j],to=i===5?PocketCarousel.HOLD:PocketCarousel.POINTS[i],cell=cells[i===5?PocketCarousel.POCKET:PocketCarousel.SLOTS[i]].children[0];operations.push(t=>{const p=exchange?{x:from.x+(to.x-from.x)*t,y:from.y+(to.y-from.y)*t}:GameMotion.arc(from,{...sc.carousel.center,radius:sc.carousel.radius},direction*2*Math.PI/5,t);cell.style.setProperty('translate',((p.x-to.x)/5*rect.width)+'px '+((p.y-to.y)/4*rect.height)+'px');if(t===1)cell.style.setProperty('translate','');});});}
     if(!operations.length)return;const active=G,start=performance.now(),animation={raf:null,apply:t=>operations.forEach(f=>f(t))};detailMotion=animation;animation.apply(0);const tick=time=>{if(G!==active||detailMotion!==animation)return;const t=Math.min(1,(time-start)/230);animation.apply(GameMotion.ease(t));if(t<1)animation.raf=requestAnimationFrame(tick);else{animation.apply(1);detailMotion=null;}};animation.raf=requestAnimationFrame(tick);
@@ -6770,6 +6806,7 @@ const SIP_DESIGN_ASSETS={"bottle":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR
     if(G.seamMode)paintSeamUI();else $('seamQuota').hidden=true;
     if(game.prototype)paintMoreMotion(sc);
     if(G.faceMode)paintFaceUI();
+    if(G.clockMode)paintClockUI();
     if(G.foldMode)paintFoldUI();else $('foldStage').hidden=true;
     const rb = $('restart');
     const completed = won && !revealed;
@@ -6813,6 +6850,85 @@ const SIP_DESIGN_ASSETS={"bottle":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR
     if (strict && (Math.abs(fx - x - 0.5) > 0.36 || Math.abs(fy - y - 0.5) > 0.36)) return -1;
     return y * lv.w + x;
   }
+// CLOCK-UI-BEGIN
+// Discrete ticks, reversible angular preview and causal crossed chime connections.
+let clockDraft=null,clockPrevious=null,clockRelease=null,clockBusy=false;
+const CLOCK_CENTRES=[93,267],CLOCK_Y=125;
+function clockPoint(side,angle,r=52){return{x:CLOCK_CENTRES[side]+Math.sin(angle)*r,y:CLOCK_Y-Math.cos(angle)*r};}
+function clockWirePoints(side){return[[CLOCK_CENTRES[side],36],[side?194:166,36],[side?166:194,205],[CLOCK_CENTRES[1-side],205]];}
+function clockWirePoint(side,t){const p=clockWirePoints(side),lengths=p.slice(1).map((a,i)=>Math.hypot(a[0]-p[i][0],a[1]-p[i][1]));let distance=lengths.reduce((a,b)=>a+b,0)*t;for(let i=0;i<lengths.length;i++){if(distance<=lengths[i]||i===lengths.length-1){const f=Math.min(1,distance/lengths[i]);return[p[i][0]+(p[i+1][0]-p[i][0])*f,p[i][1]+(p[i+1][1]-p[i][1])*f];}distance-=lengths[i];}return p[0];}
+function drawClockDirection(side,reverse){
+  const group=ink.clockArt.dials[side].direction;group.textContent='';const start=reverse?1.18*Math.PI:.82*Math.PI,end=reverse?.82*Math.PI:1.18*Math.PI,a=clockPoint(side,start,80),b=clockPoint(side,end,80),tip=clockPoint(side,end+(reverse?-.085:.085),80),back=clockPoint(side,end,80);
+  moreSvg('path',{d:`M${a.x} ${a.y} A80 80 0 0 ${reverse?0:1} ${b.x} ${b.y}`,class:'clock-turn-arc'},group);
+  const dx=tip.x-back.x,dy=tip.y-back.y,l=Math.hypot(dx,dy),nx=-dy/l*4,ny=dx/l*4;
+  moreSvg('polygon',{points:`${tip.x},${tip.y} ${back.x+nx},${back.y+ny} ${back.x-nx},${back.y-ny}`,class:'clock-turn-head'},group);group.setAttribute('data-reverse',String(reverse));
+}
+function drawClockHand(side,angle){const d=ink.clockArt.dials[side],p=clockPoint(side,angle);d.hand.setAttribute('x2',p.x);d.hand.setAttribute('y2',p.y);d.tip.setAttribute('cx',p.x);d.tip.setAttribute('cy',p.y);}
+function drawClockState(state){
+  state.slice(0,2).forEach((value,i)=>{drawClockHand(i,value*2*Math.PI/game.levels[li].periods[i]);drawClockDirection(i,!!state[i+2]);ink.clockArt.dials[i].group.classList.toggle('clock-at-target',value===game.levels[li].target[i]);});
+  ink.clockArt.pulse.setAttribute('opacity',0);ink.clockArt.wires.forEach(w=>w.setAttribute('data-active','false'));
+}
+function drawClockForward(before,after,side,u,drag=false){
+  const flipped=before[3-side]!==after[3-side],handT=flipped&&!drag?Math.min(1,u/.65):u,period=game.levels[li].periods[side],direction=before[side+2]?-1:1,angle=(before[side]+direction*handT)*2*Math.PI/period;
+  drawClockState(before);drawClockHand(side,angle);const target=game.levels[li].target[side];ink.clockArt.dials[side].group.classList.toggle('clock-at-target',handT<.001?before[side]===target:handT>.999?after[side]===target:false);
+  const done=u>=.999;
+  if(done){drawClockDirection(1-side,!!after[3-side]);ink.clockArt.dials[side].group.classList.toggle('clock-at-target',after[side]===game.levels[li].target[side]);}
+  if(flipped&&(drag?u>=.999:u>=.65)){
+    const t=drag?1:Math.max(0,Math.min(1,(u-.65)/.35)),point=clockWirePoint(side,t),pulse=ink.clockArt.pulse;pulse.setAttribute('cx',point[0]);pulse.setAttribute('cy',point[1]);pulse.setAttribute('data-side',side);pulse.setAttribute('opacity',1);ink.clockArt.wires[side].setAttribute('data-active','true');
+  }
+}
+function mountClockArt(){
+  const root=board.children[board.children.length-1];root.setAttribute('preserveAspectRatio','none');const art=moreSvg('svg',{x:0,y:0,width:2,height:1,viewBox:'0 0 360 245',preserveAspectRatio:'none',class:'clock-material','aria-hidden':'true'},root),wires=[];
+  for(let side=0;side<2;side++){
+    const points=clockWirePoints(side).map(p=>p.join(',')).join(' ');if(side)moreSvg('polyline',{points,class:'clock-wire-bridge'},art);
+    wires.push(moreSvg('polyline',{points,class:'clock-wire clock-wire-'+side,'data-active':'false'},art));
+  }
+  const dials=[0,1].map(side=>{
+    const x=CLOCK_CENTRES[side],group=moreSvg('g',{class:'clock-dial clock-dial-'+side},art);moreSvg('circle',{cx:x,cy:CLOCK_Y,r:69,class:'clock-case-shadow'},group);moreSvg('circle',{cx:x,cy:CLOCK_Y,r:67,class:'clock-case'},group);moreSvg('circle',{cx:x,cy:CLOCK_Y,r:62,class:'clock-faceplate'},group);
+    const lv=game.levels[li];for(let tick=0;tick<lv.periods[side];tick++){const p=clockPoint(side,tick*2*Math.PI/lv.periods[side]);moreSvg('circle',{cx:p.x,cy:p.y,r:2.4,class:'clock-tick','data-tick':tick},group);}
+    const goal=clockPoint(side,lv.target[side]*2*Math.PI/lv.periods[side]);moreSvg('circle',{cx:goal.x,cy:goal.y,r:8,class:'clock-target-socket'},group);
+    moreSvg('path',{d:`M${x} 55V47M${x-8} 42h16l-3-4v-7q-5-7-10 0v7ZM${x-2} 46h4`,class:'clock-chime'},group);
+    const hand=moreSvg('line',{x1:x,y1:CLOCK_Y,x2:x,y2:CLOCK_Y,class:'clock-pointer'},group),tip=moreSvg('circle',{cx:x,cy:CLOCK_Y,r:4.2,class:'clock-pointer-tip'},group);moreSvg('circle',{cx:x,cy:CLOCK_Y,r:6,class:'clock-pivot'},group);
+    return{group,hand,tip,direction:moreSvg('g',{class:'clock-direction'},group)};
+  });
+  ink.clockArt={root:art,wires,dials,pulse:moreSvg('circle',{r:4.3,opacity:0,class:'clock-signal-pulse'},art)};
+}
+function paintClockUI(){
+  const now={model:G,state:G.positions(),moves:G.moves()},prior=clockPrevious?.model===G?clockPrevious:null,fresh=!ink.clockArt;if(fresh)mountClockArt();clockPrevious=now;
+  if(clockDraft?.model===G)return;
+  if(prior&&prior.moves===now.moves&&!fresh&&clockBusy)return;
+  if(!prior||Math.abs(prior.moves-now.moves)!==1||window.matchMedia('(prefers-reduced-motion: reduce)').matches){drawClockState(now.state);return;}
+  const release=clockRelease;clockRelease=null;stopMoreAnimation();const forward=now.moves>prior.moves,start=forward?prior.state:now.state,end=forward?now.state:prior.state,side=[0,1].find(i=>start[i]!==end[i]),flipped=start[3-side]!==end[3-side];
+  if(side===undefined){drawClockState(now.state);return;}const from=release?.model===G?(flipped&&release.t<.999?release.t*.65:release.t):0;
+  if(forward&&from>=.999){drawClockState(now.state);return;}clockBusy=true;const model=G;
+  runMoreAnimation(t=>drawClockForward(start,end,side,forward?from+(1-from)*t:1-t),()=>{clockBusy=false;if(G===model)drawClockState(G.positions());},flipped?280:200);
+}
+function cancelClockUI(){
+  const d=clockDraft;clockDraft=null;clockRelease=null;if(d){try{board.releasePointerCapture?.(d.pointerId);}catch(_){}if(d.model===G)drawClockState(G.positions());}if(G?.clockMode)stopMoreAnimation();
+}
+function clockPointer(e){const r=board.getBoundingClientRect();return{x:(e.clientX-r.left)*360/r.width,y:(e.clientY-r.top)*245/r.height};}
+function beginClockGesture(e){
+  if(clockDraft||G.won()||animTimer||e.isPrimary===false||e.button!==undefined&&e.button!==0)return;
+  const p=clockPointer(e),side=p.x<180?0:1,dx=p.x-CLOCK_CENTRES[side],dy=p.y-CLOCK_Y,radius=Math.hypot(dx,dy);if(radius>85)return;
+  stopMoreAnimation();drawClockState(G.positions());clockDraft={model:G,side,pointerId:e.pointerId,x:e.clientX,y:e.clientY,lastAngle:Math.atan2(dx,-dy),radius,before:G.positions(),after:CrossedClocks.turn(game.levels[li].periods,G.positions(),side),moved:false,along:0,peak:0,t:0};down=null;
+  try{board.setPointerCapture(e.pointerId);}catch(_){}
+}
+function moveClockGesture(e){
+  const d=clockDraft;if(!d||d.model!==G||e.pointerId!==d.pointerId)return;
+  if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>7)d.moved=true;if(!d.moved||d.radius<24)return;
+  const p=clockPointer(e),dx=p.x-CLOCK_CENTRES[d.side],dy=p.y-CLOCK_Y;if(Math.hypot(dx,dy)<5)return;e.preventDefault();const angle=Math.atan2(dx,-dy);let delta=angle-d.lastAngle;while(delta>Math.PI)delta-=2*Math.PI;while(delta< -Math.PI)delta+=2*Math.PI;d.lastAngle=angle;d.along+=delta*(d.before[d.side+2]?-1:1);d.peak=Math.max(d.peak,d.along);const step=2*Math.PI/game.levels[li].periods[d.side];d.t=Math.min(Math.max(0,Math.min(1,d.along/step)),Math.max(0,1-Math.max(0,d.peak-d.along-.05)/Math.min(.45,step*.5)));drawClockForward(d.before,d.after,d.side,d.t,true);
+}
+function finishClockGesture(e,cancel=false){
+  const d=clockDraft;if(!d||e&&e.pointerId!==d.pointerId)return;if(e&&!cancel)moveClockGesture(e);const p=e?clockPointer(e):null,inside=p&&Math.hypot(p.x-CLOCK_CENTRES[d.side],p.y-CLOCK_Y)<=98,valid=!cancel&&d.model===G&&inside&&(!d.moved||d.t>=.25),t=d.t;
+  cancelClockUI();if(valid){clockRelease={model:G,t:d.moved?t:0};G.action(d.side);hintMsg=null;update();}
+}
+document.addEventListener('pointermove',moveClockGesture,{passive:false});document.addEventListener('pointerup',e=>finishClockGesture(e));document.addEventListener('pointercancel',e=>finishClockGesture(e,true));
+board.addEventListener('lostpointercapture',e=>{if(clockDraft?.pointerId===e.pointerId)cancelClockUI();});
+window.addEventListener('blur',cancelClockUI);window.addEventListener('resize',cancelClockUI);document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelClockUI();});
+document.addEventListener('keydown',()=>{if(clockDraft)cancelClockUI();});
+for(const id of ['back','info','undo','restart','leverLevel'])$(id).addEventListener('click',cancelClockUI);
+
+// CLOCK-UI-END
 // FOLD-UI-BEGIN
 // Paper geometry uses a uniform viewBox: punched holes really are round.
 let foldDraft=null,foldPrevious=null,foldRelease=null,foldBusy=false;
@@ -7403,6 +7519,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelTrade
     if(G.faceMode){beginFaceGesture(e);return;}
     if(G.seamMode){beginSeamGesture(e);return;}
     if(G.foldMode){beginFoldGesture(e);return;}
+    if(G.clockMode){beginClockGesture(e);return;}
     if(G.pivotMode&&beginPivotGesture(e))return;
     if(G.sipMode&&beginSipGesture(e))return;
     if(game.prototype&&beginMoreGesture(e))return;
