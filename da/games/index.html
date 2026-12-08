@@ -7571,14 +7571,13 @@ let clockDraft=null,clockPrevious=null,clockRelease=null,clockBusy=false;
 function trafficCarArt(parent,axis,target){
  moreSvg('rect',{x:.02,y:.02,width:.96,height:.96,class:'traffic-car-hit'},parent);
  const g=moreSvg('g',{class:'traffic-roof'+(target?' traffic-target':''),transform:axis==='V'?'rotate(90 .5 .5)':'', 'data-axis':axis},parent);
- moreSvg('rect',{x:.15,y:.21,width:.72,height:.69,rx:.15,class:'traffic-car-shadow'},g);
- for(const x of [.22,.66])for(const y of [.09,.78])moreSvg('rect',{x,y,width:.16,height:.12,rx:.035,class:'traffic-wheel'},g);
- moreSvg('rect',{x:.12,y:.15,width:.76,height:.70,rx:.16,class:'traffic-body'},g);
- moreSvg('rect',{x:.29,y:.25,width:.36,height:.5,rx:.08,class:'traffic-cabin'},g);
- moreSvg('path',{d:'M.57 .28 .64 .32V.68L.57 .72Z',class:'traffic-window'},g);
- moreSvg('path',{d:'M.30 .29 .36 .27V.73L.30 .71Z',class:'traffic-window rear'},g);
- for(const y of [.27,.63])moreSvg('rect',{x:.79,y,width:.045,height:.10,rx:.015,class:'traffic-lamp'},g);
- moreSvg('path',{d:'M.39 .5H.55M.42 .46 .38 .5 .42 .54M.52 .46 .56 .5 .52 .54',class:'traffic-axis'},g);
+ moreSvg('rect',{x:.10,y:.32,width:.84,height:.44,rx:.105,class:'traffic-car-shadow'},g);
+ for(const x of [.22,.63])for(const y of [.22,.69])moreSvg('rect',{x,y,width:.17,height:.09,rx:.025,class:'traffic-wheel'},g);
+ moreSvg('rect',{x:.08,y:.28,width:.84,height:.44,rx:.105,class:'traffic-body'},g);
+ moreSvg('rect',{x:.29,y:.35,width:.386,height:.30,rx:.055,class:'traffic-cabin'},g);
+ moreSvg('path',{d:'M.59 .38 .65 .40V.60L.59 .62Z',class:'traffic-window'},g);
+ moreSvg('path',{d:'M.31 .38 .35 .37V.63L.31 .62Z',class:'traffic-window rear'},g);
+ for(const y of [.355,.575])moreSvg('rect',{x:.89,y,width:.035,height:.065,rx:.012,class:'traffic-lamp'},g);
  return g;
 }
 function trafficCarLabel(i,p){const da=SneakyI18n.getLanguage()==='da',axis=G.carAxis(i)==='H'?(da?'vandret':'horizontal'):(da?'lodret':'vertical'),exit=i===0?(da?'Målbil':'Exit car'):(da?'Bil':'Car')+' '+(i+1);return da?`${exit}, ${axis}, række ${Math.floor(p/G.B.w)+1}, kolonne ${p%G.B.w+1}. Tryk eller træk. Ved én mulighed flyttes automatisk.`:`${exit}, ${axis}, row ${Math.floor(p/G.B.w)+1}, column ${p%G.B.w+1}. Activate or drag. With one destination, activation moves automatically.`;}
