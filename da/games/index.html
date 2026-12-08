@@ -3542,6 +3542,43 @@ body:has(#game.ferry:not([hidden])){background:#fff}
 #game.ferry #ferrySailBack{min-height:48px;background:linear-gradient(165deg,#9743df,#7334bd);color:#fff;border:1px solid #aa72d6;border-radius:999px;box-shadow:inset 0 2px 2px #ffffff38,0 3px 4px #56327233;font-weight:700;font-size:22px}
 #game.ferry #ferrySailBack[hidden]{display:none}
 
+/* Peg Pyramid: three bases on a lilac tray; every stone, peg and base uses the purple block material of Small Lever. */
+#game.pyramid{height:calc(100dvh - 44px);min-height:0;display:flex;flex-direction:column;gap:8px}
+#game.pyramid .play{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;gap:6px}
+#game.pyramid .board-wrap{flex:1;min-height:0;max-height:440px;display:flex;align-items:center;justify-content:center;aspect-ratio:auto!important;width:100%!important;max-width:620px;container-type:size}
+#game.pyramid .board{display:block;width:min(100cqw,calc(100cqh * 1.5),600px)!important;height:auto!important;aspect-ratio:360/240!important;background:none;border:0;border-radius:0;box-shadow:none;overflow:visible}
+#game.pyramid .side{flex:none;width:100%;max-width:530px}
+@media(max-width:600px){body:has(#game.pyramid:not([hidden])){padding-inline:0}body:has(#game.pyramid:not([hidden]))>.app{padding-inline:8px}}
+.pyramid-mode>.cell,.pyramid-mode>.ink,.pyramid-mode>.mechanic-board{display:none!important}
+.pyramid-scene{display:block;width:100%;height:100%;overflow:visible;touch-action:none;user-select:none;-webkit-user-select:none}
+.pyramid-base{cursor:pointer;outline:none;touch-action:none}
+.pyramid-drop{fill:transparent;stroke:transparent;stroke-width:1.5}
+.pyramid-slab{fill:#e4d8ef;stroke:#b8a3ce;stroke-width:1}
+.pyramid-goal .pyramid-slab{fill:#d9c6ec}
+.pyramid-label{font:600 11px var(--sans,"Plus Jakarta Sans",sans-serif);fill:#70647d;text-anchor:middle}
+.pyramid-goal .pyramid-label{fill:#7947cc;font-weight:700}
+.pyramid-stones,.pyramid-flying,.pyramid-floor{pointer-events:none}
+.pyramid-body{fill:#a67bdf;stroke:#7f52b8;stroke-width:1}
+.pyramid-light{fill:#ffffff55}
+.pyramid-peg{fill:#a67bdf;stroke:#7f52b8;stroke-width:1;stroke-linejoin:round}
+.pyramid-floor .pyramid-peg{fill:#c9b4e2;stroke:#9a80b9}
+.pyramid-hole{fill:#4d2f73;stroke:#4d2f73;stroke-width:.5;stroke-linejoin:round}
+.pyramid-floor .pyramid-hole{fill:#8f76ae;stroke:#8f76ae}
+.pyramid-stones .pyramid-stone,.pyramid-flying .pyramid-stone{filter:drop-shadow(0 1.5px 1px #5b337030)}
+.pyramid-lifted{filter:drop-shadow(0 6px 5px #5b337045)!important}
+.pyramid-selected .pyramid-drop{fill:#7947cc0d;stroke:#7947cc;stroke-dasharray:none}
+.pyramid-legal .pyramid-drop{stroke:#a67bdf;stroke-dasharray:5 4}
+.pyramid-dragging .pyramid-over.pyramid-legal .pyramid-drop{fill:#7947cc14;stroke:#7947cc;stroke-width:2}
+.pyramid-flash .pyramid-drop{fill:#b02f570f;stroke:#b02f57;stroke-dasharray:none;animation:pyramid-shake 300ms ease-out}
+.pyramid-base:focus-visible .pyramid-drop{stroke:#7947cc;stroke-width:2.5;stroke-dasharray:4 3}
+.pyramid-won .pyramid-goal .pyramid-slab{fill:#cfe8da;stroke:#28794f}
+.pyramid-won .pyramid-base{cursor:default}
+.pyramid-announcement{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#game.pyramid #clues,#game.pyramid #puzzleClues,#game.pyramid #gameActions #ruleMeter{display:none!important}
+#game.pyramid #status{white-space:nowrap}
+@keyframes pyramid-shake{0%,100%{transform:none}30%{transform:translateX(-3px)}60%{transform:translateX(3px)}}
+@media(prefers-reduced-motion:reduce){.pyramid-flash .pyramid-drop{animation:none}}
+
 /* Living clues belong to characters, props and chairs, never separate rule cards. */
 body:has(#game.seat:not([hidden])){background:#fff}
 #game.seat.compact .board.seat-mode{max-width:min(500px,calc((100dvh - 228px) * var(--seat-w) / var(--seat-h)))!important}
@@ -5681,7 +5718,7 @@ const LEVELS_SWAP = [
     {id:'grid',name:'Pieces on a grid',games:['safe','swap','vej','takt','is','kryds','post','borrowed','turn','echo','endings','transfer','pull','brake','rolling','gates','hop','trail','door','delivery','ticket','after','handle','gravity','peg']},
     {id:'shapes',name:'Shapes',games:['square','squarepack','pack','print','outer','inside','fold','window','seam']},
     {id:'light',name:'Light & signals',games:['reflect','split','train','circuit','relay','spare','light']},
-    {id:'mechanisms',name:'Mechanisms & order',games:['pivot','sip','grain','clock','carousel','queue','face','ferry','buttons','exit']},
+    {id:'mechanisms',name:'Mechanisms & order',games:['pivot','sip','grain','clock','carousel','queue','face','ferry','pyramid','buttons','exit']},
     {id:'logic',name:'Logic & numbers',games:['lie','labels','shadow','debt','witness','seat','weight','border','ping','minute','borrow','halfway','remainder','island','lever','balance']},
   ];
   const FAMILIES = [
@@ -6113,6 +6150,7 @@ function tradeArrowIcon(el,arrows){
     board.classList.toggle('face-mode', !!G.faceMode);
     board.classList.toggle('borrow-mode', !!G.borrowMode);
     board.classList.toggle('ferry-mode', !!G.ferryMode);
+    board.classList.toggle('pyramid-mode', !!G.pyramidMode);
     board.classList.toggle('remainder-mode', !!G.remainderMode);board.classList.toggle('safe-mode', !!G.safeMode);
     board.classList.toggle('pull-mode', !!G.pullMode);board.classList.toggle('pull-dense',!!G.pullMode&&lv.w>=6);
     board.classList.toggle('island-mode', !!G.islandMode);
@@ -6134,6 +6172,7 @@ function tradeArrowIcon(el,arrows){
     $('game').classList.toggle('pull', !!G.pullMode);
     $('game').classList.toggle('remainder', !!G.remainderMode);$('game').classList.toggle('safe', !!G.safeMode);
     $('game').classList.toggle('ferry', !!G.ferryMode);
+    $('game').classList.toggle('pyramid', !!G.pyramidMode);
     board.classList.toggle('carousel-mode', !!G.carouselMode);
     $('game').classList.toggle('carousel', !!G.carouselMode);
     board.classList.toggle('halfway-mode', !!G.halfwayMode);
@@ -6509,6 +6548,7 @@ function tradeArrowIcon(el,arrows){
   }
   function undo(n = 1) {
     cancelFerryUI();
+    cancelPyramidUI();
     cancelGravityUI();
     cancelTradeDrag();
     cancelSquareTrayDrag();
@@ -6523,6 +6563,7 @@ function tradeArrowIcon(el,arrows){
     autoCheckWon=null;
 
     cancelFerryUI();
+    cancelPyramidUI();
     cancelGravityUI();
     cancelTradeDrag();
     cancelSquareTrayDrag();
@@ -6711,7 +6752,7 @@ const SIP_DESIGN_ASSETS={"bottle":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR
   function bindObjectTrayDrag(button,i){if(!['labels','spare','seat'].includes(game.id))return;button.addEventListener('pointerdown',e=>{if(e.button!==undefined&&e.button!==0||button.disabled||animTimer||button._mechanicControl?.hidden)return;button._objectPointerClick=false;objectDrag={model:G,button,i,pointerId:e.pointerId,x:e.clientX,y:e.clientY,moved:false};try{button.setPointerCapture(e.pointerId);}catch(_){}});}
   function moveObjectDrag(e){const d=objectDrag;if(!d||d.pointerId!==e.pointerId||d.model!==G)return;if(!d.moved&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<8)return;d.moved=true;e.preventDefault();if(!d.ghost){const frame=MechanicObjects.frame(game.id,game.levels[li],G.scene(),{placements:G.placements?.(),orientations:G.orientations?.(),options:G.options});let ghost=objectGhost;if(!ghost){ghost=objectGhost=document.createElement('div');ghost.id='objectDragGhost';document.body.appendChild(ghost);}ghost.className='object-drag-ghost';ghost.setAttribute('aria-hidden','true');ghost.hidden=false;PrototypeVisuals.mount(ghost,frame.controls[d.i].art);d.ghost=ghost;d.button._mechanicControl.style.setProperty('visibility','hidden');}d.ghost.style.setProperty('left',e.clientX+'px');d.ghost.style.setProperty('top',e.clientY+'px');const c=objectTarget(e);cells.forEach((el,n)=>el.classList.toggle('object-drop',n===c));}
   function finishObjectDrag(e){const d=objectDrag;if(!d||d.pointerId!==e.pointerId)return;moveObjectDrag(e);const c=d.moved&&d.model===G?objectTarget(e):-1;if(d.moved)d.button._objectPointerClick=true;cancelObjectDrag();if(c>=0){G.chooseItem(d.i);G.selectCell(c);board._objectPositions=null;hintMsg=null;update();}}
-  function cancelMotionUI(){cancelClockUI();cancelFoldUI();cancelSeamUI();cancelFaceUI();cancelBorrowUI();cancelFerryUI();cancelGravityUI();cancelMoreUI();finishPivotGesture(null,true);cancelPivotAnimation();pivotPrevious=null;pivotStartFraction=0;cancelObjectDrag();clearObjectMotion();finishSipGesture(null,true);cancelDetailMotion();detailPrevious=null;}
+  function cancelMotionUI(){cancelClockUI();cancelFoldUI();cancelSeamUI();cancelFaceUI();cancelBorrowUI();cancelFerryUI();cancelPyramidUI();cancelGravityUI();cancelMoreUI();finishPivotGesture(null,true);cancelPivotAnimation();pivotPrevious=null;pivotStartFraction=0;cancelObjectDrag();clearObjectMotion();finishSipGesture(null,true);cancelDetailMotion();detailPrevious=null;}
   document.addEventListener('pointermove',e=>{movePivotGesture(e);moveObjectDrag(e);moveSipGesture(e);},{passive:false});
   document.addEventListener('pointerup',e=>{finishPivotGesture(e);finishObjectDrag(e);finishSipGesture(e);});
   document.addEventListener('pointercancel',e=>{finishPivotGesture(e,true);finishSipGesture(e,true);if(objectDrag?.pointerId===e.pointerId)cancelObjectDrag();});
@@ -7135,6 +7176,7 @@ const SIP_DESIGN_ASSETS={"bottle":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR
     if(G.gravityMode)paintGravity();
     $('ferrySail').hidden=!G.ferryMode||won&&!revealed;
     if(G.ferryMode)paintFerry();
+    if(G.pyramidMode)paintPyramid();
     sc.pieces.forEach(([, c, dur], k) => {
       const [x, y] = center(c, sc.own), el = ink.pieces[k];
       if (!sc.handle&&!G.gravityMode) {const off=sc.pieceOffsets?.[k]||[0,0];if(sc.snapPieces&&!(game.prototype&&(G.brakeMode||G.turningMode)))el._at=null;placePiece(el, x+off[0], y+off[1], dur || (game.prototype?180:90));}
@@ -8140,6 +8182,139 @@ window.addEventListener('popstate',cancelFerryUI);
 for(const id of ['info','back','undo','restart','leverLevel','menuLevels','menuRules','menuMade','menuShare'])$(id).addEventListener('click',cancelFerryUI);
 
 // FERRY-UI-END
+// PYRAMID-UI-BEGIN
+// Peg Pyramid scene (tools/pyramid.js). Kent, 8 December 2026: the stones use one purple material like Small Lever's
+// blocks; only the shape of a peg or a hole tells what fits, with no colour code, no goal preview and no rule panel.
+// Drag the top stone of a base to another base, or tap a base and then the target base.
+let pyramidView=null,pyramidDrag=null,pyramidMotion=null,pyramidPrevious=null,pyramidFlash=null;
+const PYRAMID_W=360,PYRAMID_H=240,PYRAMID_X=[62,180,298],PYRAMID_FLOOR=196,PYRAMID_DEPTH=8;
+function pyramidSay(en,da){return SneakyI18n.getLanguage()==='da'?da:en;}
+function pyramidEl(tag,attrs={},parent){const el=document.createElementNS(SVGNS,tag);for(const[k,v]of Object.entries(attrs))el.setAttribute(k,v);if(parent)parent.appendChild(el);return el;}
+function pyramidGeometry(n){const h=Math.min(30,Math.floor(168/n)),wMax=104,wMin=46;return{h,width:i=>n===1?wMax:Math.round(wMax-i*(wMax-wMin)/(n-1))};}
+// A profile at the face y of a stone centred at cx: a round or triangular peg, pointing up or down, or a hole recess.
+function pyramidShape(cx,y,shape,dir){const d=PYRAMID_DEPTH,tip=y+dir*d;return shape===1?`M${cx-11} ${y}A11 ${d} 0 0 ${dir<0?1:0} ${cx+11} ${y}Z`:`M${cx-12} ${y}L${cx} ${tip}L${cx+12} ${y}Z`;}
+function pyramidPeg(g,cx,y,shape,dir){pyramidEl('path',{d:pyramidShape(cx,y,shape,dir),class:'pyramid-peg'},g);}
+function pyramidHole(g,cx,y,shape,dir){pyramidEl('path',{d:pyramidShape(cx,y,shape,dir),class:'pyramid-hole'},g);}
+// below: the profile of the surface the stone rests on, or null when the stone is lifted.
+function pyramidStone(parent,G,i,cx,yTop,below,exposed){
+ const geo=pyramidGeometry(G.stones),w=geo.width(i),h=geo.h,x=cx-w/2,g=pyramidEl('g',{class:'pyramid-stone','data-stone':i},parent);
+ pyramidEl('rect',{x,y:yTop,width:w,height:h,rx:3,class:'pyramid-body'},g);
+ pyramidEl('rect',{x:x+1.5,y:yTop+1.5,width:w-3,height:3,rx:1.5,class:'pyramid-light'},g);
+ const bot=G.bot[i],top=G.top[i],yb=yTop+h;
+ // The joint under the stone: a peg from below sits in this stone's hole, this stone's peg sits in the hole below.
+ if(below!==null&&below>0)pyramidPeg(g,cx,yb,below,-1);
+ else if(bot>0)pyramidPeg(g,cx,yb,bot,1);
+ else if(bot<0)pyramidHole(g,cx,yb,-bot,-1);
+ // A hole below that holds no peg stays visible as a recess under this stone.
+ if(below!==null&&below<0&&bot<=0)pyramidHole(g,cx,yb,-below,1);
+ if(exposed){if(top>0)pyramidPeg(g,cx,yTop,top,-1);else if(top<0)pyramidHole(g,cx,yTop,-top,1);}
+ return g;
+}
+function pyramidStackY(G,k){return PYRAMID_FLOOR-(k+1)*pyramidGeometry(G.stones).h;}
+function mountPyramid(){
+ const root=pyramidEl('svg',{class:'pyramid-scene',viewBox:`0 0 ${PYRAMID_W} ${PYRAMID_H}`,role:'group','data-no-translate':'true'});
+ const bases=[0,1,2].map(j=>{const g=pyramidEl('g',{class:'pyramid-base'+(j===2?' pyramid-goal':''),role:'button',tabindex:'0','data-pyramid-base':j},root);
+  pyramidEl('rect',{x:PYRAMID_X[j]-58,y:4,width:116,height:PYRAMID_FLOOR+2,rx:10,class:'pyramid-drop'},g);
+  pyramidEl('rect',{x:PYRAMID_X[j]-58,y:PYRAMID_FLOOR,width:116,height:16,rx:4,class:'pyramid-slab'},g);
+  const label=pyramidEl('text',{x:PYRAMID_X[j],y:PYRAMID_FLOOR+31,class:'pyramid-label'},g);
+  const top=pyramidEl('g',{class:'pyramid-floor'},g);
+  g.addEventListener('pointerdown',e=>beginPyramidDrag(e,j));
+  g.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();e.stopPropagation();pyramidTap(j);}});
+  return{g,label,top};});
+ const stones=pyramidEl('g',{class:'pyramid-stones'},root),flying=pyramidEl('g',{class:'pyramid-flying'},root);
+ const announcement=document.createElement('span');announcement.className='pyramid-announcement';announcement.setAttribute('role','status');announcement.setAttribute('aria-live','polite');announcement.setAttribute('data-no-translate','true');
+ board.appendChild(root);board.appendChild(announcement);pyramidView={model:G,root,bases,stones,flying,announcement};
+}
+// hide: the base whose top stone is lifted out of its stack (drag or move animation).
+function pyramidDrawStacks(stacks,hide=-1){
+ const v=pyramidView;v.stones.textContent='';
+ stacks.forEach((s,j)=>{const shown=j===hide?s.slice(0,-1):s;
+  const floor=v.bases[j].top;floor.textContent='';const f=G.floors[j];
+  if(!shown.length){if(f>0)pyramidPeg(floor,PYRAMID_X[j],PYRAMID_FLOOR,f,-1);else if(f<0)pyramidHole(floor,PYRAMID_X[j],PYRAMID_FLOOR,-f,1);}
+  shown.forEach((x,k)=>{const below=k?G.top[shown[k-1]]:f;pyramidStone(v.stones,G,x,PYRAMID_X[j],pyramidStackY(G,k),below,k===shown.length-1);});});
+}
+function pyramidFloating(i,cx,y){const v=pyramidView;v.flying.textContent='';const g=pyramidStone(v.flying,G,i,0,0,null,true);g.classList.add('pyramid-lifted');g.setAttribute('transform',`translate(${cx} ${y})`);return g;}
+function pyramidLiftY(G){return Math.min(14,pyramidStackY(G,G.stones)-2);}
+function paintPyramid(){
+ if(!G?.pyramidMode)return;
+ if(!pyramidView||pyramidView.model!==G||pyramidView.root.parentNode!==board&&board.contains&&!board.contains(pyramidView.root)){cancelPyramidUI();for(const el of [pyramidView?.root,pyramidView?.announcement])el?.parentNode?.removeChild?.(el);mountPyramid();}
+ const v=pyramidView,sc=G.scene().pyramid,stacks=sc.stacks,won=G.won();
+ const prior=pyramidPrevious?.model===G?pyramidPrevious:null;pyramidPrevious={model:G,stacks:stacks.map(s=>s.slice())};
+ cancelPyramidMotion();
+ const names=[pyramidSay('Left','Venstre'),pyramidSay('Middle','Midten'),pyramidSay('Pyramid','Pyramide')];
+ v.bases.forEach((b,j)=>{b.label.textContent=names[j];const s=stacks[j];
+  const legal=sc.legal.includes(j),sel=sc.selected===j;b.g.classList.toggle('pyramid-legal',legal);b.g.classList.toggle('pyramid-selected',sel);
+  b.g.classList.toggle('pyramid-flash',pyramidFlash?.base===j);
+  b.g.setAttribute('aria-pressed',String(sel));b.g.setAttribute('aria-disabled',String(won));
+  const label=names[j]+': '+(s.length?pyramidSay(`${s.length} stone${s.length>1?'s':''}, top stone ${s[s.length-1]+1}`,`${s.length} sten, øverst sten ${s[s.length-1]+1}`):pyramidSay('empty','tom'));b.g.setAttribute('aria-label',label);});
+ v.root.classList.toggle('pyramid-won',won);
+ board.setAttribute('data-no-translate','true');board.setAttribute('aria-label',pyramidSay('Build the pyramid on the right base, largest stone at the bottom. A peg must sit in a hole of the same shape.','Byg pyramiden på højre sokkel, største sten nederst. En tap skal sidde i et hul med samme form.'));
+ $('clues').hidden=true;$('puzzleClues').hidden=true;$('ruleMeter').hidden=true;
+ // Animate a single move from the previous position: lift, carry, lower.
+ const moved=prior&&pyramidMovedStone(prior.stacks,stacks);
+ if(moved&&!pyramidDrag?.dropped&&typeof requestAnimationFrame==='function'&&typeof performance!=='undefined'&&!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches){
+  const{from,to,stone}=moved,start=[PYRAMID_X[from],pyramidStackY(G,prior.stacks[from].length-1)],end=[PYRAMID_X[to],pyramidStackY(G,stacks[to].length-1)],lift=pyramidLiftY(G);
+  pyramidDrawStacks(stacks,to);const el=pyramidFloating(stone,...start),t0=performance.now(),dur=260;
+  const step=now=>{const t=Math.min(1,(now-t0)/dur),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+   // Up to the lift line, across, then down.
+   const a=Math.min(1,e*3),b=Math.max(0,Math.min(1,e*3-1)),c=Math.max(0,e*3-2),x=start[0]+(end[0]-start[0])*b,y=c?lift+(end[1]-lift)*c:start[1]+(lift-start[1])*a;
+   el.setAttribute('transform',`translate(${x} ${y})`);
+   if(t<1)pyramidMotion={raf:requestAnimationFrame(step)};else{pyramidMotion=null;pyramidView.flying.textContent='';pyramidDrawStacks(stacks);}};
+  pyramidMotion={raf:requestAnimationFrame(step)};
+ }else{v.flying.textContent='';pyramidDrawStacks(stacks);}
+ if(pyramidDrag)pyramidDrag.dropped=false;
+}
+function pyramidMovedStone(a,b){const from=[0,1,2].find(j=>b[j].length===a[j].length-1),to=[0,1,2].find(j=>b[j].length===a[j].length+1);if(from===undefined||to===undefined)return null;const stone=b[to][b[to].length-1];return a[from][a[from].length-1]===stone?{from,to,stone}:null;}
+function cancelPyramidMotion(){if(pyramidMotion){cancelAnimationFrame(pyramidMotion.raf);pyramidMotion=null;if(pyramidView&&pyramidView.model===G){pyramidView.flying.textContent='';pyramidDrawStacks(G.scene().pyramid.stacks);}}}
+function cancelPyramidDrag(){const d=pyramidDrag;pyramidDrag=null;if(!d)return;try{board.releasePointerCapture?.(d.pointerId);}catch(_){}if(d.model===G&&pyramidView?.model===G){pyramidView.flying.textContent='';pyramidView.root.classList.remove('pyramid-dragging');pyramidView.bases.forEach(b=>b.g.classList.remove('pyramid-over'));pyramidDrawStacks(G.scene().pyramid.stacks);}}
+function cancelPyramidUI(){cancelPyramidDrag();cancelPyramidMotion();if(pyramidFlash?.timer)clearTimeout(pyramidFlash.timer);pyramidFlash=null;pyramidPrevious=null;}
+function pyramidReject(to){if(pyramidFlash?.timer)clearTimeout(pyramidFlash.timer);const flash=pyramidFlash={base:to,timer:setTimeout(()=>{if(pyramidFlash===flash){pyramidFlash=null;if(G?.pyramidMode)update();}},650)};}
+function pyramidTap(j){
+ if(!G?.pyramidMode||G.won()||animTimer)return;cancelPyramidDrag();cancelPyramidMotion();
+ const from=G.selected(),r=G.selectCell(j);if(from>=0&&from!==j&&!r.ok)pyramidReject(j);
+ hintMsg=null;pyramidView&&(pyramidView.announcement.textContent=G.statusExtra());update();
+}
+function pyramidPoint(e){const m=pyramidView.root.getScreenCTM();if(!m)return null;const p=pyramidView.root.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(m.inverse());return[q.x,q.y];}
+function pyramidBaseAt(x){return x<121?0:x<239?1:2;}
+function beginPyramidDrag(e,j){
+ if(!G?.pyramidMode||G.won()||animTimer||pyramidDrag||e.isPrimary===false||e.button!==undefined&&e.button!==0)return;
+ e.preventDefault();e.stopPropagation();cancelPyramidMotion();
+ const p=pyramidPoint(e);if(!p)return;
+ pyramidDrag={model:G,from:j,pointerId:e.pointerId,start:p,moved:false,el:null,dropped:false,offset:[0,0]};
+ try{board.setPointerCapture?.(e.pointerId);}catch(_){}
+}
+function movePyramidDrag(e){
+ const d=pyramidDrag;if(!d||e.pointerId!==d.pointerId||d.model!==G)return;const p=pyramidPoint(e);if(!p)return;
+ if(!d.moved){if(Math.hypot(p[0]-d.start[0],p[1]-d.start[1])<7*PYRAMID_W/Math.max(1,pyramidView.root.getBoundingClientRect().width))return;
+  const s=G.scene().pyramid.stacks[d.from];if(!s.length){pyramidDrag=null;return;}
+  d.moved=true;if(G.selected()!==d.from){G.clearCheck();G.selectCell(d.from);}update();
+  const k=s.length-1,y=pyramidStackY(G,k);d.offset=[PYRAMID_X[d.from]-d.start[0],y-d.start[1]];
+  pyramidDrawStacks(G.scene().pyramid.stacks,d.from);d.el=pyramidFloating(s[k],PYRAMID_X[d.from],y);pyramidView.root.classList.add('pyramid-dragging');}
+ d.el.setAttribute('transform',`translate(${p[0]+d.offset[0]} ${p[1]+d.offset[1]})`);
+ const over=pyramidBaseAt(p[0]);pyramidView.bases.forEach((b,j)=>b.g.classList.toggle('pyramid-over',j===over&&j!==d.from));
+}
+function finishPyramidDrag(e,cancel){
+ const d=pyramidDrag;if(!d||e&&e.pointerId!==d.pointerId)return;
+ if(cancel||d.model!==G){cancelPyramidDrag();return;}
+ if(!d.moved){pyramidDrag=null;try{board.releasePointerCapture?.(d.pointerId);}catch(_){}pyramidTap(d.from);return;}
+ const p=pyramidPoint(e),to=p?pyramidBaseAt(p[0]):d.from;
+ if(to===d.from){G.clearCheck();cancelPyramidDrag();update();return;}
+ const ok=G.legalTargets(d.from).includes(to);
+ if(ok){d.dropped=true;pyramidView.flying.textContent='';pyramidView.root.classList.remove('pyramid-dragging');pyramidView.bases.forEach(b=>b.g.classList.remove('pyramid-over'));try{board.releasePointerCapture?.(d.pointerId);}catch(_){}
+  G.selectCell(to);pyramidPrevious=null;pyramidDrag=null;hintMsg=null;update();return;}
+ cancelPyramidDrag();const r=G.selectCell(to);if(!r.ok)pyramidReject(to);hintMsg=null;pyramidView.announcement.textContent=G.statusExtra();update();
+}
+document.addEventListener('pointermove',movePyramidDrag);
+document.addEventListener('pointerup',e=>finishPyramidDrag(e,false));
+document.addEventListener('pointercancel',e=>finishPyramidDrag(e,true));
+window.addEventListener('blur',cancelPyramidUI);
+window.addEventListener('resize',()=>{if(G?.pyramidMode&&pyramidDrag)cancelPyramidDrag();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelPyramidUI();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&G?.pyramidMode){cancelPyramidDrag();if(G.selected()>=0){G.clearCheck();update();}}});
+document.addEventListener('sneakylanguagechange',()=>{if(G?.pyramidMode)update();});
+window.addEventListener('popstate',cancelPyramidUI);
+
+// PYRAMID-UI-END
 // GRAVITY-UI-BEGIN
 // Gravity Pair: approved “Glasur og indlæg”. Presentation uses only the current level and state.
 let gravityGesture=null,gravityMotion=null,gravityPrevious=null,gravityRelease=null;
@@ -8276,7 +8451,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelTrade
 
 // TRADE-INPUT-UI-END
   board.addEventListener('pointerdown', (e) => {
-    if(G?.ferryMode)return;
+    if(G?.ferryMode||G?.pyramidMode)return;
     if (!G || squareTrayDrag || (e.button !== undefined && e.button !== 0) || G.cellControls && animTimer) return;
     if(G.input==='lamp'){beginLightBoard(e);return;}
     if(G.tradeMode){beginTradeDrag(e);return;}
@@ -8506,6 +8681,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelTrade
     if(G.sipMode&&!e.ctrlKey&&(/^[1-5]$/.test(k)&&Number(k)<=G.jugCount||k==='f'||k==='e')){e.preventDefault();if(!animTimer&&!sipDrag){G.selectCell(k==='f'?G.jugCount:k==='e'?G.jugCount+1:Number(k)-1);hintMsg=null;update();}return;}
     if(G.ferryMode&&game.levels[li].banks===3&&['arrowleft','arrowright'].includes(k)){e.preventDefault();ferrySail(G.positions().boat+(k==='arrowleft'?-1:1));return;}
     if(G.ferryMode&&!e.ctrlKey&&/^[1-6]$/.test(k)){e.preventDefault();ferryToggle(Number(k)-1);return;}
+    if(G.pyramidMode&&!e.ctrlKey&&/^[123]$/.test(k)){e.preventDefault();pyramidTap(Number(k)-1);return;}
     if (!e.ctrlKey && (false || G.carouselMode && /^[12]$/.test(k) || G.halfwayMode && /^[1-5]$/.test(k) || G.outerMode && /^[1-4]$/.test(k) || G.seamMode && /^[1-4]$/.test(k) || G.foldMode && /^[1-6]$/.test(k) || G.clockMode && /^[12]$/.test(k) || G.minuteMode && /^[1-4]$/.test(k) || G.weightMode && /^[12]$/.test(k) || G.spareMode && /^[1-5]$/.test(k) || G.circuitMode && /^[1-6]$/.test(k) || G.buttonsMode && /^[123]$/.test(k) || G.insideMode && /^[1-5]$/.test(k) || (G.endingsMode||G.transferMode) && /^[12]$/.test(k))) { e.preventDefault(); if(!animTimer) { G.chooseItem(Number(k)-1); hintMsg=null; update(); } return; }
     if(G.ferryMode&&(k==='enter'||k===' ')&&!G.won()){e.preventDefault();ferrySail();return;}
     if (e.target && ['BUTTON','INPUT','SELECT','TEXTAREA'].includes(e.target.tagName.toUpperCase()) && (k === 'enter' || k === ' ')) return;
