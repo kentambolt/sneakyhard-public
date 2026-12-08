@@ -3300,16 +3300,21 @@ html:has(#game.island:not([hidden])),body:has(#game.island:not([hidden])){backgr
 #game.minute .minute-dock{stroke:#e2d5ee;fill:none;stroke-width:1;stroke-dasharray:3 4}
 
 /* Borderline: a pale pegboard and a continuous cord, not font glyphs. */
-#game.border .side>div:first-child,#game.border .progress,#game.border .keys,#game.border #puzzleClues,#game.border #clues,#game.border.prototype-auto-compact #gameActions #ruleMeter,#game.border #status[data-routine="true"]{display:none!important}
+#game.border .side>div:first-child,#game.border .progress,#game.border .keys,#game.border #puzzleClues,#game.border #clues,#game.border.prototype-auto-compact #gameActions #ruleMeter{display:none!important}
+/* Borderline: the status line always says how many pens to build (Kent, 8 December 2026: several pens). */
+#game.border #status[data-routine="true"]{display:block!important;visibility:visible!important;text-align:center}
 #game.border.compact .board-wrap{display:flex!important;align-items:center;justify-content:center;flex:0 1 auto!important;min-height:0!important;width:min(100%,520px)!important;max-width:520px!important;height:auto!important;container-type:inline-size!important;padding:8px 0!important}
 #game.border.compact .board.border-mode{width:100%!important;height:auto!important;max-width:min(520px,calc(100dvh - 250px))!important;aspect-ratio:1!important;overflow:visible;background:none;border:0;box-shadow:none}
 #game.border .border-mode .cell::before,#game.border .border-mode .cell::after,#game.border .border-mode .cell>*{display:none!important}
 #game.border .border-mode .cell:focus-visible{outline:2px solid #7947cc;outline-offset:-10px;border-radius:20px}
 .border-pegboard{fill:#fffdfd;stroke:#e6dced;stroke-width:.022}.border-peg-shadow{fill:#bda8d1}.border-peg{fill:#d5c8e2}
-.border-cord{fill:#7947cc;fill-opacity:.065;stroke:#7947cc;stroke-width:.075;stroke-linejoin:round}.border-cord-shadow{fill:none;stroke:#d9cae8;stroke-width:.115;transform:translate(.012px,.024px)}
-.border-cord-corner{fill:#fffdfd;stroke:#7947cc;stroke-width:.04}.border-start-ring{fill:none;stroke:#af4662;stroke-width:.045;stroke-dasharray:.07 .05}
-.border-star-shape{fill:#7947cc;stroke:#fffdfd;stroke-width:.018;stroke-linejoin:round}.border-dot-shape{fill:#7947cc;stroke:#fffdfd;stroke-width:.025}.border-dot-glint{fill:#fffdfd;fill-opacity:.5}.border-cross-shape{fill:none;stroke:#af4662;stroke-width:.065;stroke-linecap:round}
-.border-object-error{fill:none;stroke:#af4662;stroke-width:.028;stroke-dasharray:.045 .055;opacity:0}.border-object-wrong .border-object-error{opacity:1}.border-flat-preview{stroke:#af4662;stroke-width:.045;stroke-dasharray:.08 .08}
+.border-cord{fill:#7a9a45;fill-opacity:.09;stroke:#8a5a2b;stroke-width:.08;stroke-linejoin:round}.border-cord-shadow{fill:none;stroke:#e3d3bf;stroke-width:.12;transform:translate(.012px,.024px)}
+.border-cord-corner{fill:#fffdfd;stroke:#8a5a2b;stroke-width:.04}.border-start-ring{fill:none;stroke:#af4662;stroke-width:.045;stroke-dasharray:.07 .05}
+.border-pen-draft .border-cord{stroke-dasharray:.12 .07}.border-pen-wrong .border-cord{stroke:#af4662;fill:#af4662;fill-opacity:.06}.border-pen-wrong .border-cord-corner{stroke:#af4662}
+.border-sheep-shadow{fill:#19162c;opacity:.08;transform:translate(.01px,.06px)}.border-sheep-wool{fill:#fffdfd;stroke:#9a8fa8;stroke-width:.018}.border-sheep-face{fill:#3b3346}.border-sheep-eye{fill:#fffdfd}
+.border-wolf-head{fill:#5d5a66;stroke:#2b2833;stroke-width:.022;stroke-linejoin:round}.border-wolf-muzzle{fill:#2b2833}.border-wolf-eye{fill:#f0b429}
+.border-post-wood{fill:#a8733f;stroke:#6b4423;stroke-width:.022;stroke-linejoin:round}.border-post-band{stroke:#6b4423;stroke-width:.018}
+.border-object-error{fill:none;stroke:#af4662;stroke-width:.025;stroke-dasharray:.045 .055;opacity:0}.border-object-wrong .border-object-error{opacity:1}.border-flat-preview{stroke:#af4662;stroke-width:.045;stroke-dasharray:.08 .08}
 #game.border #infoPanel{z-index:30}
 @media(max-width:600px){#game.border.compact .board-wrap{padding:12px 0!important}#game.border .side{gap:8px}}
 @media(min-width:500px) and (max-height:500px){#game.border.compact .board-wrap{width:300px!important;max-width:300px!important;padding:0!important}#game.border.compact .board.border-mode{max-width:180px!important}#game.border .side{width:200px;flex:none}}
@@ -3493,6 +3498,8 @@ html:has(#game.island:not([hidden])),body:has(#game.island:not([hidden])){backgr
 .pivot-ring-mode .pivot-ball{--pivot-shine:#73d0c4;border:1px solid #176d6b;opacity:1}
 .pivot-ring-mode .pivot-ball.pivot-ball-dark{--pivot-shine:#b18be9;border:1px solid #503181;opacity:1}
 .pivot-ring-mode .pivot-ball::after{content:'';position:absolute;left:21%;top:19%;width:25%;height:25%;border-top:2px solid var(--pivot-shine);border-left:2px solid var(--pivot-shine);border-radius:100% 0 0 0;opacity:.85;pointer-events:none}
+/* One Spare's introductory level (Kent, 8 December 2026) keeps its single lesson visible. */
+#game.spare.spare-intro:not(.is-solved) #status[data-routine="true"]{display:block!important;visibility:visible!important;text-align:center}
 
 /* Cut-paper ribbon groups; whole objects use the same material on land and aboard. */
 html:has(#game.ferry:not([hidden])){scrollbar-gutter:stable!important}
@@ -6173,6 +6180,7 @@ function tradeArrowIcon(el,arrows){
     $('game').classList.toggle('remainder', !!G.remainderMode);$('game').classList.toggle('safe', !!G.safeMode);
     $('game').classList.toggle('ferry', !!G.ferryMode);
     $('game').classList.toggle('pyramid', !!G.pyramidMode);
+    $('game').classList.toggle('spare-intro', !!G.spareMode&&!!G.intro);
     board.classList.toggle('carousel-mode', !!G.carouselMode);
     $('game').classList.toggle('carousel', !!G.carouselMode);
     board.classList.toggle('halfway-mode', !!G.halfwayMode);
@@ -7487,43 +7495,61 @@ document.addEventListener('pointermove',moveWeightGesture,{passive:false});docum
 
 // WEIGHT-UI-END
 // BORDER-UI-BEGIN
-// A continuous cord through real peg centres; draft geometry never enters history.
+// Borderline: pens as wooden fences through real peg centres; sheep, wolves and fence posts are drawn objects.
+// A drag draws a new pen (or reshapes one when it starts on a pen corner); the draft never enters history.
 let borderDraft=null,borderPrevious=null,borderRelease=false,borderBusy=false;
 function borderBetween(a,b){const w=G.B.w;if(a<0||b<0||a%w===b%w||Math.floor(a/w)===Math.floor(b/w))return null;return[Math.min(a%w,b%w),Math.min(Math.floor(a/w),Math.floor(b/w)),Math.max(a%w,b%w),Math.max(Math.floor(a/w),Math.floor(b/w))];}
 function borderGlyph(parent,kind,x,y){
- const g=moreSvg('g',{transform:`translate(${x} ${y})`,class:'border-object border-object-'+kind,'data-kind':kind},parent);
- if(kind==='star'){const points=Array.from({length:10},(_,i)=>{const a=i*Math.PI/5-Math.PI/2,r=i%2?.085:.19;return`${Math.cos(a)*r},${Math.sin(a)*r}`;}).join(' ');moreSvg('polygon',{points,class:'border-star-shape'},g);}
- else if(kind==='dot'){moreSvg('circle',{r:.115,class:'border-dot-shape'},g);moreSvg('circle',{cx:-.03,cy:-.03,r:.024,class:'border-dot-glint'},g);}
- else moreSvg('path',{d:'M-.105 -.105L.105 .105M.105 -.105L-.105 .105',class:'border-cross-shape'},g);
- moreSvg('circle',{r:.245,class:'border-object-error'},g);return g;
+ const g=moreSvg('g',{transform:`translate(${x} ${y}) scale(1.35)`,class:'border-object border-object-'+kind,'data-kind':kind},parent);
+ if(kind==='sheep'){
+  moreSvg('ellipse',{cx:0,cy:.035,rx:.2,ry:.13,class:'border-sheep-shadow'},g);
+  for(const[cx,cy,r]of[[-.11,-.01,.085],[-.03,-.06,.09],[.07,-.05,.085],[.12,.03,.08],[.02,.05,.09],[-.09,.06,.08]])moreSvg('circle',{cx,cy,r,class:'border-sheep-wool'},g);
+  moreSvg('ellipse',{cx:-.17,cy:-.02,rx:.06,ry:.075,class:'border-sheep-face'},g);moreSvg('circle',{cx:-.185,cy:-.035,r:.012,class:'border-sheep-eye'},g);
+ }else if(kind==='wolf'){
+  moreSvg('path',{d:'M-.17 -.2L-.1 -.04L.1 -.04L.17 -.2L.19 .02L0 .2L-.19 .02Z',class:'border-wolf-head'},g);
+  moreSvg('path',{d:'M-.06 .08L0 .17L.06 .08Z',class:'border-wolf-muzzle'},g);
+  moreSvg('circle',{cx:-.075,cy:.02,r:.024,class:'border-wolf-eye'},g);moreSvg('circle',{cx:.075,cy:.02,r:.024,class:'border-wolf-eye'},g);
+ }else{
+  moreSvg('path',{d:'M-.07 .2L-.07 -.13L0 -.21L.07 -.13L.07 .2Z',class:'border-post-wood'},g);
+  moreSvg('line',{x1:-.07,y1:-.04,x2:.07,y2:-.04,class:'border-post-band'},g);moreSvg('line',{x1:-.07,y1:.1,x2:.07,y2:.1,class:'border-post-band'},g);
+ }
+ moreSvg('circle',{r:.26,class:'border-object-error'},g);return g;
 }
 function mountBorderArt(){
- const root=board.children[board.children.length-1],art=moreSvg('g',{class:'border-material'},root);moreSvg('rect',{x:.12,y:.12,width:G.B.w-.24,height:G.B.h-.24,rx:.16,class:'border-pegboard'},art);
+ const root=board.children[board.children.length-1],art=moreSvg('g',{class:'border-material'},root),lv=game.levels[li];moreSvg('rect',{x:.12,y:.12,width:G.B.w-.24,height:G.B.h-.24,rx:.16,class:'border-pegboard'},art);
  for(let c=0;c<G.B.N;c++){const x=c%G.B.w+.5,y=Math.floor(c/G.B.w)+.5;moreSvg('circle',{cx:x,cy:y,r:.045,class:'border-peg-shadow'},art);moreSvg('circle',{cx:x,cy:y-.014,r:.038,class:'border-peg'},art);}
- const shadow=moreSvg('rect',{class:'border-cord-shadow',opacity:0},art),fence=moreSvg('rect',{class:'border-cord',opacity:0},art),invalid=moreSvg('line',{class:'border-flat-preview',opacity:0},art),corners=Array.from({length:4},()=>moreSvg('circle',{r:.105,class:'border-cord-corner',opacity:0},art)),marks=game.levels[li].marks.map(m=>borderGlyph(art,m.kind,m.cell%G.B.w+.5,Math.floor(m.cell/G.B.w)+.5)),anchor=moreSvg('circle',{r:.2,class:'border-start-ring',opacity:0},art);
- const cursor=moreSvg('circle',{r:.28,class:'border-key-cursor'},art);ink.borderArt={root:art,shadow,fence,invalid,marks,corners,anchor,cursor};ink.border.forEach(e=>e.setAttribute('visibility','hidden'));
+ // One fence per pen the level asks for, plus one for the pen being drawn.
+ const pens=Array.from({length:lv.k+1},()=>{const g=moreSvg('g',{class:'border-pen',opacity:0},art);return{g,shadow:moreSvg('rect',{class:'border-cord-shadow'},g),fence:moreSvg('rect',{class:'border-cord'},g),corners:Array.from({length:4},()=>moreSvg('circle',{r:.09,class:'border-cord-corner'},g))};});
+ const invalid=moreSvg('line',{class:'border-flat-preview',opacity:0},art),marks=lv.marks.map(m=>borderGlyph(art,m.kind,m.cell%G.B.w+.5,Math.floor(m.cell/G.B.w)+.5)),anchor=moreSvg('circle',{r:.2,class:'border-start-ring',opacity:0},art);
+ const cursor=moreSvg('circle',{r:.3,class:'border-key-cursor'},art);ink.borderArt={root:art,pens,fence:pens[0].fence,invalid,marks,anchor,cursor};ink.border.forEach(e=>e.setAttribute('visibility','hidden'));
 }
-function drawBorderState(rect,anchor=-1,flat=-1){
- const art=ink.borderArt,cursor=G.scene().cursor;art.cursor.setAttribute('cx',cursor%G.B.w+.5);art.cursor.setAttribute('cy',Math.floor(cursor/G.B.w)+.5);for(const e of [art.shadow,art.fence]){e.setAttribute('opacity',rect?'1':'0');if(rect)for(const[k,v]of Object.entries({x:rect[0]+.5,y:rect[1]+.5,width:rect[2]-rect[0],height:rect[3]-rect[1]}))e.setAttribute(k,v);}
- art.corners.forEach((g,i)=>{g.setAttribute('opacity',rect?'1':'0');if(rect){g.setAttribute('cx',rect[i%2?2:0]+.5);g.setAttribute('cy',rect[i<2?1:3]+.5);}});
+// pens: the pens to show; draft: index of the pen being drawn or reshaped (dashed), or -1.
+function drawBorderState(pens,anchor=-1,flat=-1,draft=-1){
+ const art=ink.borderArt,lv=game.levels[li],cursor=G.scene().cursor,problems=Borderline.penProblems(lv,pens),states=Borderline.markStates(lv,pens);
+ art.cursor.setAttribute('cx',cursor%G.B.w+.5);art.cursor.setAttribute('cy',Math.floor(cursor/G.B.w)+.5);
+ art.pens.forEach((p,i)=>{const r=pens[i];p.g.setAttribute('opacity',r?'1':'0');p.fence.setAttribute('opacity',r?'1':'0');p.g.setAttribute('class','border-pen'+(r&&problems[i]?' border-pen-wrong':'')+(i===draft?' border-pen-draft':''));if(!r)return;
+  for(const e of [p.shadow,p.fence])for(const[k,v]of Object.entries({x:r[0]+.5,y:r[1]+.5,width:r[2]-r[0],height:r[3]-r[1]}))e.setAttribute(k,v);
+  p.corners.forEach((g,j)=>{g.setAttribute('cx',r[j%2?2:0]+.5);g.setAttribute('cy',r[j<2?1:3]+.5);});});
  art.anchor.setAttribute('opacity',anchor>=0?'1':'0');if(anchor>=0){art.anchor.setAttribute('cx',anchor%G.B.w+.5);art.anchor.setAttribute('cy',Math.floor(anchor/G.B.w)+.5);}
- art.invalid.setAttribute('opacity',!rect&&anchor>=0&&flat>=0&&flat!==anchor?'1':'0');if(flat>=0&&anchor>=0)for(const[k,v]of Object.entries({x1:anchor%G.B.w+.5,y1:Math.floor(anchor/G.B.w)+.5,x2:flat%G.B.w+.5,y2:Math.floor(flat/G.B.w)+.5}))art.invalid.setAttribute(k,v);
- game.levels[li].marks.forEach((m,i)=>art.marks[i].classList.toggle('border-object-wrong',!!rect&&Borderline.classify(game.levels[li],rect,m.cell)!==m.kind));
+ art.invalid.setAttribute('opacity',anchor>=0&&flat>=0&&flat!==anchor&&!borderBetween(anchor,flat)?'1':'0');if(flat>=0&&anchor>=0)for(const[k,v]of Object.entries({x1:anchor%G.B.w+.5,y1:Math.floor(anchor/G.B.w)+.5,x2:flat%G.B.w+.5,y2:Math.floor(flat/G.B.w)+.5}))art.invalid.setAttribute(k,v);
+ const full=pens.length>=lv.k&&draft<0;lv.marks.forEach((m,i)=>{art.marks[i].classList.toggle('border-object-wrong',states[i]==='wrong'||full&&states[i]==='open');art.marks[i].classList.toggle('border-object-safe',states[i]==='ok'&&m.kind!=='wolf');});
 }
+const borderNow=()=>{const pens=G.pens(),e=G.editing();return{pens,anchor:G.anchor(),draft:e};};
 function paintBorderUI(){
- const release=borderRelease;borderRelease=false;const now={model:G,rect:G.rectangle(),anchor:G.anchor(),moves:G.moves()},prior=borderPrevious?.model===G?borderPrevious:null,fresh=!ink.borderArt;if(fresh)mountBorderArt();borderPrevious=now;
- if(borderDraft?.model===G)return;if(prior&&prior.moves===now.moves&&!fresh&&borderBusy)return;
- if(!prior||!now.rect||release||JSON.stringify(prior.rect)===JSON.stringify(now.rect)||window.matchMedia('(prefers-reduced-motion: reduce)').matches){drawBorderState(now.rect,now.anchor);return;}
- const c=prior.anchor>=0?prior.anchor:JSON.parse(G.serialize()).actions.at(-1),a=Array.isArray(c)?c[0]:Number.isInteger(c)?c:0,from=prior.rect||[a%G.B.w,Math.floor(a/G.B.w),a%G.B.w,Math.floor(a/G.B.w)],model=G;stopMoreAnimation();borderBusy=true;runMoreAnimation(t=>drawBorderState(now.rect.map((v,i)=>from[i]+(v-from[i])*t)),()=>{borderBusy=false;if(G===model)drawBorderState(G.rectangle(),G.anchor());},200);
+ borderRelease=false;const fresh=!ink.borderArt;if(fresh)mountBorderArt();borderPrevious={model:G,moves:G.moves()};
+ if(borderDraft?.model===G)return;const s=borderNow();drawBorderState(s.pens,s.anchor,-1,s.draft);
 }
-function cancelBorderUI(){const d=borderDraft;borderDraft=null;borderRelease=false;if(d){try{board.releasePointerCapture?.(d.pointerId);}catch(_){}if(d.model===G)drawBorderState(G.rectangle(),G.anchor());}if(G?.borderMode)stopMoreAnimation();}
+function cancelBorderUI(){const d=borderDraft;borderDraft=null;borderRelease=false;if(d){try{board.releasePointerCapture?.(d.pointerId);}catch(_){}if(d.model===G){const s=borderNow();drawBorderState(s.pens,s.anchor,-1,s.draft);}}if(G?.borderMode)stopMoreAnimation();}
 function borderCell(e){const r=board.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*G.B.w,y=(e.clientY-r.top)/r.height*G.B.h;return x>=0&&x<G.B.w&&y>=0&&y<G.B.h?Math.floor(y)*G.B.w+Math.floor(x):-1;}
 function beginBorderGesture(e){
- if(borderDraft||G.won()||animTimer||e.isPrimary===false||e.button!==undefined&&e.button!==0)return;const c=borderCell(e);if(c<0)return;stopMoreAnimation();drawBorderState(G.rectangle(),G.anchor());const r=G.rectangle(),x=c%G.B.w,y=Math.floor(c/G.B.w),edit=r&&[r[0],r[2]].includes(x)&&[r[1],r[3]].includes(y),anchor=edit?(r[1]+r[3]-y)*G.B.w+r[0]+r[2]-x:c;
- borderDraft={model:G,pointerId:e.pointerId,x:e.clientX,y:e.clientY,first:c,anchor,end:c,moved:false};down=null;try{board.setPointerCapture(e.pointerId);}catch(_){}
+ if(borderDraft||G.won()||animTimer||e.isPrimary===false||e.button!==undefined&&e.button!==0)return;const c=borderCell(e);if(c<0)return;stopMoreAnimation();
+ const lv=game.levels[li],pens=G.pens(),x=c%G.B.w,y=Math.floor(c/G.B.w),edit=G.anchor()<0?pens.findIndex(r=>[r[0],r[2]].includes(x)&&[r[1],r[3]].includes(y)):-1,inside=pens.some(r=>Borderline.classify(lv,r,c)==='in'),r=pens[edit];
+ const anchor=edit>=0?(r[1]+r[3]-y)*G.B.w+r[0]+r[2]-x:c;
+ borderDraft={model:G,pointerId:e.pointerId,x:e.clientX,y:e.clientY,first:c,anchor,edit,inside:inside&&G.anchor()<0,end:c,moved:false};down=null;try{board.setPointerCapture(e.pointerId);}catch(_){}
 }
-function moveBorderGesture(e){const d=borderDraft;if(!d||d.model!==G||e.pointerId!==d.pointerId)return;if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>7)d.moved=true;if(!d.moved)return;e.preventDefault();d.end=borderCell(e);if(d.end<0)drawBorderState(G.rectangle(),G.anchor());else drawBorderState(borderBetween(d.anchor,d.end),d.anchor,d.end);}
-function finishBorderGesture(e,cancel=false){const d=borderDraft;if(!d||e&&e.pointerId!==d.pointerId)return;if(e&&!cancel)moveBorderGesture(e);const rect=borderBetween(d.anchor,d.end),valid=!cancel&&d.model===G;cancelBorderUI();if(!valid)return;if(d.moved){if(!rect||d.first===d.end)return;G.selectRectangle(d.anchor,d.end);borderRelease=true;}else G.selectCell(d.first);hintMsg=null;update();}
+function borderDraftPens(d){const pens=G.pens(),r=borderBetween(d.anchor,d.end);if(!r)return{pens,draft:-1};if(d.edit>=0){pens[d.edit]=r;return{pens,draft:d.edit};}if(pens.length>=game.levels[li].k)return{pens,draft:-1};return{pens:[...pens,r],draft:pens.length};}
+function moveBorderGesture(e){const d=borderDraft;if(!d||d.model!==G||e.pointerId!==d.pointerId)return;if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>7)d.moved=true;if(!d.moved||d.inside||G.anchor()>=0)return;e.preventDefault();d.end=borderCell(e);const s=borderNow();if(d.end<0){drawBorderState(s.pens,s.anchor,-1,s.draft);return;}const p=borderDraftPens(d);drawBorderState(p.pens,d.anchor,d.end,p.draft);}
+function finishBorderGesture(e,cancel=false){const d=borderDraft;if(!d||e&&e.pointerId!==d.pointerId)return;if(e&&!cancel)moveBorderGesture(e);const rect=borderBetween(d.anchor,d.end),valid=!cancel&&d.model===G;cancelBorderUI();if(!valid)return;if(d.moved){if(d.inside||G.anchor()>=0||!rect||d.first===d.end)return;G.selectRectangle(d.first,d.end);borderRelease=true;}else G.selectCell(d.first);hintMsg=null;update();}
 document.addEventListener('pointermove',moveBorderGesture,{passive:false});document.addEventListener('pointerup',e=>finishBorderGesture(e));document.addEventListener('pointercancel',e=>finishBorderGesture(e,true));board.addEventListener('lostpointercapture',e=>{if(borderDraft?.pointerId===e.pointerId)cancelBorderUI();});window.addEventListener('blur',cancelBorderUI);window.addEventListener('resize',cancelBorderUI);document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelBorderUI();});document.addEventListener('keydown',()=>{if(borderDraft)cancelBorderUI();});for(const id of ['back','info','undo','restart','leverLevel'])$(id).addEventListener('click',cancelBorderUI);
 
 // BORDER-UI-END
