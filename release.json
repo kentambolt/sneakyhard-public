@@ -83,5 +83,8 @@
     "assets/social/safe-da.jpg": "b8f9ee52f823ff7d82bbd6c382b3595edaabd4a47187735eca1ec1d6c987eb3a",
     "assets/social/pivot-en.jpg": "e82538f341ef7200362f79c311cfa04b14d47caaad6b33d6c107942d6add888a",
     "assets/social/pivot-da.jpg": "7825368b8f931e94e3defd08493dd0c36d5551f3784f78920b09c404227c1593"
+  },
+  "androidAssociations": {
+    ".well-known/assetlinks.json": "f2220101fbb8a4d0be2a78ad29a00073bc576c02191821aa32e4e6e458e256ee"
   }
 }

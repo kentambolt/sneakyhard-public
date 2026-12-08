@@ -1,0 +1,16 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.sneakyhard.app",
+      "sha256_cert_fingerprints": [
+        "E1:5E:5F:D8:A7:20:AD:69:2B:57:4A:96:48:46:68:98:3A:C7:8B:E2:51:82:83:9E:3C:D8:1D:72:93:44:1A:09",
+        "EC:1F:AD:01:E9:06:84:FD:59:F0:52:9B:33:42:25:67:08:7E:B5:97:01:9E:E7:16:47:86:79:8F:41:19:9D:51",
+        "0A:E0:BF:1E:FF:DA:75:C9:79:02:E7:B8:C4:DC:CD:3C:5A:37:41:A3:CA:7F:33:78:5F:7C:54:43:D7:A4:E7:98"
+      ]
+    }
+  }
+]
