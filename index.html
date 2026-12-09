@@ -3587,6 +3587,38 @@ body:has(#game.ferry:not([hidden])){background:#fff}
 @keyframes pyramid-shake{0%,100%{transform:none}30%{transform:translateX(-3px)}60%{transform:translateX(3px)}}
 @media(prefers-reduced-motion:reduce){.pyramid-flash .pyramid-drop{animation:none}}
 
+/* Cut Corners (tools/corners-ui.js): Borderline's porcelain animals, peg holes and caps; slanted fences are glazed rails. */
+#game.corners{height:calc(100dvh - 44px);min-height:0;display:flex;flex-direction:column;gap:8px}
+#game.corners .play{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;gap:6px}
+#game.corners .board-wrap{flex:1;min-height:0;max-height:560px;display:flex;align-items:center;justify-content:center;aspect-ratio:auto!important;width:100%!important;max-width:560px;container-type:size}
+#game.corners .board{display:block;width:min(100cqw,100cqh,540px)!important;height:auto!important;aspect-ratio:1/1!important;background:none;border:0;border-radius:0;box-shadow:none;overflow:visible}
+#game.corners .side{flex:none;width:100%;max-width:530px}
+#game.corners #clues,#game.corners #puzzleClues,#game.corners #gameActions #ruleMeter{display:none!important}
+#game.corners #status[data-routine="true"]{display:block!important;visibility:visible!important;text-align:center}
+@media(max-width:600px){body:has(#game.corners:not([hidden])){padding-inline:0}body:has(#game.corners:not([hidden])) .app{padding-inline:12px}}
+.corners-mode>.cell,.corners-mode>.ink,.corners-mode>.mechanic-board{display:none!important}
+.corners-scene{display:block;width:100%;height:100%;overflow:visible;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+#game.corners .border-peg-shadow{fill:#fffdfd;opacity:.65}
+#game.corners .border-animal-shadow{fill:#34263c;opacity:.10}
+#game.corners .border-cap-shine{fill:#fff;opacity:.65}
+#game.corners .border-porcelain-animal{overflow:visible}
+#game.corners .border-object-error{stroke:#af4662;stroke-width:.025;stroke-dasharray:.05 .05;fill:none}
+#game.corners .border-object-wrong .border-object-error{opacity:1}
+.corners-pen{fill:#7947cc;fill-opacity:.05;stroke:#b18acb;stroke-width:.086;stroke-linejoin:round}
+.corners-pen-glaze{fill:none;stroke:#f0dff9;stroke-width:.022;stroke-linejoin:round;opacity:.8;transform:translate(0,-.012px)}
+.corners-pen-shadow{fill:none;stroke:#493354;stroke-opacity:.15;stroke-width:.10;stroke-linejoin:round;transform:translate(.012px,.035px)}
+.corners-pen-error{fill:none;stroke:#af4662;stroke-width:.028;stroke-dasharray:.065 .05;stroke-linejoin:round}
+.corners-pen-wrong .corners-pen{fill:#af4662;fill-opacity:.05}
+.corners-glazed-post{stroke:#ad87c3;stroke-width:.012;filter:drop-shadow(.005px .018px .012px #42245830)}
+.corners-draft-line{fill:none;stroke:#7947cc;stroke-width:.03;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:.10 .07}
+.corners-preview{stroke:#7947cc;stroke-width:.03;stroke-linecap:round;stroke-dasharray:.08 .08;pointer-events:none}
+.corners-preview-bad{stroke:#af4662}
+#game.corners .border-start-ring{stroke:#7947cc}
+.corners-placed,.corners-draft,.corners-material{pointer-events:none}
+.corners-won{cursor:default}
+.corners-won .corners-pen{fill-opacity:.1}
+#game.corners .board:focus-within .corners-cursor{opacity:1}
+
 /* Living clues belong to characters, props and chairs, never separate rule cards. */
 body:has(#game.seat:not([hidden])){background:#fff}
 #game.seat.compact .board.seat-mode{max-width:min(500px,calc((100dvh - 228px) * var(--seat-w) / var(--seat-h)))!important}
@@ -3939,44 +3971,6 @@ body:has(#game.seat:not([hidden])){background:#fff}
 
 window.ProductMetricsClient=SneakyProductMetrics.mount(window,[["light","m2"],["light","v3"],["light","v4"],["light","v5"],["light","v6"],["light","v7"],["light","v8"],["safe","safe3"],["safe","safe-n3"],["safe","safe4"],["safe","safe5"],["safe","safe6"],["safe","safe7"],["safe","safe8"],["safe","safe-q6"],["safe","safe-q7"],["safe","safe-q8"],["safe","safe-nk4"],["safe","safe-nk5"],["safe","safe-nk6"],["safe","safe-qk6"],["safe","safe-qk7"],["safe","safe-rb6"],["safe","safe-rb7"],["safe","safe-qb7"],["sip","m-learn1"],["sip","m-learn2"],["sip","m2-1"],["sip","m2-2"],["sip","m2-3"],["sip","m3-1"],["sip","m3-2"],["sip","m3-3"],["sip","m4-1"],["sip","m4-2"],["sip","m4-3"],["sip","m5-1"],["sip","m5-2"],["sip","m5-3"],["pivot","p-round-1"],["pivot","p-round-2"],["pivot","p-round-3"],["pivot","p-round-4"],["pivot","p-round-5"],["pivot","p-round-6"],["pivot","p-round-7"],["pivot","p-round-8"],["lever","sl-easy1"],["lever","sl-medium1"],["lever","sl-balance1"],["vej","3-1"],["vej","4-1"],["vej","4-2"],["vej","5-1"],["vej","5-2"],["vej","5-3"],["vej","6-1"],["vej","6-2"],["vej","6-3"],["vej","7-1"],["vej","7-2"],["vej","8-1"],["vej","8-2"],["takt","t3-1"],["takt","t4-1"],["takt","t4-2"],["takt","t5-1"],["takt","t5-2"],["takt","t5-3"],["takt","t6-1"],["takt","t6-2"],["is","i3-1"],["is","i4-1"],["is","i4-2"],["is","i5-1"],["is","i5-2"],["is","i5-3"],["is","i6-1"],["is","i6-2"],["kryds","k3-1"],["kryds","k4-1"],["kryds","k4-2"],["kryds","k5-1"],["kryds","k5-2"],["kryds","k5-3"],["kryds","k6-1"],["kryds","k6-2"],["post","p3-1"],["post","p4-1"],["post","p4-2"],["post","p5-1"],["post","p5-2"],["post","p5-3"],["post","p6-1"],["post","p6-2"],["square","square3"],["square","square4"],["square","square5"],["square","square6"],["square","square7"],["square","square8"],["square","square9"],["square","square10"],["swap","swap0"],["swap","swap3"],["swap","swap1"],["swap","swap6"],["swap","swap4"],["swap","swap5"],["swap","swap12"],["swap","swap18"],["swap","swap9"],["swap","swap13"],["swap","swap15"],["swap","swap7"],["swap","swap10"],["swap","swap8"],["swap","swap14"],["swap","swap17"],["swap","swap11"]]);
 // PRODUCT-METRICS-END
-</script>
-<script>
-// COMPLETION-NOTIFICATIONS-BEGIN
-'use strict';
-(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else root.CompletionJournal=factory();})(typeof self!=='undefined'?self:this,function(){
- const MAX_RECORDS=1024;
- const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/,week=7*86400000;
- function create({enabled=false,allowed,read,write,newId,now=Date.now}){
-  const pairs=new Set(allowed.map(([game,level])=>JSON.stringify([game,level]))),pair=p=>JSON.stringify([p.data.game,p.data.level]);
-  function load(){const raw=read();if(!raw)return[];const s=JSON.parse(raw);if(s.format!==2||!Array.isArray(s.records)||s.records.length>MAX_RECORDS)throw Error('Invalid journal');const ids=new Set(),keys=new Set();for(const r of s.records){const p=r.payload;if(!p||Object.keys(p).sort().join()!=='data,environment,id,occurred_at,project,type,version'||p.version!==1||p.project!=='sneakyhard'||p.environment!=='production'||p.type!=='level_completed'||!uuid.test(p.id)||!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(p.occurred_at)||!Number.isFinite(Date.parse(p.occurred_at))||Object.keys(p.data).sort().join()!=='game,level'||!['pending','accepted','review'].includes(r.state)||!Number.isInteger(r.attempts)||r.attempts<0||!Number.isFinite(r.retryAt)||ids.has(p.id)||keys.has(pair(p)))throw Error('Invalid record');ids.add(p.id);keys.add(pair(p));}return s.records;}
-  const save=records=>write(JSON.stringify({format:2,records})),copy=p=>JSON.parse(JSON.stringify(p));
-  function mutate(id,fn){if(enabled!==true)return false;try{const rs=load(),r=rs.find(r=>r.payload.id===id);if(!r)return false;fn(r);save(rs);return true;}catch(_){return false;}}
-  return Object.freeze({
-   record(game,level){if(enabled!==true||!pairs.has(JSON.stringify([game,level])))return null;try{const rs=load(),old=rs.find(r=>pair(r.payload)===JSON.stringify([game,level]));if(old)return old.state==='pending'?copy(old.payload):null;if(rs.length>=MAX_RECORDS)return null;const id=newId();if(!uuid.test(id)||rs.some(r=>r.payload.id===id))return null;const payload={version:1,id,project:'sneakyhard',environment:'production',type:'level_completed',occurred_at:new Date(now()).toISOString(),data:{game,level}};save([...rs,{payload,state:'pending',attempts:0,retryAt:0}]);return copy(payload);}catch(_){return null;}},
-   pending(){if(enabled!==true)return[];try{const rs=load();let changed=false;for(const r of rs)if(r.state==='pending'&&(now()-Date.parse(r.payload.occurred_at)>week||!pairs.has(pair(r.payload)))){r.state='review';changed=true;}if(changed)save(rs);return rs.filter(r=>r.state==='pending'&&r.retryAt<=now()).map(r=>({payload:copy(r.payload),attempts:r.attempts}));}catch(_){return[];}},
-   accept:id=>mutate(id,r=>{r.state='accepted';}),review:id=>mutate(id,r=>{r.state='review';}),
-   defer:(id,delay)=>mutate(id,r=>{if(r.state==='pending'){r.attempts++;r.retryAt=now()+Math.max(1000,Math.min(week,delay));}})
-  });
- }
- return{create,MAX_RECORDS};
-});
-
-'use strict';
-(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory(require('./completion-journal'));else root.CompletionDelivery=factory(root.CompletionJournal);})(typeof self!=='undefined'?self:this,function(J){
- const endpoint='https://munthesystems.dk/notifications/v1/events',key='hfeg.completion-delivery.v2',lock='hfeg.completion-delivery.v2';
- function permitted(w){const n=w.navigator,l=w.location,d=w.document,script=d?.querySelector?.('script[data-project="sneakyhard"]');return !new URLSearchParams(l?.search||'').has('qa')&&l?.origin==='https://sneakyhard.com'&&['/','/index.html','/da/','/da/index.html','/games/','/games/index.html','/da/games/','/da/games/index.html'].includes(l.pathname)&&n?.locks?.request&&n.doNotTrack!=='1'&&w.doNotTrack!=='1'&&n.globalPrivacyControl!==true&&!n.webdriver&&script?.getAttribute('data-analytics')!=='false'&&!!script&&d.visibilityState!=='prerender';}
- function mount(w,allowed){if(!permitted(w))return null;let busy=false,timer=null;const journal=J.create({enabled:true,allowed,read:()=>w.localStorage.getItem(key),write:v=>w.localStorage.setItem(key,v),newId:()=>w.crypto.randomUUID(),now:()=>w.Date.now()}),locked=fn=>w.navigator.locks.request(lock,async()=>permitted(w)?fn():null),schedule=(delay=1000)=>{if(timer!==null)w.clearTimeout(timer);timer=w.setTimeout(()=>{timer=null;void drain();},delay);};
-  async function drain(){if(busy||!permitted(w))return;busy=true;try{await w.navigator.locks.request(lock+'.sender',{ifAvailable:true},async acquired=>{if(!acquired)return;const items=await locked(()=>journal.pending());for(const item of items||[]){if(!permitted(w))break;const p=item.payload;try{const response=await w.fetch(endpoint,{method:'POST',mode:'cors',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify(p),signal:w.AbortSignal.timeout(12000)});if(response.status>=200&&response.status<300){let ack=null;try{ack=await response.json();}catch(_){}if(ack?.accepted===true&&ack.id===p.id&&ack.delivery==='queued'&&typeof ack.duplicate==='boolean'){await locked(()=>journal.accept(p.id));continue;}}
-    if([400,401,403,409,410].includes(response.status)){await locked(()=>journal.review(p.id));continue;}const header=response.headers?.get?.('Retry-After'),seconds=header&&/^\d+$/.test(header)?Number(header):0,date=header&&!seconds?Date.parse(header):0,retry=Math.max(seconds*1000,Number.isFinite(date)?date-w.Date.now():0,Math.min(300000,2000*2**Math.min(item.attempts,8))*(.8+w.Math.random()*.4));await locked(()=>journal.defer(p.id,retry));
-   }catch(_){await locked(()=>journal.defer(p.id,Math.min(300000,2000*2**Math.min(item.attempts,8))*(.8+w.Math.random()*.4)));}}});}catch(_){/* Optional delivery never interrupts gameplay. */}finally{busy=false;if(permitted(w))schedule(30000);}}
-  const api=Object.freeze({complete(game,level){if(!permitted(w))return Promise.resolve(null);return locked(()=>journal.record(game,level)).then(p=>{if(p)schedule(0);return p?.id||null;}).catch(()=>null);}});
-  w.addEventListener('online',()=>{if(permitted(w))schedule(0);});w.addEventListener('pageshow',()=>{if(permitted(w))schedule(0);});schedule(0);return api;
- }
- return{mount,permitted};
-});
-
-window.CompletionNotifications=CompletionDelivery.mount(window,[["light","m2"],["light","v3"],["light","v4"],["light","v5"],["light","v6"],["light","v7"],["light","v8"],["safe","safe3"],["safe","safe-n3"],["safe","safe4"],["safe","safe5"],["safe","safe6"],["safe","safe7"],["safe","safe8"],["safe","safe-q6"],["safe","safe-q7"],["safe","safe-q8"],["safe","safe-nk4"],["safe","safe-nk5"],["safe","safe-nk6"],["safe","safe-qk6"],["safe","safe-qk7"],["safe","safe-rb6"],["safe","safe-rb7"],["safe","safe-qb7"],["sip","m-learn1"],["sip","m-learn2"],["sip","m2-1"],["sip","m2-2"],["sip","m2-3"],["sip","m3-1"],["sip","m3-2"],["sip","m3-3"],["sip","m4-1"],["sip","m4-2"],["sip","m4-3"],["sip","m5-1"],["sip","m5-2"],["sip","m5-3"],["pivot","p-round-1"],["pivot","p-round-2"],["pivot","p-round-3"],["pivot","p-round-4"],["pivot","p-round-5"],["pivot","p-round-6"],["pivot","p-round-7"],["pivot","p-round-8"],["lever","sl-easy1"],["lever","sl-medium1"],["lever","sl-balance1"],["vej","3-1"],["vej","4-1"],["vej","4-2"],["vej","5-1"],["vej","5-2"],["vej","5-3"],["vej","6-1"],["vej","6-2"],["vej","6-3"],["vej","7-1"],["vej","7-2"],["vej","8-1"],["vej","8-2"],["takt","t3-1"],["takt","t4-1"],["takt","t4-2"],["takt","t5-1"],["takt","t5-2"],["takt","t5-3"],["takt","t6-1"],["takt","t6-2"],["is","i3-1"],["is","i4-1"],["is","i4-2"],["is","i5-1"],["is","i5-2"],["is","i5-3"],["is","i6-1"],["is","i6-2"],["kryds","k3-1"],["kryds","k4-1"],["kryds","k4-2"],["kryds","k5-1"],["kryds","k5-2"],["kryds","k5-3"],["kryds","k6-1"],["kryds","k6-2"],["post","p3-1"],["post","p4-1"],["post","p4-2"],["post","p5-1"],["post","p5-2"],["post","p5-3"],["post","p6-1"],["post","p6-2"],["square","square3"],["square","square4"],["square","square5"],["square","square6"],["square","square7"],["square","square8"],["square","square9"],["square","square10"],["swap","swap0"],["swap","swap3"],["swap","swap1"],["swap","swap6"],["swap","swap4"],["swap","swap5"],["swap","swap12"],["swap","swap18"],["swap","swap9"],["swap","swap13"],["swap","swap15"],["swap","swap7"],["swap","swap10"],["swap","swap8"],["swap","swap14"],["swap","swap17"],["swap","swap11"]]);
-// COMPLETION-NOTIFICATIONS-END
 </script>
 <script>
 // SOLVER-BEGIN (copied from tools/mix.js by tools/build-public.js)
@@ -5714,7 +5708,7 @@ const LEVELS_SWAP = [
     {id:'shapes',name:'Shapes',games:['square','squarepack','pack','print','outer','inside','fold','window','seam']},
     {id:'light',name:'Light & signals',games:['reflect','split','train','circuit','relay','spare','light']},
     {id:'mechanisms',name:'Mechanisms & order',games:['pivot','sip','grain','clock','carousel','queue','face','ferry','pyramid','buttons','exit']},
-    {id:'logic',name:'Logic & numbers',games:['lie','labels','shadow','debt','witness','seat','weight','border','ping','minute','borrow','halfway','remainder','island','lever','balance']},
+    {id:'logic',name:'Logic & numbers',games:['lie','labels','shadow','debt','witness','seat','weight','border','corners','ping','minute','borrow','halfway','remainder','island','lever','balance']},
   ];
   const FAMILIES = [
     {id:'path',name:'One Path',base:'vej',games:['vej','takt','is','kryds','post','borrowed','turn','echo','endings','transfer']},
@@ -5747,7 +5741,7 @@ const LEVELS_SWAP = [
   const solvedKey = (g) => `hfeg.solved.${g.id}`;
   // The retired swap16 is identical to the compact canonical swap15; keep earned completion.
   function getSolved(g) { try { const saved=new Set(JSON.parse(localStorage.getItem(solvedKey(g)) || '[]'));if(g.id==='swap'&&saved.has('swap16'))saved.add('swap15');return saved; } catch (e) { return new Set(); } }
-  function addSolved(g, id) { if(PUBLIC&&LOCALE_DATA.audience==='public'){try{window.CompletionNotifications?.complete?.(g.id,id);}catch(_){/* Optional notifications never block a solved game. */}} const s = getSolved(g); s.add(id); try { localStorage.setItem(solvedKey(g), JSON.stringify([...s])); } catch (e) {} systemsEvent('level_completed'); }
+  function addSolved(g, id) { const s = getSolved(g); s.add(id); try { localStorage.setItem(solvedKey(g), JSON.stringify([...s])); } catch (e) {} systemsEvent('level_completed'); }
 
   // ---------- home ----------
   function uiIcon(d,cls='ui-icon'){const s=document.createElementNS(SVGNS,'svg');s.setAttribute('class',cls);s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');s.setAttribute('focusable','false');const p=document.createElementNS(SVGNS,'path');p.setAttribute('d',d);s.appendChild(p);return s;}
@@ -6145,6 +6139,7 @@ function tradeArrowIcon(el,arrows){
     board.classList.toggle('borrow-mode', !!G.borrowMode);
     board.classList.toggle('ferry-mode', !!G.ferryMode);
     board.classList.toggle('pyramid-mode', !!G.pyramidMode);
+    board.classList.toggle('corners-mode', !!G.cornersMode);
     board.classList.toggle('remainder-mode', !!G.remainderMode);board.classList.toggle('safe-mode', !!G.safeMode);
     board.classList.toggle('pull-mode', !!G.pullMode);board.classList.toggle('pull-dense',!!G.pullMode&&lv.w>=6);
     board.classList.toggle('island-mode', !!G.islandMode);
@@ -6167,6 +6162,7 @@ function tradeArrowIcon(el,arrows){
     $('game').classList.toggle('remainder', !!G.remainderMode);$('game').classList.toggle('safe', !!G.safeMode);
     $('game').classList.toggle('ferry', !!G.ferryMode);
     $('game').classList.toggle('pyramid', !!G.pyramidMode);
+    $('game').classList.toggle('corners', !!G.cornersMode);
     $('game').classList.toggle('spare-intro', !!G.spareMode&&!!G.intro);
     board.classList.toggle('carousel-mode', !!G.carouselMode);
     $('game').classList.toggle('carousel', !!G.carouselMode);
@@ -6544,6 +6540,7 @@ function tradeArrowIcon(el,arrows){
   function undo(n = 1) {
     cancelFerryUI();
     cancelPyramidUI();
+    cancelCornersUI();
     cancelGravityUI();
     cancelTradeDrag();
     cancelSquareTrayDrag();
@@ -6559,6 +6556,7 @@ function tradeArrowIcon(el,arrows){
 
     cancelFerryUI();
     cancelPyramidUI();
+    cancelCornersUI();
     cancelGravityUI();
     cancelTradeDrag();
     cancelSquareTrayDrag();
@@ -6747,7 +6745,7 @@ const SIP_DESIGN_ASSETS={"bottle":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR
   function bindObjectTrayDrag(button,i){if(!['labels','spare','seat'].includes(game.id))return;button.addEventListener('pointerdown',e=>{if(e.button!==undefined&&e.button!==0||button.disabled||animTimer||button._mechanicControl?.hidden)return;button._objectPointerClick=false;objectDrag={model:G,button,i,pointerId:e.pointerId,x:e.clientX,y:e.clientY,moved:false};try{button.setPointerCapture(e.pointerId);}catch(_){}});}
   function moveObjectDrag(e){const d=objectDrag;if(!d||d.pointerId!==e.pointerId||d.model!==G)return;if(!d.moved&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<8)return;d.moved=true;e.preventDefault();if(!d.ghost){const frame=MechanicObjects.frame(game.id,game.levels[li],G.scene(),{placements:G.placements?.(),orientations:G.orientations?.(),options:G.options});let ghost=objectGhost;if(!ghost){ghost=objectGhost=document.createElement('div');ghost.id='objectDragGhost';document.body.appendChild(ghost);}ghost.className='object-drag-ghost';ghost.setAttribute('aria-hidden','true');ghost.hidden=false;PrototypeVisuals.mount(ghost,frame.controls[d.i].art);d.ghost=ghost;d.button._mechanicControl.style.setProperty('visibility','hidden');}d.ghost.style.setProperty('left',e.clientX+'px');d.ghost.style.setProperty('top',e.clientY+'px');const c=objectTarget(e);cells.forEach((el,n)=>el.classList.toggle('object-drop',n===c));}
   function finishObjectDrag(e){const d=objectDrag;if(!d||d.pointerId!==e.pointerId)return;moveObjectDrag(e);const c=d.moved&&d.model===G?objectTarget(e):-1;if(d.moved)d.button._objectPointerClick=true;cancelObjectDrag();if(c>=0){G.chooseItem(d.i);G.selectCell(c);board._objectPositions=null;hintMsg=null;update();}}
-  function cancelMotionUI(){cancelClockUI();cancelFoldUI();cancelSeamUI();cancelFaceUI();cancelBorrowUI();cancelFerryUI();cancelPyramidUI();cancelGravityUI();cancelMoreUI();finishPivotGesture(null,true);cancelPivotAnimation();pivotPrevious=null;pivotStartFraction=0;cancelObjectDrag();clearObjectMotion();finishSipGesture(null,true);cancelDetailMotion();detailPrevious=null;}
+  function cancelMotionUI(){cancelClockUI();cancelFoldUI();cancelSeamUI();cancelFaceUI();cancelBorrowUI();cancelFerryUI();cancelPyramidUI();cancelCornersUI();cancelGravityUI();cancelMoreUI();finishPivotGesture(null,true);cancelPivotAnimation();pivotPrevious=null;pivotStartFraction=0;cancelObjectDrag();clearObjectMotion();finishSipGesture(null,true);cancelDetailMotion();detailPrevious=null;}
   document.addEventListener('pointermove',e=>{movePivotGesture(e);moveObjectDrag(e);moveSipGesture(e);},{passive:false});
   document.addEventListener('pointerup',e=>{finishPivotGesture(e);finishObjectDrag(e);finishSipGesture(e);});
   document.addEventListener('pointercancel',e=>{finishPivotGesture(e,true);finishSipGesture(e,true);if(objectDrag?.pointerId===e.pointerId)cancelObjectDrag();});
@@ -7172,6 +7170,7 @@ const SIP_DESIGN_ASSETS={"bottle":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR
     $('ferrySail').hidden=!G.ferryMode||won&&!revealed;
     if(G.ferryMode)paintFerry();
     if(G.pyramidMode)paintPyramid();
+    if(G.cornersMode)paintCorners();
     sc.pieces.forEach(([, c, dur], k) => {
       const [x, y] = center(c, sc.own), el = ink.pieces[k];
       if (!sc.handle&&!G.gravityMode) {const off=sc.pieceOffsets?.[k]||[0,0];if(sc.snapPieces&&!(game.prototype&&(G.brakeMode||G.turningMode)))el._at=null;placePiece(el, x+off[0], y+off[1], dur || (game.prototype?180:90));}
@@ -8338,6 +8337,93 @@ document.addEventListener('sneakylanguagechange',()=>{if(G?.pyramidMode)update()
 window.addEventListener('popstate',cancelPyramidUI);
 
 // PYRAMID-UI-END
+// CORNERS-UI-BEGIN
+// Cut Corners scene (tools/cut-corners.js): a pegboard with sheep, wolves and standing posts drawn like Borderline's.
+// Tap pegs to set posts (or drag from a post to the next peg); the fence follows. Tap the first post to close a pen.
+// With no pen being built, tap a pen to remove it. One tap or one drag is one undoable change.
+let cornersView=null,cornersDrag=null;
+function cornersSay(en,da){return SneakyI18n.getLanguage()==='da'?da:en;}
+function cornersEl(tag,attrs={},parent){const el=document.createElementNS(SVGNS,tag);for(const[k,v]of Object.entries(attrs))el.setAttribute(k,v);if(parent)parent.appendChild(el);return el;}
+const cornersXY=c=>[c%G.B.w+.5,Math.floor(c/G.B.w)+.5];
+const cornersStraight=(a,b)=>{const p=cornersXY(a),q=cornersXY(b);return p[0]===q[0]||p[1]===q[1]||Math.abs(p[0]-q[0])===Math.abs(p[1]-q[1]);};
+function mountCorners(){
+ const lv=game.levels[li],w=G.B.w,h=G.B.h;
+ const root=cornersEl('svg',{class:'corners-scene',viewBox:`0 0 ${w} ${h}`,role:'group','data-no-translate':'true'});
+ // Borderline's porcelain materials: glazed purple caps for placed posts, brown caps for standing ones, peg holes.
+ const art=cornersEl('g',{class:'border-material corners-material'},root);borderMaterials(art);
+ for(let c=0;c<G.B.N;c++){const[x,y]=cornersXY(c);cornersEl('circle',{cx:x,cy:y,r:.045,class:'border-peg-shadow'},root);cornersEl('circle',{cx:x,cy:y-.008,r:.04,fill:'url(#border-peg-hole)',class:'border-porcelain-peg'},root);}
+ const pens=cornersEl('g',{class:'corners-pens'},root),draft=cornersEl('g',{class:'corners-draft'},root),preview=cornersEl('line',{class:'corners-preview',opacity:0},root);
+ const marks=lv.marks.map(m=>{const g=borderGlyph(root,m.kind,...cornersXY(m.cell));g.classList.add('corners-mark');return g;});
+ const placed=cornersEl('g',{class:'corners-placed'},root),cursor=cornersEl('circle',{r:.3,class:'border-key-cursor corners-cursor'},root);
+ const announcement=document.createElement('span');announcement.className='pyramid-announcement';announcement.setAttribute('role','status');announcement.setAttribute('aria-live','polite');announcement.setAttribute('data-no-translate','true');
+ board.appendChild(root);board.appendChild(announcement);
+ cornersView={model:G,level:lv,root,pens,draft,preview,marks,placed,cursor,announcement};
+}
+// The scene fills the square board, one peg per board unit (the board's own pointer handler starts a drag here).
+function cornersPoint(e){const r=board.getBoundingClientRect();if(!r.width||!r.height)return null;return[(e.clientX-r.left)/r.width*G.B.w,(e.clientY-r.top)/r.height*G.B.h];}
+function cornersPegAt(p){if(!p)return-1;const x=Math.floor(p[0]),y=Math.floor(p[1]);return x>=0&&x<G.B.w&&y>=0&&y<G.B.h?y*G.B.w+x:-1;}
+function paintCorners(){
+ if(!G?.cornersMode)return;
+ if(!cornersView||cornersView.model!==G||cornersView.root.parentNode!==board&&board.contains&&!board.contains(cornersView.root)){cancelCornersUI();for(const el of [cornersView?.root,cornersView?.announcement])el?.parentNode?.removeChild?.(el);mountCorners();}
+ const v=cornersView,lv=v.level,sc=G.scene().corners,standing=new Set(lv.marks.filter(m=>m.kind==='post').map(m=>m.cell));
+ v.pens.textContent='';v.draft.textContent='';v.placed.textContent='';
+ sc.pens.forEach((pen,i)=>{const pts=pen.map(c=>cornersXY(c).join(',')).join(' ');
+  const g=cornersEl('g',{class:'corners-pen-group'+(sc.problems[i]?' corners-pen-wrong':'')},v.pens);
+  cornersEl('polygon',{points:pts,class:'corners-pen-shadow'},g);
+  cornersEl('polygon',{points:pts,class:'corners-pen'},g);
+  cornersEl('polygon',{points:pts,class:'corners-pen-glaze'},g);
+  if(sc.problems[i])cornersEl('polygon',{points:pts,class:'corners-pen-error'},g);});
+ if(sc.draft.length){cornersEl('polyline',{points:sc.draft.map(c=>cornersXY(c).join(',')).join(' '),class:'corners-draft-line'},v.draft);
+  const[x,y]=cornersXY(sc.draft[0]);if(sc.draft.length>=2)cornersEl('circle',{cx:x,cy:y,r:.24,class:'border-start-ring corners-close-ring'},v.draft);}
+ for(const c of [...sc.pens.flat(),...sc.draft])if(!standing.has(c)){const[x,y]=cornersXY(c),g=cornersEl('g',{transform:`translate(${x} ${y})`,class:'corners-post-placed'},v.placed);
+  cornersEl('circle',{cy:.025,r:.145,class:'border-animal-shadow'},g);cornersEl('circle',{r:.14,fill:'url(#border-glazed-cap)',class:'corners-glazed-post'},g);cornersEl('ellipse',{cx:-.037,cy:-.052,rx:.044,ry:.022,class:'border-cap-shine'},g);}
+ const full=sc.pens.length>=lv.k&&!sc.draft.length;
+ lv.marks.forEach((m,i)=>{const s=sc.marks[i];v.marks[i].classList.toggle('border-object-wrong',s==='wrong'||full&&s==='open');v.marks[i].classList.toggle('border-object-safe',s==='ok'&&m.kind!=='wolf');});
+ const[cx,cy]=cornersXY(sc.cursor);v.cursor.setAttribute('cx',cx);v.cursor.setAttribute('cy',cy);
+ v.root.classList.toggle('corners-won',sc.won);v.root.classList.toggle('corners-building',sc.draft.length>0);
+ board.setAttribute('data-no-translate','true');
+ board.setAttribute('aria-label',cornersSay(`Peg grid. Build ${lv.k} pen${lv.k>1?'s':''} with exactly ${lv.posts} posts. Posts used: ${sc.used}.`,`Pælebræt. Byg ${lv.k} ${lv.k>1?'folde':'fold'} med præcis ${lv.posts} pæle. Pæle brugt: ${sc.used}.`));
+ $('clues').hidden=true;$('puzzleClues').hidden=true;$('ruleMeter').hidden=true;
+ if(!cornersDrag)v.preview.setAttribute('opacity','0');
+}
+function cornersFrom(){const d=G.draft();return d.length?d[d.length-1]:-1;}
+function beginCornersDrag(e){
+ if(!G?.cornersMode||G.won()||animTimer||cornersDrag||e.isPrimary===false||e.button!==undefined&&e.button!==0)return;
+ e.preventDefault();e.stopPropagation();const p=cornersPoint(e),c=cornersPegAt(p);if(c<0)return;
+ cornersDrag={model:G,pointerId:e.pointerId,start:p,first:c,end:c,moved:false};
+ try{board.setPointerCapture?.(e.pointerId);}catch(_){}
+}
+function moveCornersDrag(e){
+ const d=cornersDrag;if(!d||e.pointerId!==d.pointerId||d.model!==G)return;const p=cornersPoint(e);if(!p)return;
+ if(!d.moved&&Math.hypot(p[0]-d.start[0],p[1]-d.start[1])<.35)return;d.moved=true;e.preventDefault?.();
+ d.end=cornersPegAt(p);const from=cornersFrom()>=0?cornersFrom():d.first,v=cornersView;
+ if(d.end<0||d.end===from){v.preview.setAttribute('opacity','0');return;}
+ const[a,b]=cornersXY(from),[x,y]=cornersXY(d.end);
+ for(const[k,val]of Object.entries({x1:a,y1:b,x2:x,y2:y}))v.preview.setAttribute(k,val);
+ v.preview.setAttribute('class','corners-preview'+(cornersStraight(from,d.end)?'':' corners-preview-bad'));v.preview.setAttribute('opacity','1');
+}
+function finishCornersDrag(e,cancel){
+ const d=cornersDrag;if(!d||e&&e.pointerId!==d.pointerId)return;cornersDrag=null;
+ try{board.releasePointerCapture?.(d.pointerId);}catch(_){}
+ cornersView?.preview.setAttribute('opacity','0');
+ if(cancel||d.model!==G||G.won())return;
+ if(e)moveCornersDrag(e);
+ // A tap sets or takes back one post; a drag lays one fence from the last post (or from where it starts).
+ if(!d.moved)G.selectCell(d.first);
+ else if(d.end>=0&&d.end!==d.first){if(cornersFrom()>=0)G.selectCell(d.end);else G.selectSegment(d.first,d.end);}
+ hintMsg=null;cornersView&&(cornersView.announcement.textContent=G.statusExtra());update();
+}
+function cancelCornersUI(){const d=cornersDrag;cornersDrag=null;if(d){try{board.releasePointerCapture?.(d.pointerId);}catch(_){}}cornersView?.preview?.setAttribute('opacity','0');}
+document.addEventListener('pointermove',moveCornersDrag,{passive:false});
+document.addEventListener('pointerup',e=>finishCornersDrag(e,false));
+document.addEventListener('pointercancel',e=>finishCornersDrag(e,true));
+window.addEventListener('blur',cancelCornersUI);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelCornersUI();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&G?.cornersMode&&cornersDrag){cancelCornersUI();}});
+document.addEventListener('sneakylanguagechange',()=>{if(G?.cornersMode)update();});
+window.addEventListener('popstate',cancelCornersUI);
+
+// CORNERS-UI-END
 // GRAVITY-UI-BEGIN
 // Gravity Pair: approved “Glasur og indlæg”. Presentation uses only the current level and state.
 let gravityGesture=null,gravityMotion=null,gravityPrevious=null,gravityRelease=null;
@@ -8475,6 +8561,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelTrade
 // TRADE-INPUT-UI-END
   board.addEventListener('pointerdown', (e) => {
     if(G?.ferryMode||G?.pyramidMode)return;
+    if(G?.cornersMode){beginCornersDrag(e);return;}
     if (!G || squareTrayDrag || (e.button !== undefined && e.button !== 0) || G.cellControls && animTimer) return;
     if(G.input==='lamp'){beginLightBoard(e);return;}
     if(G.tradeMode){beginTradeDrag(e);return;}
