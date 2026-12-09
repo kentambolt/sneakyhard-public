@@ -228,11 +228,11 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--coral);outline-off
 .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0}
 .home{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-weight:600;font-size:15px}
 .home .icon{width:18px;height:18px}
-.logo{display:inline-flex;align-items:center;gap:6px;font-weight:800;color:var(--text)}.logo-mark{width:24px;height:24px;flex:none}.logo em{font-style:normal;color:var(--coral)}
-.lang{font:500 14px/1 var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:8px 12px}
+.home>span{display:inline-flex;align-items:center;gap:10px}
+.logo{display:inline-flex;align-items:center;gap:0;font-weight:800;color:var(--text)}.logo-mark{width:24px;height:24px;flex:none;margin-right:6px}.logo em{font-style:normal;color:var(--coral)}
+.lang{font:600 14px/1 var(--sans);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:8px 12px}
 .lang:hover{border-color:var(--line-strong);text-decoration:none}
 header.hero{padding:28px 0 8px}
-.kicker{margin:0 0 6px;font:500 13px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--coral)}
 h1{margin:0 0 12px;font-size:clamp(36px,7vw,56px);line-height:1.05;letter-spacing:-.02em;font-weight:800}
 .lead{margin:0 0 22px;font-size:20px;color:var(--muted);max-width:36em}
 .cta{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;background:var(--coral);color:var(--on-accent);font:700 16px/1 var(--sans);box-shadow:0 10px 26px rgb(255 133 120/.22)}
@@ -241,9 +241,10 @@ h1{margin:0 0 12px;font-size:clamp(36px,7vw,56px);line-height:1.05;letter-spacin
 .note{margin:10px 0 0;font-size:14px;color:var(--muted)}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:28px 0 8px;padding:0;list-style:none}
 .facts li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:15px;color:var(--muted)}
-.facts strong{display:block;font:500 12px/1.3 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--purple-light);margin-bottom:4px}
+.facts strong{display:block;font:700 15px/1.3 var(--sans);color:var(--text);margin-bottom:4px}
 main section{margin:36px 0}
 h2{margin:0 0 10px;font-size:26px;line-height:1.2;letter-spacing:-.01em}
+h3{margin:20px 0 6px;font-size:18px;line-height:1.3}
 p{margin:0 0 14px}ul{margin:0 0 14px;padding-left:22px}li{margin:4px 0}
 .panel{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:22px 22px 8px}
 .reveals{display:grid;gap:10px}
@@ -263,9 +264,8 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:22px 0 40px;colo
 <body>
 <script>(()=>{const p=new URLSearchParams(location.search);if(p.get("play")!=="1")return;const level=p.get("level"),allowed=["t3-1","t4-1","t4-2","t5-1","t5-2","t5-3","t6-1","t6-2"];if(!allowed.includes(level))return;const target=new URL("/games/",location.origin);target.searchParams.set("level",level);if(p.get("qa")==="1")target.searchParams.set("qa","1");target.hash="takt";location.replace(target.pathname+target.search+target.hash);})();</script>
 <div class="wrap">
-<nav class="bar" aria-label="SneakyHard"><a class="home" href="/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5.5M11 5.5 4.5 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="logo"><svg class="logo-mark" viewBox="32 32 320 306" aria-hidden="true" focusable="false"><image href="/assets/brand/sneakyhard-original.png" x="0" y="0" width="1918" height="369"/></svg>Sneaky<em>Hard</em></span> · All games</span></a><a class="lang" href="https://sneakyhard.com/da/lockstep/" hreflang="da" lang="da">Dansk</a></nav>
+<nav class="bar" aria-label="SneakyHard"><a class="home" href="/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5.5M11 5.5 4.5 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="logo"><svg class="logo-mark" viewBox="32 32 320 306" aria-hidden="true" focusable="false"><image href="/assets/brand/sneakyhard-original.png" x="0" y="0" width="1918" height="369"/></svg>Sneaky<em>Hard</em></span><span class="home-label">All games</span></span></a><a class="lang" href="https://sneakyhard.com/da/lockstep/" hreflang="da" lang="da">Dansk</a></nav>
 <header class="hero">
-<p class="kicker">SneakyHard</p>
 <h1>Lockstep</h1>
 <p class="lead">Two pieces, one control. Make their paths fit together.</p>
 <a class="cta" href="/games/#takt"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" fill="currentColor"/></svg><span>Play Lockstep online</span></a>
@@ -274,14 +274,14 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:22px 0 40px;colo
 <main>
 <ul class="facts"><li><strong>Levels</strong>Eight boards from 3 × 3 to 6 × 6.</li><li><strong>Made with</strong>Both pieces turn at least twice; one solution each.</li></ul>
 <section aria-labelledby="rules"><h2 id="rules">How to play</h2><p>Every move you make moves both pieces in the same direction. A piece that is blocked stays where it is, while the other one moves. Every tile can be used only once, and together the pieces must cover the board.</p></section>
-<section aria-labelledby="made"><h2 id="made">How the levels were made</h2><p><strong>Hard</strong> uses the same model as One Path: a sensible player who avoids visibly ruinous moves, measured in bits of guessing for lookaheads from 0 to 8, so late traps weigh the most. Every board must have exactly one solution.</p><p><strong>Simple, and every element matters:</strong> one board, two pieces and one shared control. A chosen board must make that shared control matter. Both pieces must turn at least twice, and each must cover at least a quarter of the tiles, so you cannot simply walk one piece and drag the other along. The search runs per board size, so small boards compete with small boards.</p><p><strong>Search:</strong> small boards were checked exhaustively and larger ones with simulated annealing: change a board a little, keep the change if it gets harder, and sometimes accept a worse one so the search does not get stuck.</p></section>
+<section aria-labelledby="made"><h2 id="made">How the levels were made</h2><h3>Hard</h3><p>Difficulty uses the same model as One Path: a sensible player who avoids visibly ruinous moves, measured in bits of guessing for lookaheads from 0 to 8, so late traps weigh the most. Every board must have exactly one solution.</p><h3>Simple, and every element matters</h3><p>One board, two pieces and one shared control. A chosen board must make that shared control matter. Both pieces must turn at least twice, and each must cover at least a quarter of the tiles, so you cannot simply walk one piece and drag the other along. The search runs per board size, so small boards compete with small boards.</p><h3>Search</h3><p>Small boards were checked exhaustively and larger ones with simulated annealing: change a board a little, keep the change if it gets harder, and sometimes accept a worse one so the search does not get stuck.</p></section>
 <section aria-labelledby="hard"><h2 id="hard">What makes it hard</h2><p>The trick of Lockstep is using walls on purpose: blocking one piece is the only way to move the other alone. Every board has exactly one solution, and in it both pieces have to change direction.</p></section>
 <section aria-labelledby="tips"><h2 id="tips">Tips</h2><ul><li>Find the moves where one piece is blocked. They are your only way to steer the pieces apart.</li><li>Plan for both pieces at once. A good move for one can trap the other.</li></ul></section>
 
 <section aria-labelledby="about" class="panel"><h2 id="about">Made by search, tested by people</h2><p>Every SneakyHard level is chosen by a search program that models how people solve puzzles: few pieces, simple rules and as much challenge as they can hold. We build these solvers together with AI and refine them through playtests.</p></section>
 <section aria-labelledby="more"><h2 id="more">More SneakyHard games</h2><ul class="games"><li><a href="/square-one/">Square One</a></li><li><a href="/trade-places/">Trade Places</a></li><li><a href="/one-path/">One Path</a></li><li><a href="/black-ice/">Black Ice</a></li><li><a href="/crossroads/">Crossroads</a></li><li><a href="/checkpoints/">Checkpoints</a></li><li><a href="/one-sip/">One Sip</a></li><li><a href="/small-lever/">Small Lever</a></li><li><a href="/blind-spot/">Blind Spot</a></li><li><a href="/safe-squares/">Safe Squares</a></li><li><a href="/shared-pivot/">Shared Pivot</a></li></ul></section>
 </main>
-<footer><a href="/">SneakyHard · small logic puzzles</a></footer>
+<footer><a href="/">SneakyHard: small logic puzzles</a></footer>
 </div>
 </body>
 </html>
