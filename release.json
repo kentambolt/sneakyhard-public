@@ -1,10 +1,10 @@
 {
   "format": 1,
   "games": 19,
-  "levels": 170,
-  "htmlSha256": "eb41d24254dc44446765e52af3e71da44b470e545c628678fdcc8ad6d5feca50",
+  "levels": 165,
+  "htmlSha256": "34fd7fae1ad16b9e2c4114b0ba0d5e675abb1cfed4df6eb6deeb1531a41851d1",
   "localized": {
-    "da/index.html": "264ab1956ab997262c698892f1b68208e43173d817921c989e5136e3dd02f3b5"
+    "da/index.html": "fb02c2187ffaac070273e65dead4f37c1281ed889c0acfdcd7152bdbf16a9b73"
   },
   "about": {
     "about/index.html": "397fcb34e32dcad4d6caea629b64562fae13931a6b268052542f60a3059614fe",
@@ -35,8 +35,8 @@
     "da/shared-pivot/index.html": "53fe5802a7e7396cb7bdfc3d3364ea51524a85c0d5b0125101534533805ddecb",
     "crossed-cars/index.html": "f49dabc4c3231611317be4976cb6ff59316cd1482c2d39354ab71a774f6d221e",
     "da/crossed-cars/index.html": "ab18f831100f385ee01a80c6c2188d9aa4fd8d95d14bfb5150b28b21f7ced42e",
-    "guarded-ferry/index.html": "5dcb7e07dfd7184ab26c48d04fea04f4f67773b38f646b335ec5944f0509018c",
-    "da/guarded-ferry/index.html": "b206c546f5e2d95c51b2643ad418ff430b3b439f8a1af796b50e8d0c2cf4ad03",
+    "guarded-ferry/index.html": "542d30bc509fc446bbfcc67c04af2c9f8770e0589b5993ea54ad31c8f72e4e5a",
+    "da/guarded-ferry/index.html": "8b7a83174fe7a418b77c86ed46122a9f848dc934cf5f91c909508f8b820b904e",
     "square-packing/index.html": "b167d6fb9f07d19accae1b8c0528b08b874fbdf8e416c769af1adfd72f327315",
     "da/square-packing/index.html": "910202d40bc0180c35d0614b7933a044d54057b085498199f657541fbf217a99",
     "gravity-pair/index.html": "b679eb9ad48adb69026b4fec20e855000d022a7f5912dfa8dadf2d293905fa19",
@@ -56,9 +56,9 @@
   },
   "ownerLogin": "95862e8f62529487be4f81bbc682742cb500d2ca86ab783c6408336b85486f9c",
   "catalogues": {
-    "games/index.html": "1b9f8ba89272ce9c905e9e9798ea6e5b7367757d05969ace1b3401583814fc96",
-    "da/games/index.html": "f5df52ecc619330c583c96ea136e3d5909d48fd61b4a7f0fa1ebed0e3c56ac65",
-    "preview/games/index.html": "0d18e2684e1fd6ca6e4637ac28598322983feab20b7455729ffbb4bf0dc92c75"
+    "games/index.html": "96fbbee7ea2a8f9c0aa5b8e48943103e5455af4b89499d0375e74611ee01b952",
+    "da/games/index.html": "b9653937eb870daaabbdd67d1123edf2d70694279b60fb7f8add12b7216f90d2",
+    "preview/games/index.html": "aa264f666486dec9d03c830b9960b3cc7092b248abf05d67b4df283d425f2bde"
   },
   "brandAssets": {
     "assets/brand/sneakyhard-original.png": "e0e6498d6690f107d11442fab018cf0e29c2aeb26998c6c4a3252e583d99ea03"
