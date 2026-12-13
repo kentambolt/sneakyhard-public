@@ -2,9 +2,9 @@
   "format": 1,
   "games": 11,
   "levels": 112,
-  "htmlSha256": "0b6d61bf42eb35363eacfb673ec76703121ae6b123c14652296413b5168172f1",
+  "htmlSha256": "d3d5fd7d8ad537cec42ac829268f92063f910d50f8ad85f2dc57e92e0f21e69b",
   "localized": {
-    "da/index.html": "74b8e697a5596865daf5e18c7a2bea60b579f9b664b54c5e4e3b6469b420f264"
+    "da/index.html": "be90456b001955c1f4777667ca60eaeef0342b40a8c1e9d9b27bbc5115db33d9"
   },
   "about": {
     "about/index.html": "397fcb34e32dcad4d6caea629b64562fae13931a6b268052542f60a3059614fe",
@@ -40,25 +40,25 @@
   },
   "ownerLogin": "95862e8f62529487be4f81bbc682742cb500d2ca86ab783c6408336b85486f9c",
   "catalogues": {
-    "games/index.html": "23c6c4df1f0a456d3795f6d19e835459db093b45f151e74041ac9ba302e4b3da",
-    "da/games/index.html": "664523b00d0fe1104424c079bafa9edd97fd3e4dbe52abdbc34e97566c9657bc",
-    "preview/games/index.html": "234e78cd4cd5917bea857046ebc79985d6672fbdd1794d632251ffe320a53243"
+    "games/index.html": "affe0f4bc7c6dde8b1feef75de18ce0eeb2f01eca2613f4d64e12c689a49aaba",
+    "da/games/index.html": "340ea312a247e9ca0dfb24d50968046a36662f08b77c0e13cfd06e1e79bfdc6f",
+    "preview/games/index.html": "8fdd8c91b47505786988e609c8474084b51c6c8941658471bb59d5c6de9b6197"
   },
   "brandAssets": {
     "assets/brand/sneakyhard-original.png": "e0e6498d6690f107d11442fab018cf0e29c2aeb26998c6c4a3252e583d99ea03"
   },
   "catalogAssets": {
-    "assets/thumbnails/square.jpg": "deac3e62b66a242f64c00fb1a620b46485f952fbd5bc57514b3942cdec3a175d",
-    "assets/thumbnails/swap.jpg": "238a9d93e6d6039683eec6bb50b9ac6cfd4da801594db211a3906b9a24806b87",
-    "assets/thumbnails/vej.jpg": "dbb624a82a2e9b9fb06c94f0885adb5e6264bc01309dd217cce1057a3dc4e7e9",
-    "assets/thumbnails/takt.jpg": "aef5226b3f2af410693314a892b9da94d47f85a4eec01e21561bfcb12bae5ab9",
-    "assets/thumbnails/is.jpg": "81039f8de7421474bf1a48b0ec89da776be0a9950f7fe1dbcd7ded74006b718f",
-    "assets/thumbnails/kryds.jpg": "564c62f23ef69617a5422a3e609b94592548ce22b1c989a76e015e6438384fa1",
-    "assets/thumbnails/sip.jpg": "faf4941c2e24b1750753eeed029e36b11ee5b6eadc26248917865c0e9b9da7ff",
-    "assets/thumbnails/lever.jpg": "384e0d75ea0c23d87c9fb22622c26da74c19c6414a81228851e5e35f6f027c0e",
-    "assets/thumbnails/light.jpg": "53389524076ffb6ae56d3a7316ca86e05facc401e6c91c6fbed21e4422700949",
-    "assets/thumbnails/safe.jpg": "00f47ce3759a2c69c943f4dee785a28780231665e9b85aaac61ecaac43588b61",
-    "assets/thumbnails/pivot.jpg": "81de283cb0ad62d2a4d973c1be3e606c386db304089aee4ee872462a272813a3",
+    "assets/thumbnails/square.png": "6c730f4b2156c6ddff4cf18dfbc3b4360821517c49ecc02a71fc2bb23985521d",
+    "assets/thumbnails/swap.png": "705d4914909e11a8011dd57e807c3114f2a4be27f426f58d86045410cd1510e1",
+    "assets/thumbnails/vej.png": "9ea70d1727bf9b65751dca0c46bd7761b4407aff3c868290bfe57ef035c3b8eb",
+    "assets/thumbnails/takt.png": "15ea28fd519b40b7852e224d126be4e8c3532cf9a76142daaba59560f226ca21",
+    "assets/thumbnails/is.png": "8c103e5090297a27edb23557e1e5978ff3ed4e2e13d56deef48cf726ab7a1876",
+    "assets/thumbnails/kryds.png": "11a8197a75fa4f16801d3a7f6d2807085ff2a1a7901f2905acbbf98841e69582",
+    "assets/thumbnails/sip.png": "acf695e615d11ae91b2ad8aa37ff0412eb81ed1ceac813cbb3cb06e7d0de228d",
+    "assets/thumbnails/lever.png": "dad3a7699d94957c4a32e69fb5c4ee4721705d2c03bfd0c4be76f36b55b14b17",
+    "assets/thumbnails/light.png": "e174684bd0120d16d23acb150a97cf87f6e507a42b1f48cec598abb98495138a",
+    "assets/thumbnails/safe.png": "c101e100c209739124fc30bad22eaf82e60df3bf1e0e77f9ce463f975f96f746",
+    "assets/thumbnails/pivot.png": "316b20b5c63b41c1d675827a1a68b009139ae13cd7ac4f73f38d7ca2780c9fcb",
     "assets/social/home-en.jpg": "cf90e9d60ca82bc1e9c75e335cefc06158ca0aaea88125095a40f2edbb0079df",
     "assets/social/home-da.jpg": "d8ef1e669cd7ef1f3731474605ab6def609df94ba0b2961b8da24f346e4dc900",
     "assets/social/square-en.jpg": "f8f65ed199eabbe780f5adafec3c91c1ced362e857bee88840b20f21e93a35d9",
