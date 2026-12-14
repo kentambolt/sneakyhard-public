@@ -2,9 +2,9 @@
   "format": 1,
   "games": 19,
   "levels": 165,
-  "htmlSha256": "34fd7fae1ad16b9e2c4114b0ba0d5e675abb1cfed4df6eb6deeb1531a41851d1",
+  "htmlSha256": "afb3b0dbeb2dc53051132d4043b2d1269433cddba2a4fd1647dbc9c037e53246",
   "localized": {
-    "da/index.html": "fb02c2187ffaac070273e65dead4f37c1281ed889c0acfdcd7152bdbf16a9b73"
+    "da/index.html": "e13856c41e569860ffd27f2ee9d43aee57465d5efdf3a2b3b41646e3c502309a"
   },
   "about": {
     "about/index.html": "397fcb34e32dcad4d6caea629b64562fae13931a6b268052542f60a3059614fe",
@@ -45,10 +45,10 @@
     "da/lone-peg/index.html": "7f5b67143a078657861ac13872631e2fa098011154ff4dd9d59555f7ffec6965",
     "peg-pyramid/index.html": "447792cc421e440d5994f08b3309d6dba89cffd470b8fcaef1f4cf65ae8426d0",
     "da/peg-pyramid/index.html": "760528650292320007a36c6ab0c3fa4b73fe2b519b6d2ea7c41bd845d3880d51",
-    "cut-corners/index.html": "79aa164fffd865f0fb969a7f765c0685397438463bc7ac65e21dced4c12c0972",
-    "da/cut-corners/index.html": "4113e712528807a30e31b92b50545d41bc617029c9285fa528c63053734a7daf",
-    "borderline/index.html": "2568a384697fdefb2d253df199392606a9dc78e0b5da971696cc8574886edfa6",
-    "da/borderline/index.html": "59e25d45f52306b56a0611328df0b82a6f6c659540a208664b72937f9af85b88"
+    "cut-corners/index.html": "fde5f6707582fbc576737382aa36c85e0c1a6ffa023aeaa0cdee4bddc875b9ab",
+    "da/cut-corners/index.html": "986e4a3e51557a77de90f038c6f599881972395a865a4e2af085d0f45464200e",
+    "borderline/index.html": "089fccee658b6cfb02d323a0b1b77cffe9e5e483ddf1307aa8af211185f33016",
+    "da/borderline/index.html": "7952637194920c87a557a27edd36a7b24bfff0d68f84e445ed31e583bc1f6dd9"
   },
   "privacy": {
     "privacy/index.html": "c7e9d1f8f06cacc3a8ec620fc031fbf9d6a77a44ff1a12f7c498513c330c290f",
@@ -56,9 +56,9 @@
   },
   "ownerLogin": "95862e8f62529487be4f81bbc682742cb500d2ca86ab783c6408336b85486f9c",
   "catalogues": {
-    "games/index.html": "96fbbee7ea2a8f9c0aa5b8e48943103e5455af4b89499d0375e74611ee01b952",
-    "da/games/index.html": "b9653937eb870daaabbdd67d1123edf2d70694279b60fb7f8add12b7216f90d2",
-    "preview/games/index.html": "aa264f666486dec9d03c830b9960b3cc7092b248abf05d67b4df283d425f2bde"
+    "games/index.html": "ca5566d67f3777ebb95a8f615eb39ef29c793370a436e1a88d50cd6bea8f21fe",
+    "da/games/index.html": "c7e1b37e987ac9b06113537d71e806a5303023abd05252d40107356eb41decf9",
+    "preview/games/index.html": "876b8fec889902739d0f6b0a863852ea52aab53837e63ff3eb6e10e7f8df563a"
   },
   "brandAssets": {
     "assets/brand/sneakyhard-original.png": "e0e6498d6690f107d11442fab018cf0e29c2aeb26998c6c4a3252e583d99ea03"
@@ -82,8 +82,8 @@
     "assets/thumbnails/pyramid-da.png": "6c7745402f489fc824d244a085bc500e8cd2da4ad724e73eea0f6b8c1083d2c2",
     "assets/thumbnails/peg.png": "48b96a86e080fdcd7fdd26f00fb9b60551df9b2624874895a8cd9eca883a3b0f",
     "assets/thumbnails/gravity.png": "b46a0a9dc2e0c89c4c07b1470c8fc23322c7181bed9970b65e738011554a7cc5",
-    "assets/thumbnails/corners.png": "25e34e05ddcdc2cde15e7415714a2b6e6381531dc512b1269a8cd02a0d3f4abb",
-    "assets/thumbnails/border.png": "884fef26d1d760dcb83661fe5fd8825b056b7b9965bb2a3fd8158e8fa5bfc9f6",
+    "assets/thumbnails/corners.png": "9c567f912920917bdd1df70cc14e46580d3beee74bfc241da3b468e38db4a7ec",
+    "assets/thumbnails/border.png": "6e37a9870d07d88ff534d599200816068034e692feaddd6afb3f93f5e2514778",
     "assets/social/home-en.jpg": "cf90e9d60ca82bc1e9c75e335cefc06158ca0aaea88125095a40f2edbb0079df",
     "assets/social/home-da.jpg": "d8ef1e669cd7ef1f3731474605ab6def609df94ba0b2961b8da24f346e4dc900",
     "assets/social/square-en.jpg": "f8f65ed199eabbe780f5adafec3c91c1ced362e857bee88840b20f21e93a35d9",
@@ -120,10 +120,10 @@
     "assets/social/peg-da.jpg": "ac776293dc0d2e267de4accd744981c50da26abe675d46457d8a2f3a59df88ab",
     "assets/social/pyramid-en.jpg": "a302831a5b074f4280507cc726f28954181b3358140b9de0a2a3ff658e6a6a5e",
     "assets/social/pyramid-da.jpg": "6b4e14d2bac4f65199dd0642b1cb10ff3cbd2b8287c7b13cf7d353d876f68e13",
-    "assets/social/corners-en.jpg": "44a67299881736e0916cd5a18584018c5fc3f63e32f75e690c3518fdb1037a75",
-    "assets/social/corners-da.jpg": "3b8de5fa058b6eb4ab65d4694464900694283aeba7714ab5fd9eb971e921ad82",
-    "assets/social/border-en.jpg": "b22546bec20c32bdfcdf3b24ff978c974c98636414326117275314cd41ea9932",
-    "assets/social/border-da.jpg": "d74a515a608d08a1797cac3332ef86372a671fd747e0eb68e90eeb8f9f37959f"
+    "assets/social/corners-en.jpg": "23a367946127009ffdd6609433de47d734ee26b8383453c88ffc1495d0575862",
+    "assets/social/corners-da.jpg": "590ceaa7efb818a62d306fc4ad07602bace830204286218e22a5afa9f4ac3373",
+    "assets/social/border-en.jpg": "91a2eb69a9870c50775da83ae7741566b8e1403139b4488fa1fa3021fc19eb59",
+    "assets/social/border-da.jpg": "46878d43d4d405d65c7cc300199730494f6b960886ef817653c802fd58ec1270"
   },
   "androidAssociations": {
     ".well-known/assetlinks.json": "f2220101fbb8a4d0be2a78ad29a00073bc576c02191821aa32e4e6e458e256ee"
