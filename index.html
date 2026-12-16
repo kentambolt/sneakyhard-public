@@ -5430,7 +5430,9 @@ window.ProductMetricsClient=SneakyProductMetrics.mount(window,[["light","m2"],["
  // Lay a fence from post a (already standing) to peg c, setting a post at c when none stands there. A fence that goes
  // straight on from a chain's last post just gets longer: the post in between comes back to the player.
  function extend(lv,s,a,c){
-  const has=s.posts.includes(c),why=fenceProblem(lv,s,a,c);if(why)return{why};
+  const has=s.posts.includes(c);
+  if(s.fences.some(f=>f.includes(a)&&f.includes(c)))return{why:'overlap'};
+  const why=fenceProblem(lv,s,a,c);if(why&&why!=='angle')return{why};
   const t=touching(lv,s.fences,a);
   if(t.length===1&&s.sel===a){const f=s.fences[t[0]],p=f[0]===a?f[1]:f[1]===a?f[0]:-1,q=p>=0&&line(lv,p,c);
    if(q&&q.includes(a)){const u=withoutPost(lv,s,a);if(!fenceProblem(lv,u,p,c)){if(!has)u.posts.push(c);u.fences.push([p,c]);u.sel=has?-1:c;return{state:u};}}}
@@ -5454,7 +5456,7 @@ window.ProductMetricsClient=SneakyProductMetrics.mount(window,[["light","m2"],["
   if(!inBoard(lv,a)||!inBoard(lv,b)||a===b)return null;if(animalAt(lv,a)||animalAt(lv,b))return{why:'animal'};
   if(s.sel===a)return extend(lv,s,a,b);
   const n=clone(s);n.sel=-1;if(!n.posts.includes(a)){if(n.posts.length>=lv.posts)return{why:'empty'};n.posts.push(a);}
-  if(!line(lv,a,b))return{why:'angle'};return extend(lv,n,a,b);
+  return extend(lv,n,a,b);
  }
  // Set a post on peg c without a fence (a post dragged from the tray), and select it.
  function place(lv,s,c){if(!inBoard(lv,c))return null;if(animalAt(lv,c))return{why:'animal'};if(s.posts.includes(c))return null;if(s.posts.length>=lv.posts)return{why:'empty'};const n=clone(s);n.posts.push(c);n.sel=c;return{state:n};}
@@ -9560,7 +9562,7 @@ function paintCorners(){
  sc.fences.forEach((f,i)=>{const[a,b]=cornersXY(f[0]),[x,y]=cornersXY(f[1]),g=cornersEl('g',{class:'corners-fence-group'+(sc.problems[i]?' corners-fence-invalid':'')},v.fences);
   for(const cls of ['corners-fence-shadow','corners-fence','corners-fence-glaze'])cornersEl('line',{x1:a,y1:b,x2:x,y2:y,class:cls,pathLength:1},g);
   // The newest fence runs out from its first post.
-  if(i===sc.fences.length-1&&sc.fences.length>v.fenceCount&&!cornersReduced())g.classList.add('corners-fence-new');});
+  if(i===sc.fences.length-1&&sc.fences.length>v.fenceCount&&!sc.problems[i]&&!cornersReduced())g.classList.add('corners-fence-new');});
  v.fenceCount=sc.fences.length;
  for(const c of sc.posts){const[x,y]=cornersXY(c);cornersCap(v.posts,x,y,'corners-post-placed'+(c===sc.sel?' corners-post-selected':'')+(sc.fences.some((f,i)=>sc.problems[i]&&f.includes(c))?' corners-post-invalid':'')).setAttribute('data-post',c);}
  if(sc.sel>=0){const[x,y]=cornersXY(sc.sel);cornersEl('circle',{cx:x,cy:y,r:.24,class:'border-start-ring corners-select-ring'},v.posts);}
