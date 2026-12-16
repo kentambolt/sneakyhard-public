@@ -2,9 +2,9 @@
   "format": 1,
   "games": 19,
   "levels": 165,
-  "htmlSha256": "b3e34c1a271b633fa4c6d52719576615969a7a23c10db4bdff3d8f1e135900be",
+  "htmlSha256": "9d8e609db66e7df02dda77bddbc1599bf111379afb225c76eb486e60930876b5",
   "localized": {
-    "da/index.html": "d24ff6a998364dcb1348c5fa8aaf919ef1847b5f262a7dc41804ddfb82072a1b"
+    "da/index.html": "4de3b17eb7b3009986612aa81ac918c88e3205a70a61c655baabd134547d8ca1"
   },
   "about": {
     "about/index.html": "397fcb34e32dcad4d6caea629b64562fae13931a6b268052542f60a3059614fe",
@@ -35,8 +35,8 @@
     "da/shared-pivot/index.html": "53fe5802a7e7396cb7bdfc3d3364ea51524a85c0d5b0125101534533805ddecb",
     "crossed-cars/index.html": "f49dabc4c3231611317be4976cb6ff59316cd1482c2d39354ab71a774f6d221e",
     "da/crossed-cars/index.html": "ab18f831100f385ee01a80c6c2188d9aa4fd8d95d14bfb5150b28b21f7ced42e",
-    "guarded-ferry/index.html": "163fd90889e85ce903c4c5397a2dde29e916cb6b3d5770081cc4e4e567481199",
-    "da/guarded-ferry/index.html": "5d185a99e52cc5bdd97d49f6682d7484683d9dd40bb726e2bd45103c654a6969",
+    "guarded-ferry/index.html": "f7ce78be3c0d9fe93383d33ac433080a8e67a8d06464036ebe265b6391d7591c",
+    "da/guarded-ferry/index.html": "edee2af8eabc8ab8af51ce33716c5aab395fc0a889386ccc403bd5d41ef695a6",
     "square-packing/index.html": "b167d6fb9f07d19accae1b8c0528b08b874fbdf8e416c769af1adfd72f327315",
     "da/square-packing/index.html": "910202d40bc0180c35d0614b7933a044d54057b085498199f657541fbf217a99",
     "gravity-pair/index.html": "b679eb9ad48adb69026b4fec20e855000d022a7f5912dfa8dadf2d293905fa19",
@@ -56,9 +56,9 @@
   },
   "ownerLogin": "95862e8f62529487be4f81bbc682742cb500d2ca86ab783c6408336b85486f9c",
   "catalogues": {
-    "games/index.html": "fec6565dba977076329fd0dfad18f33ce9c5a2e5bf53a072440cda74bc4cf88f",
-    "da/games/index.html": "e8817670061cd12cb5af4e1c829099f941bef3904cb21d96598eef09f9434fcb",
-    "preview/games/index.html": "54dc450c18df120385a25e9f4cf18f5414e92076f5ff17a20143c2c7c796f6fb"
+    "games/index.html": "e28473b8bfe41777e27dbeb361b58c9c6b57fb7481b7c1071ccf0d8fb384af0f",
+    "da/games/index.html": "2aa72eee6099e1bb8c9b99fcbc49e9fa15ea004584d36629b6375e6a1734532e",
+    "preview/games/index.html": "4010d73e4ae47ef9522cc3520b8bff57938bd7636f86633acaa4d3e1fdca87b4"
   },
   "brandAssets": {
     "assets/brand/sneakyhard-original.png": "e0e6498d6690f107d11442fab018cf0e29c2aeb26998c6c4a3252e583d99ea03"
@@ -75,7 +75,7 @@
     "assets/thumbnails/light.png": "e174684bd0120d16d23acb150a97cf87f6e507a42b1f48cec598abb98495138a",
     "assets/thumbnails/safe.png": "c101e100c209739124fc30bad22eaf82e60df3bf1e0e77f9ce463f975f96f746",
     "assets/thumbnails/pivot.png": "316b20b5c63b41c1d675827a1a68b009139ae13cd7ac4f73f38d7ca2780c9fcb",
-    "assets/thumbnails/ferry.png": "ae4b07822559cc18bdce43469896e8e6184f072b1a2e780bfe9387141b62320d",
+    "assets/thumbnails/ferry.png": "070d71b2991e2bf0889f090022de0f80afff8a8e254aaa04b390cb67cdd596b6",
     "assets/thumbnails/clock.png": "5418ad774822b9d32bea9c1fc2e3f1e15fc292fffe328974e8871456c9639f38",
     "assets/thumbnails/squarepack.png": "c03dff80161681db70dcd73d4de0a908860105cc9f0d03c59df9a321d101c37e",
     "assets/thumbnails/pyramid.png": "e35ab77985316e4e09debcc88c0cf2fef6093369ae5d8e4d199db14d37f096ee",
@@ -110,8 +110,8 @@
     "assets/social/pivot-da.jpg": "1264d11884f77c2f647b6eba148f67a66640277939248769d1b30f8adafec34d",
     "assets/social/clock-en.jpg": "2a9410c28a93a9424a27b903d526c7b8b0896897b6215362552df49c7456c32a",
     "assets/social/clock-da.jpg": "75c28daf69734a859e59c7b574a70f09b8ef4a6d1c47666ef4517b4edf627fb8",
-    "assets/social/ferry-en.jpg": "3691e0fdd7513bce2663e603a917b3e3381d9a6747378316d38c00eeed2a9418",
-    "assets/social/ferry-da.jpg": "54a2db09a09214707ed14ea2f42a60be788753c064d7a2d712e8b950c565d0d6",
+    "assets/social/ferry-en.jpg": "3699bea648de52969cb47d72f9a4c9c12ca5d726c670015478e52a3f2e9d4c80",
+    "assets/social/ferry-da.jpg": "39a98aeb6fd2037032e0ef8438b720dd05ce231ecf62749e28f4b9ec4bfc6b28",
     "assets/social/squarepack-en.jpg": "9bd5b56e8aa03e6f48ecf104ce833c18206de271bfa654c0ec82698d2428a5c5",
     "assets/social/squarepack-da.jpg": "f65818e93aa04a7b3cd7fdffd1ea0f464cb3f114a718ace38d5a84cd9271e7e8",
     "assets/social/gravity-en.jpg": "e80d7110f920e6b383776eb45092ef0d992a8e12889294e9cf6a1bc836c02353",
