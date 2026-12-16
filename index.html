@@ -5432,7 +5432,7 @@ window.ProductMetricsClient=SneakyProductMetrics.mount(window,[["light","m2"],["
  function extend(lv,s,a,c){
   const has=s.posts.includes(c);
   if(s.fences.some(f=>f.includes(a)&&f.includes(c)))return{why:'overlap'};
-  const why=fenceProblem(lv,s,a,c);if(why&&why!=='angle')return{why};
+  const why=fenceProblem(lv,s,a,c);if(why&&!['angle','cross','animal'].includes(why))return{why};
   const t=touching(lv,s.fences,a);
   if(t.length===1&&s.sel===a){const f=s.fences[t[0]],p=f[0]===a?f[1]:f[1]===a?f[0]:-1,q=p>=0&&line(lv,p,c);
    if(q&&q.includes(a)){const u=withoutPost(lv,s,a);if(!fenceProblem(lv,u,p,c)){if(!has)u.posts.push(c);u.fences.push([p,c]);u.sel=has?-1:c;return{state:u};}}}
@@ -5549,6 +5549,7 @@ window.ProductMetricsClient=SneakyProductMetrics.mount(window,[["light","m2"],["
    cutFence(a,b){if(isWon())return{ok:false};const r=apply(cut(lv,state(),a,b));if(r.ok)actions.push({cut:[a,b]});return r;},
    placePost(c){if(isWon())return{ok:false};const r=apply(place(lv,state(),c));if(r.ok){actions.push({place:c});cursor=c;}return r;},
    movePost(a,b){if(isWon())return{ok:false};const r=apply(relocate(lv,state(),a,b));if(r.ok){actions.push({move:[a,b]});cursor=b;}return r;},
+   segmentPreview(a,b){const n=drag(lv,state(),a,b)?.state;if(!n)return{ok:false,invalid:true};const problems=fenceProblems(lv,n.fences,n.posts);return{ok:true,invalid:n.fences.some((f,i)=>problems[i]&&f.includes(a)&&f.includes(b))};},
    canMovePost(a,b){return !!relocate(lv,state(),a,b)?.state;},
    previewMovePost(a,b){const s=relocate(lv,state(),a,b)?.state;return s?{...s,problems:fenceProblems(lv,s.fences,s.posts)}:null;},
    removePost(c){if(isWon())return{ok:false};const r=apply(remove(lv,state(),c));if(r.ok)actions.push({remove:c});return r;},
@@ -9615,7 +9616,7 @@ function moveCornersDrag(e){
  if(d.end<0||d.end===d.first){v.preview.setAttribute('opacity','0');return;}
  const[a,b]=cornersXY(d.first),[x,y]=cornersXY(d.end);
  for(const[k,val]of Object.entries({x1:a,y1:b,x2:x,y2:y}))v.preview.setAttribute(k,val);
- v.preview.setAttribute('class','corners-preview'+(cornersStraight(d.first,d.end)?'':' corners-preview-bad'));v.preview.setAttribute('opacity','1');
+ v.preview.setAttribute('class','corners-preview'+(G.segmentPreview(d.first,d.end).invalid?' corners-preview-bad':''));v.preview.setAttribute('opacity','1');
 }
 function finishCornersDrag(e,cancel){
  const d=cornersDrag;if(!d||e&&e.pointerId!==d.pointerId)return;if(e&&!cancel)moveCornersDrag(e);cornersDrag=null;
