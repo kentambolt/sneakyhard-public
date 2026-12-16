@@ -2,9 +2,9 @@
   "format": 1,
   "games": 19,
   "levels": 166,
-  "htmlSha256": "aee3697de136827fcee0b72d685fe172618e08eaa9cc2289890f6d5397feec5a",
+  "htmlSha256": "945573a970160abc1ed83797f9e1eca98a225bc44b90a6bb21c91404224c42d7",
   "localized": {
-    "da/index.html": "c6fbed22d5f1cf68e873fd865b522e3c19ecb7bd06e8208dc32e43daef91b633"
+    "da/index.html": "3f8155be37e94b61abef24f25644e145196134cbbdcc5901a7f1ee1701bcf45b"
   },
   "about": {
     "about/index.html": "397fcb34e32dcad4d6caea629b64562fae13931a6b268052542f60a3059614fe",
@@ -45,8 +45,8 @@
     "da/lone-peg/index.html": "7f5b67143a078657861ac13872631e2fa098011154ff4dd9d59555f7ffec6965",
     "peg-pyramid/index.html": "447792cc421e440d5994f08b3309d6dba89cffd470b8fcaef1f4cf65ae8426d0",
     "da/peg-pyramid/index.html": "760528650292320007a36c6ab0c3fa4b73fe2b519b6d2ea7c41bd845d3880d51",
-    "cut-corners/index.html": "1da6d30439a7b342e3956c6ba19530d1616c4f4115722200c71fb74b39e99886",
-    "da/cut-corners/index.html": "5a7819a1dde75ea9862851bb8183daeb4e997dc85a0e4d81f58d39e7e592c43f",
+    "cut-corners/index.html": "37d54c6705519a630a1d5a45399b3d06ca0b234c67083acc39f3e73965c45295",
+    "da/cut-corners/index.html": "f9be486f40a1cccfe12e970ea9fb9a4ee1394ebefd179d8eb63e655a84c379a9",
     "borderline/index.html": "089fccee658b6cfb02d323a0b1b77cffe9e5e483ddf1307aa8af211185f33016",
     "da/borderline/index.html": "7952637194920c87a557a27edd36a7b24bfff0d68f84e445ed31e583bc1f6dd9"
   },
@@ -56,9 +56,9 @@
   },
   "ownerLogin": "95862e8f62529487be4f81bbc682742cb500d2ca86ab783c6408336b85486f9c",
   "catalogues": {
-    "games/index.html": "e610cbcf06792843498f8146c9f32d1b4a13e53e89bf6ffdd1178d4905ab0965",
-    "da/games/index.html": "7f0e8ab676e114347a6b91264aea5ddb6e6a55e89eca273b089a8ca967ee0a96",
-    "preview/games/index.html": "9598e9398d60b1d6afb700a0da1ad2ab7222e61fc940ca02a134a8a426a93e17"
+    "games/index.html": "bd059c789c740258327f220b3c5e44f3e327bb4e9dd6b102cef29bb15e73177b",
+    "da/games/index.html": "c0c1834791a4f7b87d3cec80574f4cb99530695c456a7e6706e367c0531bf82a",
+    "preview/games/index.html": "71a2204ec5e6a2d425f72aa6b9c5b12330edc66e15dd7cc943dfe0c3e239da3c"
   },
   "brandAssets": {
     "assets/brand/sneakyhard-original.png": "e0e6498d6690f107d11442fab018cf0e29c2aeb26998c6c4a3252e583d99ea03"

@@ -3810,6 +3810,11 @@ body:has(#game.ferry:not([hidden])){background:#fff}
 .corners-drag-ghost svg{display:block;width:100%;height:100%;overflow:visible}
 @media(prefers-reduced-motion:reduce){.corners-fence-new line,.corners-flash-move{animation:none}}
 
+/* A dropped, invalid edit uses the same dashed error rails as its draft. */
+.corners-fence-invalid .corners-fence{stroke:#af4662;stroke-width:.032;stroke-dasharray:.07 .07}
+.corners-fence-invalid .corners-fence-shadow{display:none}
+.corners-post-invalid .corners-glazed-post{stroke:#af4662;stroke-width:.05}
+
 /* Living clues belong to characters, props and chairs, never separate rule cards. */
 body:has(#game.seat:not([hidden])){background:#fff}
 #game.seat.compact .board.seat-mode{max-width:min(500px,calc((100dvh - 228px) * var(--seat-w) / var(--seat-h)))!important}
@@ -5378,9 +5383,9 @@ window.ProductMetricsClient=SneakyProductMetrics.mount(window,[["light","m2"],["
  }
  const edgeKey=(lv,a,b)=>a<b?a*lv.w*lv.h+b:b*lv.w*lv.h+a;
  // Every unit step of every fence, keyed by its two pegs, with the fence it belongs to.
- function edgeMap(lv,fences){const E=new Map();fences.forEach((f,i)=>{const p=line(lv,f[0],f[1]);for(let j=1;j<p.length;j++)E.set(edgeKey(lv,p[j-1],p[j]),i);});return E;}
+ function edgeMap(lv,fences){const E=new Map();fences.forEach((f,i)=>{const p=line(lv,f[0],f[1]);for(let j=1;p&&j<p.length;j++)E.set(edgeKey(lv,p[j-1],p[j]),i);});return E;}
  // Fences that end at or run through peg c.
- const touching=(lv,fences,c)=>fences.map((f,i)=>line(lv,f[0],f[1]).includes(c)?i:-1).filter(i=>i>=0);
+ const touching=(lv,fences,c)=>fences.map((f,i)=>(line(lv,f[0],f[1])||f).includes(c)?i:-1).filter(i=>i>=0);
  // Why a fence from post a to post b cannot stand (null when it can).
  function fenceProblem(lv,s,a,b){
   const p=line(lv,a,b);if(!p)return'angle';
@@ -5391,6 +5396,9 @@ window.ProductMetricsClient=SneakyProductMetrics.mount(window,[["light","m2"],["
   for(const c of p.slice(1,-1))if(!s.posts.includes(c)&&touching(lv,s.fences,c).length)return'cross';
   return null;
  }
+ // Invalid rails remain editable, but cannot close a pen or count towards a win.
+ function fenceProblems(lv,fences,posts=[...new Set(fences.flat())]){return fences.map((f,i)=>fenceProblem(lv,{posts,fences:fences.filter((_,j)=>i!==j)},f[0],f[1]));}
+ const validFences=(lv,fences,posts)=>{const problems=fenceProblems(lv,fences,posts);return fences.filter((_,i)=>!problems[i]);};
  // The areas the fences cut the board into. Each unit square is four triangles (top, right, bottom, left); a fence blocks
  // the sides it covers, and everything beyond the board edge is one outside area.
  function regions(lv,fences){
@@ -5411,12 +5419,12 @@ window.ProductMetricsClient=SneakyProductMetrics.mount(window,[["light","m2"],["
  }
  // ok / open / wrong per mark. A sheep is ok in a closed area without a wolf, open while it can still walk off the board,
  // wrong when a wolf is shut in with it; such a wolf is wrong too.
- function markStates(lv,fences){
-  const R=regions(lv,fences),reg=lv.marks.map(m=>R.of(m.cell)),wolves=new Set(),flock=new Set();
+ function markStates(lv,fences,posts){
+  const R=regions(lv,validFences(lv,fences,posts)),reg=lv.marks.map(m=>R.of(m.cell)),wolves=new Set(),flock=new Set();
   lv.marks.forEach((m,i)=>{if(reg[i]!==R.out)(m.kind==='wolf'?wolves:flock).add(reg[i]);});
   return lv.marks.map((m,i)=>m.kind==='sheep'?(reg[i]===R.out?'open':wolves.has(reg[i])?'wrong':'ok'):flock.has(reg[i])&&wolves.has(reg[i])?'wrong':'ok');
  }
- const safe=(lv,fences)=>markStates(lv,fences).every((s,i)=>lv.marks[i].kind!=='sheep'||s==='ok');
+ const safe=(lv,fences,posts)=>!fenceProblems(lv,fences,posts).some(Boolean)&&markStates(lv,fences,posts).every((s,i)=>lv.marks[i].kind!=='sheep'||s==='ok');
  const clone=s=>({posts:s.posts.slice(),fences:s.fences.map(f=>f.slice()),sel:s.sel});
  const withoutPost=(lv,s,c)=>{const t=touching(lv,s.fences,c);return{posts:s.posts.filter(p=>p!==c),fences:s.fences.filter((_,i)=>!t.includes(i)),sel:-1};};
  // Lay a fence from post a (already standing) to peg c, setting a post at c when none stands there. A fence that goes
@@ -5452,15 +5460,13 @@ window.ProductMetricsClient=SneakyProductMetrics.mount(window,[["light","m2"],["
  function place(lv,s,c){if(!inBoard(lv,c))return null;if(animalAt(lv,c))return{why:'animal'};if(s.posts.includes(c))return null;if(s.posts.length>=lv.posts)return{why:'empty'};const n=clone(s);n.posts.push(c);n.sel=c;return{state:n};}
  // Take away the fence from a to b (either order).
  function cut(lv,s,a,b){const i=s.fences.findIndex(f=>f[0]===a&&f[1]===b||f[0]===b&&f[1]===a);if(i<0)return null;const n=clone(s);n.fences.splice(i,1);n.sel=-1;return{state:n};}
- // Moving a post carries its attached rails. Reject the entire edit when one
- // rail would become illegal; drafts never change the inventory or history.
+ // Moving a post carries all attached rails, including temporarily invalid ones.
+ // Only unavailable pegs reject an edit; drafts never change inventory or history.
  function relocate(lv,s,a,b){
   if(!s.posts.includes(a)||a===b||!inBoard(lv,b)||s.posts.includes(b))return null;
   if(animalAt(lv,b))return{why:'animal'};
   const n=clone(s);n.posts=n.posts.map(c=>c===a?b:c);n.sel=b;
   n.fences=n.fences.map(f=>f.map(c=>c===a?b:c));
-  if(n.fences.some(f=>!line(lv,f[0],f[1])))return{why:'angle'};
-  for(let i=0;i<n.fences.length;i++){const f=n.fences[i],why=fenceProblem(lv,{...n,fences:n.fences.filter((_,j)=>j!==i)},f[0],f[1]);if(why)return{why};}
   return{state:n};
  }
  function remove(lv,s,c){return s.posts.includes(c)?{state:withoutPost(lv,s,c)}:null;}
@@ -5521,7 +5527,7 @@ window.ProductMetricsClient=SneakyProductMetrics.mount(window,[["light","m2"],["
  const dragsFor=f=>f.fences.map(x=>x.slice());
  function createGame(lv){
   validate(lv);const N=lv.w*lv.h,empty={posts:[],fences:[],sel:-1};
-  let states=[empty],actions=[],cursor=0,notice='';const state=()=>states[states.length-1],isWon=()=>safe(lv,state().fences);
+  let states=[empty],actions=[],cursor=0,notice='';const state=()=>states[states.length-1],isWon=()=>safe(lv,state().fences,state().posts);
   const say={animal:'A post cannot stand on an animal, and a fence cannot run through one.',empty:'Every post is in use. Take one back first.',angle:'Fences run across, down or at exactly 45 degrees.',overlap:'A fence already runs there.',cross:'Fences may only meet at a post.'};
   const apply=r=>{if(!r)return{ok:false};if(r.why){notice=say[r.why]||'';return{ok:false,notice,why:r.why};}notice='';states.push(r.state);return{ok:true};};
   const run=(s,a)=>Array.isArray(a)?drag(lv,s,a[0],a[1]):a&&Array.isArray(a.move)?relocate(lv,s,a.move[0],a.move[1]):a&&Number.isInteger(a.remove)?remove(lv,s,a.remove):a&&Array.isArray(a.cut)?cut(lv,s,a.cut[0],a.cut[1]):a&&Number.isInteger(a.place)?place(lv,s,a.place):step(lv,s,a);
@@ -5532,7 +5538,7 @@ window.ProductMetricsClient=SneakyProductMetrics.mount(window,[["light","m2"],["
    essentialInstructions:['Fence every sheep in, away from the wolves. Fences: across, down or 45°.'],
    used:()=>Number(isWon()),moves:()=>actions.length,canUndo:()=>actions.length>0,won:isWon,stuck:()=>false,
    posts:()=>state().posts.slice(),fences:()=>state().fences.map(f=>f.slice()),postsUsed:()=>state().posts.length,postsLeft:()=>lv.posts-state().posts.length,
-   markStates:()=>markStates(lv,state().fences),
+   markStates:()=>markStates(lv,state().fences,state().posts),
    isInteractiveCell:c=>inBoard(lv,c),selected:()=>state().sel,
    // Can a fence run from the selected post to c (for drag previews)?
    canReach(c){const s=state();return s.sel>=0&&!!line(lv,s.sel,c);},
@@ -5542,6 +5548,7 @@ window.ProductMetricsClient=SneakyProductMetrics.mount(window,[["light","m2"],["
    placePost(c){if(isWon())return{ok:false};const r=apply(place(lv,state(),c));if(r.ok){actions.push({place:c});cursor=c;}return r;},
    movePost(a,b){if(isWon())return{ok:false};const r=apply(relocate(lv,state(),a,b));if(r.ok){actions.push({move:[a,b]});cursor=b;}return r;},
    canMovePost(a,b){return !!relocate(lv,state(),a,b)?.state;},
+   previewMovePost(a,b){const s=relocate(lv,state(),a,b)?.state;return s?{...s,problems:fenceProblems(lv,s.fences,s.posts)}:null;},
    removePost(c){if(isWon())return{ok:false};const r=apply(remove(lv,state(),c));if(r.ok)actions.push({remove:c});return r;},
    action(a){return Array.isArray(a)?this.selectSegment(a[0],a[1]):a&&Array.isArray(a.move)?this.movePost(a.move[0],a.move[1]):a&&Number.isInteger(a.remove)?this.removePost(a.remove):a&&Array.isArray(a.cut)?this.cutFence(a.cut[0],a.cut[1]):a&&Number.isInteger(a.place)?this.placePost(a.place):this.selectCell(a);},
    activateCursor(){return this.selectCell(cursor);},
@@ -5552,7 +5559,7 @@ window.ProductMetricsClient=SneakyProductMetrics.mount(window,[["light","m2"],["
    undo(){if(actions.length){actions.pop();states.pop();notice='';}},
    serialize:()=>JSON.stringify({actions,cursor}),
    restore(raw){try{const s=JSON.parse(raw);if(!s||!Array.isArray(s.actions)||!Number.isInteger(s.cursor)||s.cursor<0||s.cursor>=N)return;const rebuilt=[empty];
-    for(const a of s.actions){const cur=rebuilt[rebuilt.length-1];if(safe(lv,cur.fences))return;
+    for(const a of s.actions){const cur=rebuilt[rebuilt.length-1];if(safe(lv,cur.fences,cur.posts))return;
      let r;if(a===-1){if(cur.sel<0)return;r={state:{...clone(cur),sel:-1}};}else r=run(cur,a);if(!r?.state)return;rebuilt.push(r.state);}
     states=rebuilt;actions=s.actions.map(a=>Array.isArray(a)?a.slice():a&&Array.isArray(a.cut)?{cut:a.cut.slice()}:a&&Array.isArray(a.move)?{move:a.move.slice()}:a&&Number.isInteger(a.remove)?{remove:a.remove}:a&&Number.isInteger(a.place)?{place:a.place}:a);cursor=s.cursor;notice='';}catch(_){/* Ignore malformed snapshots atomically. */}},
    successMessage:'Every sheep is safe!',
@@ -5561,13 +5568,13 @@ window.ProductMetricsClient=SneakyProductMetrics.mount(window,[["light","m2"],["
    // Nothing is written under the board (Kent): the posts in hand are drawn instead. The notice goes to screen readers.
    statusExtra(){return notice;},
    scene(){const s=state();return{own:new Uint8Array(N),order:new Int32Array(N),next:[],trails:[],pieces:[],rings:[],cursor,selected:s.sel,
-    corners:{posts:s.posts.slice(),fences:s.fences.map(f=>f.slice()),sel:s.sel,marks:markStates(lv,s.fences),left:lv.posts-s.posts.length,total:lv.posts,cursor,won:isWon(),areas:areas(lv,s.fences)}};},
+    corners:{posts:s.posts.slice(),fences:s.fences.map(f=>f.slice()),problems:fenceProblems(lv,s.fences,s.posts),sel:s.sel,marks:markStates(lv,s.fences,s.posts),left:lv.posts-s.posts.length,total:lv.posts,cursor,won:isWon(),areas:areas(lv,s.fences,s.posts)}};},
   };
   game.action=game.action.bind(game);return game;
  }
  // The closed areas that hold a sheep and no wolf, as triangles [[x,y],[x,y],[x,y]] in peg units (for shading).
- function areas(lv,fences){
-  const R=regions(lv,fences),ok=new Set();markStates(lv,fences).forEach((s,i)=>{if(lv.marks[i].kind==='sheep'&&s==='ok')ok.add(R.of(lv.marks[i].cell));});
+ function areas(lv,fences,posts){
+  const R=regions(lv,validFences(lv,fences,posts)),ok=new Set();markStates(lv,fences,posts).forEach((s,i)=>{if(lv.marks[i].kind==='sheep'&&s==='ok')ok.add(R.of(lv.marks[i].cell));});
   if(!ok.size)return[];const out=[];let i=0;
   for(let sy=0;sy<lv.h-1;sy++)for(let sx=0;sx<lv.w-1;sx++){const o=[sx+.5,sy+.5],TL=[sx,sy],TR=[sx+1,sy],BR=[sx+1,sy+1],BL=[sx,sy+1];
    for(const t of [[TL,TR,o],[TR,BR,o],[BR,BL,o],[BL,TL,o]]){if(ok.has(R.find(i)))out.push(t);i++;}}
@@ -5575,7 +5582,7 @@ window.ProductMetricsClient=SneakyProductMetrics.mount(window,[["light","m2"],["
  }
  // Levels are stored as rows of S (sheep), W (wolf) and . (empty peg); see tools/build-cut-corners.js.
  function fromRows(rows,posts,id){const h=rows.length,w=rows[0].length,marks=[];rows.forEach((row,y)=>[...row].forEach((ch,x)=>{if(KINDS[ch])marks.push({cell:y*w+x,kind:KINDS[ch]});}));return{w,h,posts,rows:Array(h).fill('#'.repeat(w)),id,marks};}
- return{KINDS,NAMES,validate,line,fenceProblem,regions,markStates,safe,step,drag,place,cut,minPosts,fencesOf,dragsFor,createGame,fromRows};
+ return{KINDS,NAMES,validate,line,fenceProblem,fenceProblems,regions,markStates,safe,step,drag,place,cut,minPosts,fencesOf,dragsFor,createGame,fromRows};
 });
 
 // CORNERS-SOLVER-END
@@ -9550,12 +9557,12 @@ function paintCorners(){
  const v=cornersView,lv=v.level,sc=G.scene().corners;
  v.area.setAttribute('d',sc.areas.map(t=>'M'+t.map(q=>`${q[0]+.5} ${q[1]+.5}`).join('L')+'Z').join(''));
  v.fences.textContent='';v.posts.textContent='';
- sc.fences.forEach((f,i)=>{const[a,b]=cornersXY(f[0]),[x,y]=cornersXY(f[1]),g=cornersEl('g',{class:'corners-fence-group'},v.fences);
+ sc.fences.forEach((f,i)=>{const[a,b]=cornersXY(f[0]),[x,y]=cornersXY(f[1]),g=cornersEl('g',{class:'corners-fence-group'+(sc.problems[i]?' corners-fence-invalid':'')},v.fences);
   for(const cls of ['corners-fence-shadow','corners-fence','corners-fence-glaze'])cornersEl('line',{x1:a,y1:b,x2:x,y2:y,class:cls,pathLength:1},g);
   // The newest fence runs out from its first post.
   if(i===sc.fences.length-1&&sc.fences.length>v.fenceCount&&!cornersReduced())g.classList.add('corners-fence-new');});
  v.fenceCount=sc.fences.length;
- for(const c of sc.posts){const[x,y]=cornersXY(c);cornersCap(v.posts,x,y,'corners-post-placed'+(c===sc.sel?' corners-post-selected':'')).setAttribute('data-post',c);}
+ for(const c of sc.posts){const[x,y]=cornersXY(c);cornersCap(v.posts,x,y,'corners-post-placed'+(c===sc.sel?' corners-post-selected':'')+(sc.fences.some((f,i)=>sc.problems[i]&&f.includes(c))?' corners-post-invalid':'')).setAttribute('data-post',c);}
  if(sc.sel>=0){const[x,y]=cornersXY(sc.sel);cornersEl('circle',{cx:x,cy:y,r:.24,class:'border-start-ring corners-select-ring'},v.posts);}
  lv.marks.forEach((m,i)=>{const s=sc.marks[i];v.marks[i].classList.toggle('border-object-wrong',s==='wrong');v.marks[i].classList.toggle('border-object-safe',s==='ok'&&m.kind==='sheep');});
  if(cornersFlash){const[x,y]=cornersXY(cornersFlash.cell);v.flash.setAttribute('cx',x);v.flash.setAttribute('cy',y);v.flash.setAttribute('opacity','1');v.flash.classList.toggle('corners-flash-move',!cornersReduced());}else v.flash.setAttribute('opacity','0');
@@ -9570,7 +9577,7 @@ function paintCorners(){
  $('clues').hidden=true;$('puzzleClues').hidden=true;$('ruleMeter').hidden=true;
  if(!cornersDrag)v.preview.setAttribute('opacity','0');
 }
-function cornersAfter(r,c){if(r&&!r.ok&&r.why)cornersReject(c);hintMsg=null;cornersView&&(cornersView.announcement.textContent=G.statusExtra());update();}
+function cornersAfter(r,c){if(r&&!r.ok&&r.why)cornersReject(c);hintMsg=null;cornersView&&(cornersView.announcement.textContent=G.statusExtra()||(G.scene().corners.problems.some(Boolean)?cornersSay('Some fences are invalid. Move the posts to correct the red dashed fences.','Nogle hegn er ugyldige. Flyt pælene for at rette de røde stiplede hegn.'):''));update();}
 function beginCornersDrag(e){
  if(!G?.cornersMode||G.won()||animTimer||cornersDrag||e.isPrimary===false||e.button!==undefined&&e.button!==0)return;
  e.preventDefault();e.stopPropagation();const p=cornersPoint(e),c=cornersPegAt(p);if(c<0)return;
@@ -9593,9 +9600,9 @@ function beginCornersPostMove(e){
 function cornersMovePreview(d,p){
  const v=cornersView;v.editPreview.textContent='';
  for(const el of v.posts.children)if(el.getAttribute('data-post')===String(d.first))el.setAttribute('visibility','hidden');
- const from=cornersXY(d.first),to=d.end>=0?cornersXY(d.end):p,ok=d.end>=0&&G.canMovePost(d.first,d.end);
- G.fences().forEach((f,i)=>{if(!f.includes(d.first))return;v.fences.children[i].setAttribute('visibility','hidden');const a=f[0]===d.first?to:cornersXY(f[0]),b=f[1]===d.first?to:cornersXY(f[1]);cornersEl('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],class:'corners-preview'+(ok?'':' corners-preview-bad')},v.editPreview);});
- cornersCap(v.editPreview,...to,'corners-moving-post');v.editPreview.classList.toggle('corners-edit-invalid',!ok);
+ const to=d.end>=0?cornersXY(d.end):p,draft=d.end>=0&&G.previewMovePost(d.first,d.end),ok=!!draft;
+ G.fences().forEach((f,i)=>{if(!f.includes(d.first))return;v.fences.children[i].setAttribute('visibility','hidden');const a=f[0]===d.first?to:cornersXY(f[0]),b=f[1]===d.first?to:cornersXY(f[1]);cornersEl('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],class:'corners-preview'+(ok&&!draft.problems[i]?'':' corners-preview-bad')},v.editPreview);});
+ cornersCap(v.editPreview,...to,'corners-moving-post');v.editPreview.classList.toggle('corners-edit-invalid',!ok||draft.problems.some(Boolean));
 }
 function moveCornersDrag(e){
  const d=cornersDrag;if(!d||e.pointerId!==d.pointerId||d.model!==G)return;const p=cornersPoint(e);if(!p)return;
