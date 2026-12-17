@@ -10260,6 +10260,7 @@ function summary(){
     ${row(q.carrier+' · '+deliveryName(q.mode),money(q.shipping))}
     ${row(t('I alt inkl. moms','Total incl. VAT'),money(q.total))}
     ${link(termsUrl(),t('Handelsbetingelser','Terms of sale'))}
+    ${link(termsUrl().replace(/terms\/$/,'privacy/#shop'),t('Privatlivspolitik','Privacy policy'))}
     ${orderUrl?`<form id="reserve" method="post"><button class="primary wide">${t('Gå til betaling','Continue to payment')}</button>
       <small>${t('Vi reserverer beløbet på dit kort og hæver det ved afsendelse.', 'We authorise your card now and capture payment on dispatch.')}</small></form>`:''}</section>`;
 }

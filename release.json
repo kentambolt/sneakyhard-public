@@ -2,13 +2,13 @@
   "format": 1,
   "games": 19,
   "levels": 166,
-  "htmlSha256": "090109acbd30ac7e5b52242d4e8657c24bce9ee5281e3cd78be0e0daa69536ba",
+  "htmlSha256": "9f4461ad9dd18f825219166b653eda761b7539218ee2cd8eee03787bb540deec",
   "localized": {
-    "da/index.html": "084a33f1cc9c5f6a2ec6bdb22d8737990901c3dc8648ea50984bd33f8d2ba734"
+    "da/index.html": "63bd5b0b1316fbf3947b00c14a91a6bfdc617e0a3100fb3af6238fc16dc0a43a"
   },
   "terms": {
-    "terms/index.html": "84530c5396a8e9df44a4155bcf7c872273cefe725fa2a0478b09753b16227581",
-    "da/terms/index.html": "70e69b2735fc674336da76af7466513c9cdf6d09fb33712ad2a70adc553bf775"
+    "terms/index.html": "2aafd5033f8e4e3bab3743f499d114415378cfc431b88cb6e14a5a246b07291a",
+    "da/terms/index.html": "9088f1a9d5920c3998b33f5684c7613dd1a28eebfdcd987130e28dd25751308c"
   },
   "about": {
     "about/index.html": "397fcb34e32dcad4d6caea629b64562fae13931a6b268052542f60a3059614fe",
@@ -55,13 +55,13 @@
     "da/borderline/index.html": "7952637194920c87a557a27edd36a7b24bfff0d68f84e445ed31e583bc1f6dd9"
   },
   "privacy": {
-    "privacy/index.html": "c7e9d1f8f06cacc3a8ec620fc031fbf9d6a77a44ff1a12f7c498513c330c290f",
-    "da/privacy/index.html": "59a4955bc0e71f4c9eedbcd52d5b3ce6a1c8ef7310885cad941458b50564b829"
+    "privacy/index.html": "613f65ccd5dfeacb81fc4ad6f546bf17a4d0c70c2a43094931019273407049c1",
+    "da/privacy/index.html": "85f2c3d24ceae3990877b6c3f84cabf6acd90e52a574ed8875ac2ee06d56e667"
   },
   "ownerLogin": "95862e8f62529487be4f81bbc682742cb500d2ca86ab783c6408336b85486f9c",
   "catalogues": {
-    "games/index.html": "f393cd1ee0592412af111fe1a6bd5e191eca8a58e1d55c3175c8844ace0b82c6",
-    "da/games/index.html": "802855e8b4a9c2276d64b1c469a40a8a025b0bb05f28471d4ea31214cbb0610c",
+    "games/index.html": "7758b85ddf130343e3f961cb9dae8e60b53ca1673a38dd08cef52646818c60ef",
+    "da/games/index.html": "5e934f39d8418fb11cd103ebaa7b849b5e33c68640b58389d4f526ca03029db6",
     "preview/games/index.html": "c96df4ce6cb25f8f54e8fd85520821f7afe3ff46665507c4954663290ed52a89"
   },
   "brandAssets": {
