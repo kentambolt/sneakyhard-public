@@ -2,9 +2,9 @@
   "format": 1,
   "games": 19,
   "levels": 95,
-  "htmlSha256": "cd936bd989679acee672cda52194d0b2950a2b4efd61ed999e358cbf63f1ed70",
+  "htmlSha256": "b073c2556b4bd19be4cad1c78c339ac3cda47f2d61dc856c54bd2c013c29dc51",
   "localized": {
-    "da/index.html": "1395ef6acf136ddb78a755cfb87206b0523af63abd57dab626c4b387d258ede9"
+    "da/index.html": "527de7a7d625ea40e7542adeaf346b3555c7046910b129d09b81602a55796afc"
   },
   "terms": {
     "terms/index.html": "2aafd5033f8e4e3bab3743f499d114415378cfc431b88cb6e14a5a246b07291a",
@@ -31,8 +31,8 @@
     "da/one-sip/index.html": "6ba5ad1935f4c65fa2b5f01c90e8588e46f9242688032b314a2eed213fc8edb0",
     "small-lever/index.html": "0d5a9b1a40ddc257ef58f82c78691c4f219855f8f524fff3ee7cf5a78ef3fd8c",
     "da/small-lever/index.html": "a656c17c1a238266f009b96e5de2bc0ae9539f5c1d1002bb2c1a518919cf2c70",
-    "blind-spot/index.html": "0efb9a29c53d09ecddd619f1c2e2eb75a31d7567933a69fcc99460d7050db755",
-    "da/blind-spot/index.html": "df3fcda709c9fb6f8069a4134fe448caae6b85bb578ec8cce75da8ecdd32beee",
+    "blind-spot/index.html": "fcd8a5864999200e763264e84a41b48b951212b446f39eb39f9f6c6e9fdd4670",
+    "da/blind-spot/index.html": "894d1e1e958231403b76eeccf8518fd3f7c970c6f9a3b83c5c4a4d5c579016da",
     "safe-squares/index.html": "31cf060aca6a08b81b8b1a0caf8b4de377903240fbcae3a28907eb007a8e27a2",
     "da/safe-squares/index.html": "ae4d750048fd916876ba523f89dd9b758388c77c197b870c6fa871bd543334a2",
     "shared-pivot/index.html": "0f7015d2432af350d7dade439eae6a527b15a3d4d238ba2e7505ea790255991a",
@@ -60,9 +60,9 @@
   },
   "ownerLogin": "95862e8f62529487be4f81bbc682742cb500d2ca86ab783c6408336b85486f9c",
   "catalogues": {
-    "games/index.html": "83c116512d3d94efbc594cc933c6addea6b3b6c171b929f9d0e56af664a7e667",
-    "da/games/index.html": "379a412d589f282fcb5c568421d02548df95fc98638494923c6a5c502b16cb01",
-    "preview/games/index.html": "132276eddf6adba0bd6d8bbc3eb3a6785b728918d9f3d7faa44d9837ae60bd9f"
+    "games/index.html": "b2cc661c4b939063c631ba49646421fb07bc9b3b95d5d24920e9315b6a35ddd5",
+    "da/games/index.html": "b2dcaa8a8aa424cda1087a030a5770d1d548f72e53374ace41bb320f682e5776",
+    "preview/games/index.html": "757c678a55595669d5505c3f763c82afe9eb42506eff0908fdf04c332987d408"
   },
   "brandAssets": {
     "assets/brand/sneakyhard-original.png": "e0e6498d6690f107d11442fab018cf0e29c2aeb26998c6c4a3252e583d99ea03"
@@ -76,7 +76,7 @@
     "assets/thumbnails/kryds.png": "11a8197a75fa4f16801d3a7f6d2807085ff2a1a7901f2905acbbf98841e69582",
     "assets/thumbnails/sip.png": "acf695e615d11ae91b2ad8aa37ff0412eb81ed1ceac813cbb3cb06e7d0de228d",
     "assets/thumbnails/lever.png": "dad3a7699d94957c4a32e69fb5c4ee4721705d2c03bfd0c4be76f36b55b14b17",
-    "assets/thumbnails/light.png": "e174684bd0120d16d23acb150a97cf87f6e507a42b1f48cec598abb98495138a",
+    "assets/thumbnails/light.png": "d0d1e76ca67f6413b677700deb2cedcaef9f623fef3707be3f6d7d5ca42b4c5e",
     "assets/thumbnails/safe.png": "c101e100c209739124fc30bad22eaf82e60df3bf1e0e77f9ce463f975f96f746",
     "assets/thumbnails/pivot.png": "316b20b5c63b41c1d675827a1a68b009139ae13cd7ac4f73f38d7ca2780c9fcb",
     "assets/thumbnails/ferry.png": "070d71b2991e2bf0889f090022de0f80afff8a8e254aaa04b390cb67cdd596b6",
@@ -106,8 +106,8 @@
     "assets/social/sip-da.jpg": "f8f4ce667cd986dfe8a04f1b5bf759e9c9eefb5e61f6ae7158a5daaf6db69acc",
     "assets/social/lever-en.jpg": "8710b11e436d477545cd7d4afdae98a387dafbb13bf39ba66ae960f8f7a30808",
     "assets/social/lever-da.jpg": "e654e32d1aeb56e3e76b1fa30b38acc251d682af73be0c12daf48486bcb31e75",
-    "assets/social/light-en.jpg": "91c496a73edd3238caf67afd8f5ec13a1b798e343db8d7d3217de10101c3e5e7",
-    "assets/social/light-da.jpg": "0d03051e15941bf11fdd1f6b32ca5492caa0f9952d2121fb7a04291462e6ef30",
+    "assets/social/light-en.jpg": "3494337ae5a1a5161f8e80024723efe717bc244f5668922b93fb7cf6c94a8e04",
+    "assets/social/light-da.jpg": "2c211d07d7d5036c2663168a25cef11fdb7e9c8df7015deab89d66c4d35cfca2",
     "assets/social/safe-en.jpg": "b0fa26ccb1d2a4539b49f8a9bc9b003e7f73251bccf4664d22b549cab94926ba",
     "assets/social/safe-da.jpg": "2a33259d4ea9b194e78d710d554dcf9d338d7add8e3f3dd21ce3293e27f4667d",
     "assets/social/pivot-en.jpg": "59b43d76ab2ebf650fc97cbdc627a0e3d2702aac6905d740d1e96e97b1248017",
