@@ -10139,7 +10139,7 @@ const nav = {
   find: t('Find mit spil','Find my puzzle'), parts: t('Reservedele','Spare parts')
 };
 const descriptions = {
-  planks: t('Byg en sammenhængende bro mellem pilene. Find den rigtige længde til hvert spænd.','Connect the arrows with one continuous crossing. Find the right length for each span.'),
+  planks: t('Et logikspil til voksne. Forbind pilene med en ubrudt rute af broer i forskellige længder.','A logic puzzle for adults. Connect the arrows with a continuous path of bridges of different lengths.'),
   square: t('Drej og vend brikkerne, til de danner et kvadrat.', 'Turn and flip the pieces to make a square.'),
   squarepack: t('Få alle kvadraterne ind i rammen.', 'Fit every square inside the frame.'),
   gravity: t('Vip banen, så alle kugler ender i mål.', 'Tilt the board to guide every ball home.'),
@@ -10346,6 +10346,7 @@ function detail(g,k,parts) {
     link(play(g,k.number),icon('play')+t('Spil denne bane gratis','Play this level for free'),'secondary wide')}
     ${g.id==='square' ? `<p class="size square-tip">${t('Tæl prikkerne på kanten af en brik, og find rammen med samme niveau. Vi printer brikkerne med forskellige sider opad, så overfladen ikke røber løsningen.','Count the dots on a piece’s edge to find the matching level on the frame. We print the pieces with different sides facing up so the surface texture won’t give away the solution.')}</p>` : ''}
     <div class="tabs">${[false,true].map(p=>link(route(g,k,p),p?nav.parts:t('Komplet sæt','Complete set'),p===parts?'selected':'')).join('')}</div>
+    ${g.id==='planks'?`<p class="bridge-safety"><strong>${t('Advarsel. Små dele. Kvælningsfare.','Warning. Small parts. Choking hazard.')}</strong> ${t('Hold spillet uden for børns rækkevidde. Tæl broerne efter brug. Stop, hvis en del er beskadiget.','Keep out of reach of children. Count the bridges after use. Stop using the puzzle if a part is damaged.')}</p>`:''}
     <form id="add">
     ${parts ? `<label>${t('Vælg reservedel','Choose part')}<select id="part">${k.items.map((a,i)=>`<option value="${i}">${a[lang]}</option>`).join('')}</select></label>` :
     `<details><summary>${t('Se alle dele i sættet','See what’s included')}</summary><ul>${k.items.map(a=>`<li>${a.qty} × ${a[lang]}</li>`).join('')}</ul></details>`}
@@ -10356,9 +10357,9 @@ function detail(g,k,parts) {
     <button class="primary wide">${icon('bag')}${orderUrl&&!parts?t('Læg i kurv','Add to cart'):t('Føj til min liste','Add to my list')}</button></form>
     ${saleCodes&&!parts?`<p>${t('Levering i Danmark inden for 3–7 hverdage.','Delivery in Denmark in 3–7 business days.')}</p>
     <p><strong>${g.id==='planks'?t('Plankebroen','Plank Crossing'):t('Fra 6 år','Ages 6+')}</strong> · ${t('Varenr.','Item')} ${k.code}</p>
-    <p>${t('Advarsel. Ikke egnet til børn under 3 år. Små dele. Kvælningsfare.','Warning. Not suitable for children under 3 years. Small parts. Choking hazard.')}</p>
+    ${g.id==='planks'?'':`<p>${t('Advarsel. Ikke egnet til børn under 3 år. Små dele. Kvælningsfare.','Warning. Not suitable for children under 3 years. Small parts. Choking hazard.')}</p>`}
     <small>${t('Fabrikant','Manufacturer')} · ${manufacturer}, ${t('Danmark','Denmark')} · ${link(contact,'contact@sneakyhard.com')}</small>`:`<small>${sale}</small>`}
-    ${!orderUrl&&!parts&&g.id==='planks'?`<p class="size">${t('Små dele. Hold broerne væk fra små børn.','Small parts. Keep the bridges away from young children.')}</p>
+    ${!orderUrl&&!parts&&g.id==='planks'?`${k.number===1?`<p class="size">${t('På Let kan du lære grebet med tre broer, før du prøver de længere ruter.','Learn how the three bridges fit on Easy before trying the longer routes.')}</p>`:''}
       ${link(contact+'?subject='+encodeURIComponent(t('Plankebroen','Plank Crossing')+' · '+level(k)+' ('+k.code+')')+'&body='+encodeURIComponent(t('Jeg vil gerne høre, hvornår jeg kan købe dette sæt.','Please let me know when I can buy this set.')),t('Spørg om køb','Ask about buying this set')+icon('arrow'),'text bridge-contact')}`:''}</div></section>`;
 }
 function save() {
