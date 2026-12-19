@@ -10335,6 +10335,19 @@ function landing() {
     <p>${t('Find en reservedel, et nyt sæt eller næste bane.', 'Find a spare part, another set or the next level.')}</p></div>
     ${link('#parts',nav.parts+icon('arrow'),'secondary')}</section>`;
 }
+function bridgeGuide(k){
+  // The shop inventory excludes the optional lid and includes one fixed board.
+  const bridges=k.items.reduce((sum,item)=>sum+item.qty,0)-1;
+  return `<p class="bridge-safety"><strong>${t('Advarsel. Små dele. Kvælningsfare.','Warning. Small parts. Choking hazard.')}</strong>
+    ${t('Broerne kan sluges eller indåndes. Hold spil og emballage uden for børns rækkevidde. Stop, hvis en del er revnet, skarp eller beskadiget.','Bridges can be swallowed or inhaled. Keep the puzzle and packaging out of reach of children. Stop if a part is cracked, sharp or damaged.')}</p>
+    <details class="bridge-guide"><summary>${t('Sådan spiller du og pakker sikkert væk','How to play and store the puzzle safely')}</summary>
+      <p>${t('Spil på et ryddet bord. Byg én ubrudt rute mellem pilene. Prøv en anden bro, hvis begge ender ikke falder på plads uden pres.','Play on a clear table. Build one continuous path between the arrows. Try another bridge if both ends do not fit without force.')}</p>
+      <p><strong>${t('Tæl alle '+bridges+' broer efter brug.','Count all '+bridges+' bridges after play.')}</strong>
+      ${t('Find tabte dele straks. Opbevar broerne i en lukket beholder. Spillets valgfrie låg er ikke børnesikret.','Find dropped parts immediately. Store the bridges in a closed container. The optional lid is not child-resistant.')}</p>
+      <p>${t('Hold spillet tørt og væk fra varme og ild. Brug en let fugtet klud, og tør efter. Undgå opvaskemaskinen.','Keep the puzzle dry and away from heat and flames. Wipe with a slightly damp cloth and dry afterwards. Do not put it in a dishwasher.')}</p>
+      <p>${t('Gem produktmærket. Ved fejl kan du skrive til','Keep the product label. To report a defect, email')} ${link(contact,'contact@sneakyhard.com')} ${t('med varekoden','with item code')} ${k.code} ${t('og partinummeret.','and the batch number.')}</p>
+    </details>`;
+}
 function detail(g,k,parts) {
   const next = g.sets.find(a=>a.number===k.number+1 && k.special===a.special);
   return `${link(parts?'#parts':'#shop',icon('home')+(parts?nav.parts:nav.shop),'back')}
@@ -10347,7 +10360,7 @@ function detail(g,k,parts) {
     link(play(g,k.number),icon('play')+t('Spil denne bane gratis','Play this level for free'),'secondary wide')}
     ${g.id==='square' ? `<p class="size square-tip">${t('Tæl prikkerne på kanten af en brik, og find rammen med samme niveau. Vi printer brikkerne med forskellige sider opad, så overfladen ikke røber løsningen.','Count the dots on a piece’s edge to find the matching level on the frame. We print the pieces with different sides facing up so the surface texture won’t give away the solution.')}</p>` : ''}
     <div class="tabs">${[false,true].map(p=>link(route(g,k,p),p?nav.parts:t('Komplet sæt','Complete set'),p===parts?'selected':'')).join('')}</div>
-    ${g.id==='planks'?`<p class="bridge-safety"><strong>${t('Advarsel. Små dele. Kvælningsfare.','Warning. Small parts. Choking hazard.')}</strong> ${t('Hold spillet uden for børns rækkevidde. Tæl broerne efter brug. Stop, hvis en del er beskadiget.','Keep out of reach of children. Count the bridges after use. Stop using the puzzle if a part is damaged.')}</p>`:''}
+    ${g.id==='planks'?bridgeGuide(k):''}
     <form id="add">
     ${parts ? `<label>${t('Vælg reservedel','Choose part')}<select id="part">${k.items.map((a,i)=>`<option value="${i}">${a[lang]}</option>`).join('')}</select></label>` :
     `<details><summary>${t('Se alle dele i sættet','See what’s included')}</summary><ul>${k.items.map(a=>`<li>${a.qty} × ${a[lang]}</li>`).join('')}</ul></details>`}
