@@ -2,9 +2,9 @@
   "format": 1,
   "games": 19,
   "levels": 95,
-  "htmlSha256": "6b05e149ccdd89af99f617574db47a8bfd57215add52f765df4b2c639e9b0d40",
+  "htmlSha256": "4a38c88a5dbbad7342ede1cd9ecb392bfde454aed61d53f7f642a9414730b114",
   "localized": {
-    "da/index.html": "d27f59a00b88a64c7cf783ec749165bbb0e808106ab5817f4bdf09941ba99141"
+    "da/index.html": "e3e940afebfa945a0c5b0251095bf90d4ae73e0f5fdc392beaeb09285901d22b"
   },
   "terms": {
     "terms/index.html": "2aafd5033f8e4e3bab3743f499d114415378cfc431b88cb6e14a5a246b07291a",
@@ -19,22 +19,22 @@
     "da/square-one/index.html": "f8633327b206298d3fedf06dfb5e9d716333748fece15d1215657689c265dfe4",
     "trade-places/index.html": "3ee2e3d727b1538df7ac46b37f64e898ca28f99ef93d5357c9605860976ade1f",
     "da/trade-places/index.html": "b71db15da8c0744b0a41537bedb1e85605e842baabf681e6de86364b11a8b250",
-    "one-path/index.html": "11eb8c1a0e9c4204796cdb4a89db8a6555684ede92277b898f8577c1ab7ff581",
-    "da/one-path/index.html": "ace406ab6565dd7fe0ac4acff46d0ba03b74bac3b9008b6f70a11e08ac73d970",
-    "lockstep/index.html": "bcc47dc6b3580200ee083a51cca70680b67c8b3a8836e41d3dd808230a5a4333",
-    "da/lockstep/index.html": "d38f14e481d86164b42cd39942eef47938e732b627f5a2b1d4b1a85f2617b6d2",
-    "black-ice/index.html": "1c3ed49f6b913d4228c3ec8a848494fee5f18aec767be7b3ddbc4af0bc0fba2b",
-    "da/black-ice/index.html": "18a112049b6446618f4dd6cab08464f78db44f470bac43d8915e728fae420245",
-    "crossroads/index.html": "e05bf3a9d16cfbfaa83bfd6da8c936a2ff2bf5b881f1abe2446cdb3eb5e8bc2a",
-    "da/crossroads/index.html": "b32d72fb35a9ad7b74e40708669634a6dda47ae2cf39a667a9b00dceed014eca",
+    "one-path/index.html": "e9563bd8fe5b09a0431737888f61510670fae4e0b3ba358d70b0f4086b8aad47",
+    "da/one-path/index.html": "01d934e8b24be324e8ce590fc5d3adde30ce77352c496a14a81c1e990f9632c8",
+    "lockstep/index.html": "b15eb710d405b439443049d5e194fd229d33cb6bbebeaf81f0b619e77a40e453",
+    "da/lockstep/index.html": "2cf2f943be74d0b49ac2665eb7c007e04e195bacedef10771e2a3d672c8a909a",
+    "black-ice/index.html": "d320a6c2464a45c9c9056fe923f91fdac8a8e70f604caa27399d2ed0ecc47ad4",
+    "da/black-ice/index.html": "c81058df1536f07e7f271a2cbc5098ebb7b44e50dac91729845b0f17454e18ab",
+    "crossroads/index.html": "d219f8af04794e70fe0a4f88aa702560e97b666663313f4954b3056335127f8a",
+    "da/crossroads/index.html": "96d39e4a5672d4a253bba0b1c3fe4c55acc4d505c3f938b92da833b3d6cb24bd",
     "one-sip/index.html": "67a6700e0170e3fc4dcf788ccedc49d53535d039285750c99eb3d8c41361f162",
     "da/one-sip/index.html": "ec1d9e0e8fca48410ef35d2c1f951709fcff53e28af8ea04310a4c22c877c1f2",
-    "small-lever/index.html": "0d5a9b1a40ddc257ef58f82c78691c4f219855f8f524fff3ee7cf5a78ef3fd8c",
-    "da/small-lever/index.html": "a656c17c1a238266f009b96e5de2bc0ae9539f5c1d1002bb2c1a518919cf2c70",
-    "blind-spot/index.html": "fcd8a5864999200e763264e84a41b48b951212b446f39eb39f9f6c6e9fdd4670",
-    "da/blind-spot/index.html": "894d1e1e958231403b76eeccf8518fd3f7c970c6f9a3b83c5c4a4d5c579016da",
-    "safe-squares/index.html": "31cf060aca6a08b81b8b1a0caf8b4de377903240fbcae3a28907eb007a8e27a2",
-    "da/safe-squares/index.html": "ae4d750048fd916876ba523f89dd9b758388c77c197b870c6fa871bd543334a2",
+    "small-lever/index.html": "37449cfa10aceeac1b5a51c9f4d6f79239694289d6e562b92eef3b5b517eb2e0",
+    "da/small-lever/index.html": "054224f1f2d900f9b0a88bac5e29150e92f084e39b0b9ac8d7b660b7c4e3f49a",
+    "blind-spot/index.html": "fb2e98df02b3fa597752f816ff0e4bd8bd918616be4e82d292a84ebaf287dfd9",
+    "da/blind-spot/index.html": "b0212578bab90113272389db9b941b70b0358685dcd62e8b59c6dac3ca23a0cb",
+    "safe-squares/index.html": "679917621f880b81db9923961277786e2e20dd99b1728caa7442d221816ad0b5",
+    "da/safe-squares/index.html": "b883594b047403ae3008085071c86ae762174dc1f2367d2b0f61ac0ff99323f7",
     "shared-pivot/index.html": "0f7015d2432af350d7dade439eae6a527b15a3d4d238ba2e7505ea790255991a",
     "da/shared-pivot/index.html": "588b69ce4643c5cf9d9d95847e0b5a25c18912535120e0336841c1e2275873e3",
     "crossed-cars/index.html": "0eaae0434b4f2e7ec13bbbac5712190582e8ff01d2d7cf422e2909c3f8ba3216",
@@ -51,8 +51,8 @@
     "da/peg-pyramid/index.html": "076295033893d76cc16312a1fcf7e769fbc72d6507f4572c5552a4195f619d44",
     "cut-corners/index.html": "0ffe8ad2e444728e7d9fee7ee2e67792e81a5db6842902c6f7eb3c7c77dbddf4",
     "da/cut-corners/index.html": "a6b6f8eddc988639dbd74be877614b3cbfad2193bf0438d33d16c210818192e1",
-    "borderline/index.html": "30b691727c71e2b01c0b831e9c75410c722464aedff44304d60854b48c44133b",
-    "da/borderline/index.html": "ef077129e34ef2af257fdbae085c8577e61257d37741c5a78c2d2166d170b664"
+    "borderline/index.html": "55d9bf4299dee4481891328cc3c54848b4118c982cfd418f74831fb0ee876cae",
+    "da/borderline/index.html": "bd3f3fab39d836d7cf0a17013b10ad70b1af47d07564a612a8b348620427dbd2"
   },
   "privacy": {
     "privacy/index.html": "613f65ccd5dfeacb81fc4ad6f546bf17a4d0c70c2a43094931019273407049c1",
@@ -60,9 +60,9 @@
   },
   "ownerLogin": "95862e8f62529487be4f81bbc682742cb500d2ca86ab783c6408336b85486f9c",
   "catalogues": {
-    "games/index.html": "50692407820f75a48544f21b89be21611d7cb9367572886be03674d4c1396bb5",
-    "da/games/index.html": "23e3046acf0a9f5e8b397fcf035e255b546702907107b20c098f449a5e4835e5",
-    "preview/games/index.html": "e5de7ce9c276668ab51c2da366782fdcfcd0f35aee91cad19919d7dacaa46b26"
+    "games/index.html": "820c4283045a7ed399c8b2776687d387bad455307c1db478dedc4b5afc586240",
+    "da/games/index.html": "244deca0e62a22b044709ca0446854be3c3556ea4ba054864ad3269a41e567b6",
+    "preview/games/index.html": "130450c0fd072fc0a699f1c76c380216d92df50fb284822363979f32867200a9"
   },
   "brandAssets": {
     "assets/brand/sneakyhard-original.png": "e0e6498d6690f107d11442fab018cf0e29c2aeb26998c6c4a3252e583d99ea03"
