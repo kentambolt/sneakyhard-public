@@ -2,9 +2,9 @@
   "format": 1,
   "games": 19,
   "levels": 96,
-  "htmlSha256": "75857465aafb43d681a364cb935d0e791a69b1ef33086f07c4f2ae238dd26ec0",
+  "htmlSha256": "47288be04ed23f74f20fdb79f4e51d73af9956bebcae37921720979d576ca22d",
   "localized": {
-    "da/index.html": "83878190df94e742bd43058a091f41597a4a66a5591405def63580265d447b0d"
+    "da/index.html": "a8afebd3893ea00f3fe23edcd4a870bd97ac993d4f47a980eef9395d9dfccf27"
   },
   "terms": {
     "terms/index.html": "2aafd5033f8e4e3bab3743f499d114415378cfc431b88cb6e14a5a246b07291a",
@@ -60,8 +60,8 @@
   },
   "ownerLogin": "95862e8f62529487be4f81bbc682742cb500d2ca86ab783c6408336b85486f9c",
   "catalogues": {
-    "games/index.html": "fe4bf961389a4cbdcecf45f3b15c5fd8efaa474ca79eefd4c2b195094972ff45",
-    "da/games/index.html": "ca33bd3d7a692d53024b3bad13d3ad4222d9e1a8e06d4add31704c082466ecd1",
+    "games/index.html": "abcb2569ea87a90c30a0bc3960b09ffe7550c4f78710616c3f87409a0ff591bf",
+    "da/games/index.html": "e246a51aad865afc37af7fa7066b2dc8692ac5c5ef8d730b43d078dc20a6e50f",
     "preview/games/index.html": "52d5f899d1fc01d698ef022be3c82f80556e2066703956891913c622f678376d"
   },
   "brandAssets": {
@@ -134,11 +134,11 @@
     "assets/puzzles/1-4.webp": "d9369cef21e3d2909b6b863d17bd4a4ca6a38c5ae0c639427149079214ef3580",
     "assets/puzzles/1-6.webp": "cd5ca181ba222872e4febae8626845d113b357ef35f3e80ba6ed0304c98f2637",
     "assets/puzzles/1-8.webp": "9d38da321d5ea034217862e1d057ea2e0849244f8c95946081771cea7838c0e5",
-    "assets/puzzles/5-1.webp": "fe3715b5da7becd8c83e1c9de20950418946b399f9e2897221afb0d2614b7804",
-    "assets/puzzles/5-3.webp": "aae420eb4571af146210a625e55519a1354a6e9a98fb4207f6b89b2b8454b68b",
-    "assets/puzzles/5-5.webp": "f1d7e0ee88cfeb9e1241347fdf3877ed78583f387f70de8b632ec4a7fcada6b3",
-    "assets/puzzles/5-7.webp": "93c503a8b44be92ae5117a53b6f1ba09b4c555629d0a871470051c8007a2b231",
-    "assets/puzzles/5-11.webp": "826db492dcfda061311916d295f5cba229c8f2a260d2537d1a06c5575de43725",
+    "assets/puzzles/5-8.webp": "b21e11ec4004b331e1c2c59eaaed9ca767e69debfd84f390dba8db272acb9de4",
+    "assets/puzzles/5-12.webp": "eeac3eb5599bdbe20358f14eb32c9b8469641fe10af308c185c1d581fd5f848c",
+    "assets/puzzles/5-9.webp": "638b0c8da809face026e8df554e90b36bd9279118f16212d84b03337317a6ac7",
+    "assets/puzzles/5-13.webp": "d5f8b82d8eff780468523483e0aabc0d13555466838ca7e63b226476cebc427e",
+    "assets/puzzles/5-10.webp": "1bb793ca3c8c5b8102b11fc7a9a1417b3bc9f050b5431aaab9741fc9a582f278",
     "assets/puzzles/2-4.webp": "70334e5b239e22d90e55c5b5eccc15a6f0cafa5a647cd697a7db9fbc230b10e9",
     "assets/puzzles/2-1.webp": "2319a3f6f79c682182ca8bf77e1d7024a3afa2c5160a40d2488d46d70f1dac02",
     "assets/puzzles/2-6.webp": "e452851cb19fa5c9814c01b96f6f99be2575012dbbdeedcae797581e59d9c7c8",
