@@ -2,9 +2,9 @@
   "format": 1,
   "games": 19,
   "levels": 96,
-  "htmlSha256": "37dbbc07388e9432a78b85f1dd8dbea30d8a0b48fa7e93fdadc48cb711a61b10",
+  "htmlSha256": "1e6c05ca13778f2c55d011854a370a1860b392a9862c0ba2ce9eeaa6bb6caa39",
   "localized": {
-    "da/index.html": "2e8565390bbc29c19586d9518c743df4b7221a0baeeba7a8f37e9eda7ff7eeb9"
+    "da/index.html": "ccc8820ba25134dcedab13ed74c4288f21e02ab113edf75cc795922fb7f09159"
   },
   "terms": {
     "terms/index.html": "2aafd5033f8e4e3bab3743f499d114415378cfc431b88cb6e14a5a246b07291a",
@@ -37,8 +37,8 @@
     "da/safe-squares/index.html": "b66c5b815066710496d8a57bf25726e8358e81b18bd8c10eb2dc401ce3fe9840",
     "shared-pivot/index.html": "11c4b6b267062759526d5c6a8cfd61a66ad79674ad1fc8fc0140a0fd468c35bc",
     "da/shared-pivot/index.html": "07765d2103102f8313af780e9a43ef8113bf9d04fc60edbb43896a4ecf1b4def",
-    "crossed-cars/index.html": "c2f73c8567653cf496f273bb0c2497a0e1edc9703ac9edb72a51112ac9ae7e9b",
-    "da/crossed-cars/index.html": "319e6e4ba02eaed595f9c4416a954c56a6a7ad49be743cdbbf912a963fbc6152",
+    "crossed-cars/index.html": "b33e5b095a7877c10c289be98a653989f98c28b131842ae68c51954fc690fadb",
+    "da/crossed-cars/index.html": "4df4eea8504b15d80a1c68278da273a935a1178010d7d43acbad089cbcf97760",
     "guarded-ferry/index.html": "806396042b9013e0e4cbffa30e9b34687401bda357e579806a072827316c023b",
     "da/guarded-ferry/index.html": "e700364d0fe593a8da29da367bc7ceb3a377b8d1806a2985589334994bf9c832",
     "square-packing/index.html": "a42a5cb5e3a3a78ecd03014b2323c5f1f8a3f6cbf44b0ee2eee5b99257016791",
@@ -60,8 +60,8 @@
   },
   "ownerLogin": "6e7c282e616896c0203648131357d8a1cfa5cd56351d2aed1447fb197ce7ae2c",
   "catalogues": {
-    "games/index.html": "5cf9255d6f9ba3a5ff52afd665d9eebb53a74fffad9ff31257d0c2ba031f27ec",
-    "da/games/index.html": "5398956967da23b9c407bb1bef3f46b093e9b8c4b4b19a3968258155cf7b03ea",
+    "games/index.html": "2c0e23b5536e7bb4be70ee9480db9b62fff34b625a15c01616ec9735444c713c",
+    "da/games/index.html": "d4fa301fa211f75979173e6424bf1fa3efb27e97551799d010a5f663e6880929",
     "preview/games/index.html": "3d0d30e8900319a8ed836ac07d283ddebdaf38e3e50bb043bbe82fbc26d2ae97"
   },
   "brandAssets": {
@@ -179,7 +179,12 @@
     "assets/puzzles/13-2.webp": "5dcc09c20b1714442438130853f86aaf73087bbe93b1b4f2ed309ff97be486d7",
     "assets/puzzles/13-3.webp": "405f70e6536b4b18f1c9f6ae34d427527b6addd021935193b9a4aa2f77b02915",
     "assets/puzzles/13-4.webp": "19f44dc7a134f79e531a66b9fa83a4306d92a625aae7f15691428ebd6464f7cd",
-    "assets/puzzles/13-5.webp": "c15d9476941119defdf9e2d69245e1225d079e576c0d2c2512903fa84c1fbaad"
+    "assets/puzzles/13-5.webp": "c15d9476941119defdf9e2d69245e1225d079e576c0d2c2512903fa84c1fbaad",
+    "assets/puzzles/14-1.webp": "5f35d0451ed544695543595c67f16a8fa136a577cbde4ef28d98b77fdb105c04",
+    "assets/puzzles/14-2.webp": "0c0e583ce16a973348eb7cc18aa86687ed14094465bae0792e8cf91d51df04cb",
+    "assets/puzzles/14-3.webp": "cb6dce722338987c19432944af2729c3c5d41a3c41f91194a19eb0d73326a922",
+    "assets/puzzles/14-4.webp": "28fcd4662dba010492d41d561b9b9834fceb9009f86e3977d6d3bcfd72023610",
+    "assets/puzzles/14-5.webp": "ba9b66fadb45c7cb16d5e816ae1c9852b0de42ddaf43f9f682059f8515fe071e"
   },
   "androidAssociations": {
     ".well-known/assetlinks.json": "f2220101fbb8a4d0be2a78ad29a00073bc576c02191821aa32e4e6e458e256ee"
