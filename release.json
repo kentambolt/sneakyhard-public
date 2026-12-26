@@ -2,9 +2,9 @@
   "format": 1,
   "games": 21,
   "levels": 105,
-  "htmlSha256": "5e7254e8fd8042b78dfdec1aed62803e5cbdc2e4ec0ec528f54677ee6c64135f",
+  "htmlSha256": "991e755192b968b1f9c8be9bbb2ceff50e4d58b6b12d3f392a1484902eaced72",
   "localized": {
-    "da/index.html": "481aa30497b3705b26e8c90751d20a197be2638cd55353cc94fbaec3030fe9e7"
+    "da/index.html": "8a671aef31a1e38fbf568e6931b1e4fcdc196434c9c3326366704fab4b2d50ee"
   },
   "terms": {
     "terms/index.html": "2aafd5033f8e4e3bab3743f499d114415378cfc431b88cb6e14a5a246b07291a",
@@ -53,8 +53,8 @@
     "da/cut-corners/index.html": "8a73f468477b2199c6ab5d66bcd36fa6549fa9aa7d1fb43f926a012e417ff669",
     "borderline/index.html": "3b2a5ad54fe7d2438163945eca4780aeba953b94689deefb5b74f45dd98e5906",
     "da/borderline/index.html": "739b6e391d9839ab443645d56b5baee3863a929a5beff873f607db75a797dd17",
-    "spaend/index.html": "87aef5c0f4ffe3b124914bc683100eb2c4b43fb2411e35abef354c51b0626f93",
-    "da/spaend/index.html": "ecdd3e17579062238002f902cf32f6de89fb293d061c1f3984752caf26d0c5f8",
+    "spaend/index.html": "0dd9623f1090657c264e580794951cac88e0d1a74a9542f7827e042320d544b8",
+    "da/spaend/index.html": "86eb8bfb03922e3b47788a72dca7646ab8b533e2d3a4ba806cb61988d393ac70",
     "seks-spor/index.html": "1a2bc420175198f2f86186659e1b681145c909775597d999ae3ea1c73d437a99",
     "da/seks-spor/index.html": "440e04e624b9983280c350082718577b9a782896c3ff7ed829761314e7559070"
   },
@@ -64,9 +64,9 @@
   },
   "ownerLogin": "6e7c282e616896c0203648131357d8a1cfa5cd56351d2aed1447fb197ce7ae2c",
   "catalogues": {
-    "games/index.html": "e67c495520d80467d73864990c428d45852534e1f7a184f07cbfdc391502db69",
-    "da/games/index.html": "4c34ca3bfa4c57e05ca4d0e75976088d87742ebccef82e5c1fa3c0113f198f93",
-    "preview/games/index.html": "6cf42102fd5dc32b7b179716b9be8af3b6278e1e0b863e2cacea783a825ba39b"
+    "games/index.html": "5a3ec34910bc35962fad914267773a5f04983dd7695f44e294d897b4b16ccd35",
+    "da/games/index.html": "1dda49a159015dc80afdadf9c5ee76b6c0243d125bfc4d980ab945d52de50a15",
+    "preview/games/index.html": "7ee31a4acc0a5176d1934be5c8908dd2ded56b1ed87a2cc80ed26c6b3753a70e"
   },
   "brandAssets": {
     "assets/brand/sneakyhard-original.png": "e0e6498d6690f107d11442fab018cf0e29c2aeb26998c6c4a3252e583d99ea03"
@@ -92,7 +92,7 @@
     "assets/thumbnails/gravity.png": "b2de20cb4fc2df34196378776b6c070633d3e7e8568aae74fcf654a3e8c9df2d",
     "assets/thumbnails/corners.png": "9c567f912920917bdd1df70cc14e46580d3beee74bfc241da3b468e38db4a7ec",
     "assets/thumbnails/border.png": "41992ccd70629c9ed6389f4ab87c4e2af5f0afb31b1d9d409b5da538a2dc58eb",
-    "assets/thumbnails/spaend.png": "a010459c424fa1d5ddd4ffb3c8bd615d81d79d8614921adaacc5ba44b84cdbf3",
+    "assets/thumbnails/spaend.png": "c1ff3f6c564325c1fcb9c4758b81c4716d205cc5a80eaa3bb390a1963481a9bc",
     "assets/thumbnails/seksspor.png": "d1e6b2c05f05066b0fb18f6f489e76edecd33d24eaf8f7bb231330267decfff3",
     "assets/social/home-en.jpg": "c702b4cdaaed0d93d861c274b296648ba8e0b8f0aa2cf37e334f35ae5ff360ae",
     "assets/social/home-da.jpg": "a719cd7db9994364da627f0094f29ef083edb4e26d6e0d66602d06f460c8e031",
@@ -134,8 +134,8 @@
     "assets/social/corners-da.jpg": "9ffdaa7c6145ed0ab56465a64b5707a9a2ac6224cdb596af536036346359c988",
     "assets/social/border-en.jpg": "92e0fc0bf412db49a03650f35c1b9aef151121dd563b2e3779e936c8a8cc6fb1",
     "assets/social/border-da.jpg": "3c4880f2680179d58b1af24b79cc201e1032399995d0c2e06746361ff9e43eae",
-    "assets/social/spaend-en.jpg": "3d76195f3818700794c62501cd243ee4fd4211e028b69d8fce2c70bcc4bf2bc8",
-    "assets/social/spaend-da.jpg": "2d8de936f38616b514e1499ec02642fd09c0f1d22007238451acdb860c51ad8d",
+    "assets/social/spaend-en.jpg": "57232ca3b35948a34d43388f08a0b667b3ceddfca245f2c984fa1996eabe8591",
+    "assets/social/spaend-da.jpg": "cb2d7cbc7b6e1e3dbf5dae5de6704e6f218386041a413d9d2e2b19ccd5999312",
     "assets/social/seksspor-en.jpg": "dac28a3bdfe509bb97689a0bf79a620aec52e452d88b8579c6ba2b1155153151",
     "assets/social/seksspor-da.jpg": "552da0f637cc77c3061f7c3271964f26711ad64ccacd8a010e9b39e744beec37",
     "assets/puzzles/stack.webp": "b744f6dcadbe29b9ec59638fd1f85f497fa38298e39526a757d0e859de3b8baf",
@@ -169,11 +169,11 @@
     "assets/puzzles/21-3.webp": "40f4d5a5de2e27fa83c0da24f1a73060efdf33edcb5f0800888690342349b0b9",
     "assets/puzzles/21-4.webp": "adcd86b8a5f7a9cb496e3d8e2f55d50ec19b69d425c441e472c6468668db518d",
     "assets/puzzles/21-5.webp": "b0c9b9090574e8e311e67289bf11da8d8599373699fdc716261c9830edcc2233",
-    "assets/puzzles/8-1.webp": "b8555751a62232b5f2e840de50dcbc133ee37d08f6e82bf200c4f93012e94ce7",
-    "assets/puzzles/8-2.webp": "197ef38e503121ea25cd07a0161ec0836bb98a9979c246fb4b9dcd96bda2c265",
-    "assets/puzzles/8-3.webp": "01fdeb556d2e1484150263a16fcbc0d6a8aa27e2957572ff803fd51fdf99df2b",
-    "assets/puzzles/8-4.webp": "3659081fcfc429394a1bb946d40fe4e2640850b4c4f5a2f389ed9d49b21cdeff",
-    "assets/puzzles/8-5.webp": "23eac3c71e0d4bcfb9517a89e2917fad8b281d2cb53af6b07f6be961aadc90c4",
+    "assets/puzzles/8-1.webp": "5845064d112a838d19b8798ea2bc9c29a8b483a3e3974f7611ccd67e41ba11a7",
+    "assets/puzzles/8-2.webp": "1676fef086556c012f0b5f11807027242dbf29fe52a23e8d158bae68643c5cfa",
+    "assets/puzzles/8-3.webp": "d1014f5d6624e7366add7a1f19a9f8ed07d6800ce94d4b3ca676257d0205db1e",
+    "assets/puzzles/8-4.webp": "5806e6ac79503aeda5eaf37df7204c162a7ebe5f08a49c50e99f29ba2af973e0",
+    "assets/puzzles/8-5.webp": "9431093d4e891d69bee600dd1b774102c27da1f719c582ca319c7f2dae3f84cc",
     "assets/puzzles/17-1.webp": "749c65d35ba434650efcaa92cfc8f55d81fab29b14841d8dd7e52d7349e40c40",
     "assets/puzzles/17-2.webp": "1c9c5bfc81f5a944e81e491580470f57dc7faef2e5dbc0d23426d5aa880ac74c",
     "assets/puzzles/17-3.webp": "61c13eed98b9457cc85df1b05c3f91577f97d6118f866472abf6d37c578699d2",
