@@ -235,18 +235,17 @@ h3{margin:20px 0 6px;font-size:18px;line-height:1.3}
 p{margin:0 0 14px}ul{margin:0 0 14px;padding-left:22px}li{margin:4px 0}
 .panel{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:22px 22px 8px}
 .reveals{display:grid;gap:10px}
-.reveal-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 14px}
 details[open]{padding-bottom:14px}
 summary{display:flex;align-items:center;gap:8px;min-height:46px;cursor:pointer;font-weight:600;font-size:15px;list-style:none}
 summary::-webkit-details-marker{display:none}
 .chev{width:16px;height:16px;flex:none;transition:transform .18s ease-out}details[open] .chev{transform:rotate(90deg)}
-.solution{display:block;width:100%;max-width:280px;margin:4px auto 0}
+.hint{display:block;width:100%;max-width:280px;margin:4px auto 0}
 .games{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:0;padding:0;list-style:none}
 .games a{display:block;height:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--text);font-weight:600}
 .games a:hover{background:var(--card-hover);border-color:var(--line-strong);text-decoration:none}
 footer{border-top:1px solid var(--line);margin-top:48px;padding:22px 0 40px;color:var(--muted);font-size:14px}
-@media (max-width:560px){body{font-size:16px}.lead{font-size:18px}.reveal-pair{grid-template-columns:1fr}.panel{padding:18px 16px 4px}}
+@media (max-width:560px){body{font-size:16px}.lead{font-size:18px}.panel{padding:18px 16px 4px}}
 @media (prefers-reduced-motion:reduce){.chev{transition:none}}
 .topics{display:flex;flex-wrap:wrap;gap:12px 20px;font-weight:700}main a{color:#104637;text-underline-offset:3px}main{overflow-wrap:anywhere}h2{scroll-margin:20px}main p+p{margin-top:1em}</style>
 <body>
@@ -257,7 +256,7 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:22px 0 40px;colo
 <p class="lead">How we use your information when you play, buy a puzzle or contact us.</p>
 </header>
 <main>
-<nav class="topics"><a href="#shop">Orders and delivery</a><a href="#rights">Your rights</a><a href="#stats">Games and statistics</a></nav>
+<nav class="topics"><a href="#shop">Orders and delivery</a><a href="#login">Signing in</a><a href="#rights">Your rights</a><a href="#stats">Games and statistics</a></nav>
 <section><h2>Who is responsible?</h2>
 <p>Munthe Systems is the data controller for SneakyHard.<br>CVR 32699405 · Akvavitvej 7, 15. 3, 9000 Aalborg, Denmark<br><a href="mailto:contact@sneakyhard.com">contact@sneakyhard.com</a></p></section>
 <section><h2 id="shop">Orders and delivery</h2>
@@ -265,6 +264,9 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:22px 0 40px;colo
 <p>To process your order we need your name, email, address, items, delivery choice and payment status. Without these we cannot complete the purchase. We also use your order number and any tracking details to answer questions, handle returns and issue refunds. We do this to enter into and perform our contract with you (GDPR Art. 6(1)(b)).</p>
 <p>You enter your card details with Stripe. Stripe sends us contact and shipping details, payment references, amounts, tax and status. We do not receive your full card number or security code. Stripe handles payments and tax for us and also acts as a separate controller for purposes such as fraud prevention and regulatory checks. <a href="https://stripe.com/privacy">Stripe privacy policy</a></p>
 <p>When you look up a collection point, Shipmondo may receive your postcode and delivery choice. We share only the details needed for delivery and notifications with the selected carrier, such as dao, GLS or PostNord. We use Brevo for order emails and Zoho EU for customer service. <a href="/terms/">Terms of sale</a></p></section>
+<section><h2 id="login">Signing in and solutions</h2>
+<p>You can sign in with Google to see the solutions to the sets you have bought. It is optional, and you can play and order without it. Google sends us your email address and a fixed ID for your Google account. We do not receive your password, name or anything else from the account. We store those two details, when you created your sign-in and last used it, and which orders belong to it. We need this to give you access to what you bought (Art. 6(1)(b)).</p>
+<p>When you sign in we use two essential cookies: __Host-sh_login for up to ten minutes while you sign in, and __Host-sh_account for up to 30 days to keep you signed in. They stop working when you sign out. We keep your sign-in until you ask us to delete it. Email <a href="mailto:contact@sneakyhard.com">contact@sneakyhard.com</a>. Google is a separate controller for its part of the sign-in. <a href="https://policies.google.com/privacy">Google privacy policy</a></p></section>
 <section><h2>How long do we keep your information?</h2>
 <p>We keep accounting records for five years after the end of the relevant financial year under Danish bookkeeping law (Art. 6(1)(c)). We retain other order details and correspondence for as long as needed to fulfil the order, answer your enquiry or handle complaints and legal claims. If a dispute arises we retain the relevant information until it is resolved.</p></section>
 <section><h2>Service providers and international transfers</h2>
@@ -278,7 +280,7 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:22px 0 40px;colo
 <section aria-labelledby="privacy-2"><h2 id="privacy-2">Optional feedback</h2><p>Feedback opens a separate support form. If you send it, we receive your message, any name or email you choose to provide, and the allowed game/level context. Messages are encrypted in storage and retained for 90 days. Do not include passwords, payment information or other sensitive material. The games do not require a feedback message or a support account.</p></section>
 <section aria-labelledby="privacy-3"><h2 id="privacy-3">Security and service operation</h2><p>Hosting and contracted service providers process network requests to deliver and protect the service. Generic event/feedback rate limiting keeps an hourly keyed representation of IP, project and route, expiring after one hour with periodic cleanup; detailed game counters use a separate short-lived in-memory rate limit. Redacted operational diagnostics use fixed error categories rather than raw messages, stacks or form contents and are retained for 14 days. Monitoring has its own retention settings. Existing encrypted backups follow a 14-day policy, so deleted records can remain in backups until those copies expire. Connections use HTTPS.</p></section>
 <section aria-labelledby="privacy-4"><h2 id="privacy-4">Privacy choices and contact</h2><p>Do Not Track and Global Privacy Control disable the optional game and visit measurement adapters when your browser supplies these signals. Availability depends on your browser; this does not stop the network requests needed to load the site. No advertising SDK or advertising-ID permission is added by the Android app.</p></section>
-<p><small>Last updated 17 December 2026</small></p></main>
+<p><small>Last updated 29 December 2026</small></p></main>
 <footer><a href="/">Back to the games</a></footer>
 </div>
 </body>
