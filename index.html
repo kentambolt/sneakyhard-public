@@ -3954,6 +3954,8 @@ body:has(#game.seat:not([hidden])){background:#fff}
 .bord-button:focus,.bord-spot:focus,.bord-piece:focus{outline:none}
 .bord.won .bord-button:has(>.bord-pad){visibility:hidden}
 .bord.won .bord-piece,.bord.won .bord-spot{cursor:default}
+.bord-view{fill:transparent;cursor:grab}
+.bord-sunk{font-weight:700;font-family:'Plus Jakarta Sans',sans-serif;fill:#8da584}
 .bord-pad{fill:#fbfcf6;stroke:#b7cbb1;stroke-width:.7}
 .bord-button:hover .bord-pad{fill:#eef4e8}
 .bord-button:active .bord-pad{fill:#dfe9d8}
@@ -3965,6 +3967,7 @@ body:has(#game.seat:not([hidden])){background:#fff}
 .bord-shelf.chosen{fill:#dfe9d8;stroke:#8da584;stroke-width:.6}
 .bord-word{font:600 6.4px Outfit,'Plus Jakarta Sans',sans-serif;fill:#1d5a48}
 .bord-number{font:700 3.8px 'Plus Jakarta Sans',sans-serif}
+.bord-spot:focus-visible>.bord-view{filter:none;stroke:#cf7a21;stroke-width:.8;stroke-dasharray:2 1.6}
 /*SPAEND*/
 #game.spaend{height:calc(100dvh - 44px);min-height:0;display:flex;flex-direction:column;gap:8px}
 #game.spaend>.play{display:flex;flex:1;min-height:0;flex-direction:column;gap:8px}
@@ -6845,7 +6848,7 @@ const Bord=(()=>{
         ui.release=()=>{for(const id of pointers.keys())if(root.hasPointerCapture?.(id))root.releasePointerCapture(id);pointers.clear();root.classList.remove('dragging');};
         root.addEventListener('pointerdown',e=>{
           e.stopPropagation();
-          if(won()||e.button||e.target.closest?.('.bord-button'))return;
+          if(won()&&!ui.after||e.button||e.target.closest?.('.bord-button'))return;
           const p=point(e);
           if(pointers.size){if(ui.second&&pointers.size===1){pointers.set(e.pointerId,{second:true});root.setPointerCapture(e.pointerId);ui.second(p);}return;}
           if(!ui.down||ui.down(p,e)===false)return;
@@ -6858,6 +6861,8 @@ const Bord=(()=>{
           const d=pointers.get(e.pointerId);
           if(!d)return;
           e.stopPropagation();
+          // The button came up where the page could not see it.
+          if(e.pointerType==='mouse'&&!e.buttons){model.cancel();return;}
           // A twist counts as a move, also when the first finger holds still.
           if(d.second){for(const first of pointers.values())first.moved=true;ui.secondMove?.(point(e));return;}
           if(!d.moved&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<4)return;
@@ -6876,10 +6881,15 @@ const Bord=(()=>{
         });
         const stop=e=>{if(pointers.has(e.pointerId)&&!pointers.get(e.pointerId).second)model.cancel();else pointers.delete(e.pointerId);};
         root.addEventListener('pointercancel',stop);
-        root.addEventListener('lostpointercapture',e=>{if(pointers.has(e.pointerId))stop(e);});
+        // Chrome can let go of a mouse that is still down when the picture under it is drawn again. Take hold of it once more.
+        root.addEventListener('lostpointercapture',e=>{
+          if(!pointers.has(e.pointerId))return;
+          if(e.pointerType==='mouse')try{root.setPointerCapture(e.pointerId);return;}catch{}
+          stop(e);
+        });
         const keys=e=>{
           if(e.key==='Escape'){model.cancel();return;}
-          if(e.ctrlKey||e.metaKey||e.altKey||won()||/^(INPUT|SELECT|TEXTAREA)$/.test(e.target?.tagName||'')||e.target?.closest?.('dialog'))return;
+          if(e.ctrlKey||e.metaKey||e.altKey||won()&&!ui.after||/^(INPUT|SELECT|TEXTAREA)$/.test(e.target?.tagName||'')||e.target?.closest?.('dialog'))return;
           if(ui.key?.(e)){e.preventDefault();e.stopImmediatePropagation();}
         };
         const blur=()=>model.cancel();
@@ -7645,7 +7655,7 @@ const Bord=(()=>{
   Bord.lengths={joins,settle};
 })();
 
-// Three games about fitting: False Bottom, Five Boxes and Deep Press.
+// Two games about fitting: False Bottom and Deep Press.
 (()=>{
   const {C}=Bord;
   const key=(x,y)=>x+','+y;
@@ -7767,158 +7777,6 @@ const Bord=(()=>{
       };
     }};
   Bord.dobbeltbund={flat,turned};
-
-  /* Five Boxes. Four blocks of cubes, two layers deep. Position o is one of the 24 ways a block can be turned. */
-  const mul=(a,b)=>[0,1,2].map(i=>[0,1,2].map(j=>a[i][0]*b[0][j]+a[i][1]*b[1][j]+a[i][2]*b[2][j]));
-  const SPIN=[[0,-1,0],[1,0,0],[0,0,1]],ROLL=[[0,0,1],[0,1,0],[-1,0,0]],TIP=[[1,0,0],[0,0,-1],[0,1,0]],TURNS=[[[1,0,0],[0,1,0],[0,0,1]]];
-  for(let i=0;i<TURNS.length;i++)for(const m of [SPIN,ROLL,TIP]){const n=mul(m,TURNS[i]);if(!TURNS.some(t=>String(t)===String(n)))TURNS.push(n);}
-  function solid(block,o){
-    const c=block.map(p=>TURNS[o].map(r=>r[0]*p[0]+r[1]*p[1]+r[2]*p[2])),m=[0,1,2].map(i=>Math.min(...c.map(p=>p[i])));
-    return c.map(p=>p.map((v,i)=>v-m[i])).sort((a,b)=>a[2]-b[2]||a[1]-b[1]||a[0]-b[0]);
-  }
-  const tall=c=>Math.max(...c.map(p=>p[2]))+1;
-  // Turn a block. A turn that would leave it standing higher than the box goes on to the other side.
-  function next(block,o,m){let n=o;for(let i=0;i<4;i++){n=TURNS.findIndex(t=>String(t)===String(mul(m,TURNS[n])));if(tall(solid(block,n))<3)return n;}return o;}
-  const cubes=(l,b,i)=>b.x===undefined?[]:solid(l.blocks[i],b.o).map(([x,y,z])=>[x+b.x,y+b.y,z]);
-  // The block goes straight down, so nothing may lie in its cells or above them.
-  function enters(l,list,i){
-    const b=list[i];if(!Number.isInteger(b.x)||!Number.isInteger(b.y))return false;
-    const mine=cubes(l,b,i);
-    if(tall(mine)>2||!mine.every(([x,y])=>l.room[y]?.[x]==='#'))return false;
-    return list.every((o,j)=>j===i||cubes(l,o,j).every(([x,y,z])=>!mine.some(m=>m[0]===x&&m[1]===y&&z>=m[2])));
-  }
-  const apart=(l,list)=>{const seen=new Set();return list.every((b,i)=>cubes(l,b,i).every(c=>!seen.has(String(c))&&seen.add(String(c))));};
-  // The print has one orange block and three green ones. Light edges keep the green ones apart.
-  const GREEN=['#1d5a48','#0f3d30','#7fae98'],TONE=[['#ffaf53','#cf7a21','#ffe0b3'],GREEN,GREEN,GREEN];
-  Bord.games.dobbeltform={id:'dobbeltform',view:[-9,-9,114,182],
-    label:'Fit all four blocks in the box so the top is flat.',labelDa:'Læg alle fire klodser i kassen, så toppen bliver helt flad.',
-    hint:'Look at the block from below as well. The hollow side has to be filled first.',
-    start:l=>({b:l.blocks.map(()=>({o:0}))}),
-    ok:(l,s)=>Array.isArray(s.b)&&s.b.length===4&&s.b.every((b,i)=>Number.isInteger(b.o)&&b.o>=0&&b.o<24&&tall(solid(l.blocks[i],b.o))<3&&(b.x===undefined||cubes(l,b,i).every(([x,y])=>l.room[y]?.[x]==='#')))&&apart(l,s.b),
-    won:(l,s)=>s.b.every(b=>b.x!==undefined),
-    draw(ui){
-      const l=ui.level,{add}=ui,size=96,cell=Math.min(17,80/Math.max(l.w,l.h)),up=cell*.42,ox=(size-l.w*cell)/2,oy=(size-l.h*cell)/2+up*.7;
-      Bord.frame(ui,size,{floor:C.sage});
-      // The well: walls first, then the floor two layers down.
-      const well=add(ui.root,'g'),each=fn=>l.room.forEach((row,y)=>[...row].forEach((c,x)=>c==='#'&&fn(x,y)));
-      each((x,y)=>add(well,'rect',{x:ox+x*cell-1.1,y:oy+y*cell-2*up-1.1,width:cell+2.2,height:cell+2*up+2.2,rx:1.2,fill:C.sageDark}));
-      each((x,y)=>{if(l.room[y-1]?.[x]!=='#')add(well,'rect',{x:ox+x*cell,y:oy+y*cell-2*up,width:cell,height:2*up,fill:'#7f9676'});});
-      each((x,y)=>{add(well,'rect',{x:ox+x*cell,y:oy+y*cell,width:cell+.05,height:cell+.05,fill:'#d3e0c9'});if((x+y)%2)add(well,'rect',{x:ox+x*cell,y:oy+y*cell,width:cell,height:cell,fill:'#163816',opacity:.045});});
-      const layer=add(ui.root,'g'),table=add(ui.root,'g',{class:'bord-table'}),tools=add(ui.root,'g'),lifted=add(ui.root,'g',{'pointer-events':'none'});
-      const home=i=>[12+(i%4)*24,126];
-      let chosen=0,held=null;
-      function draw(parent,list){
-        // Back to front and from the bottom up, so nearer cubes hide the ones behind.
-        const all=list.flatMap(({c,i})=>c.map(p=>[...p,i])),at=new Map(all.map(p=>[p.slice(0,3).join(),p[3]]));
-        all.sort((a,b)=>a[2]-b[2]||a[1]-b[1]||a[0]-b[0]);
-        for(const [x,y,z,i] of all){
-          const X=x*cell,Y=y*cell-(z+1)*up,[top,front,edge]=TONE[i],g=add(parent,'g',{'data-block':i});
-          if(!at.has([x,y+1,z].join()))add(g,'rect',{x:X,y:Y+cell-.1,width:cell+.05,height:up+.1,fill:front});
-          const above=at.has([x,y,z+1].join());
-          if(!above)add(g,'rect',{x:X,y:Y,width:cell+.05,height:cell+.05,fill:top});
-          const line=[];
-          if(!above){
-            if(at.get([x,y-1,z].join())!==i)line.push(`M${X} ${Y}h${cell}`);
-            if(at.get([x,y+1,z].join())!==i)line.push(`M${X} ${Y+cell}h${cell}`);
-            if(at.get([x-1,y,z].join())!==i)line.push(`M${X} ${Y}v${cell}`);
-            if(at.get([x+1,y,z].join())!==i)line.push(`M${X+cell} ${Y}v${cell}`);
-          }
-          if(!at.has([x,y+1,z].join())){
-            if(at.get([x,y,z-1].join())!==i)line.push(`M${X} ${Y+cell+up}h${cell}`);
-            if(at.get([x-1,y,z].join())!==i)line.push(`M${X} ${Y+cell}v${up}`);
-            if(at.get([x+1,y,z].join())!==i)line.push(`M${X+cell} ${Y+cell}v${up}`);
-          }
-          if(line.length)add(g,'path',{d:line.join(''),stroke:edge,'stroke-width':.7,'stroke-linecap':'round',fill:'none'});
-        }
-      }
-      const extent=c=>[Math.max(...c.map(p=>p[0]))+1,Math.max(...c.map(p=>p[1]))+1];
-      const put=(b,i)=>{const list=Bord.copy(ui.state().b);list[i]=b;return list;};
-      const covered=i=>{const list=ui.state().b,mine=cubes(l,list[i],i);return list.findIndex((o,j)=>j!==i&&cubes(l,o,j).some(([x,y,z])=>mine.some(m=>m[0]===x&&m[1]===y&&z>m[2])));};
-      function turn(m){
-        const b=ui.state().b[chosen];
-        // A block in the box comes up before it is turned.
-        if(b.x!==undefined&&covered(chosen)>=0)return;
-        ui.act({b:put({o:next(l.blocks[chosen],b.o,m)},chosen)});
-      }
-      const turnButtons=[['M-4 2.4A4.6 4.6 0 1 1 4 2.4M4.6 -1.6 4.1 2.7 .1 1.6',ui.t('Drej klodsen','Turn the block'),SPIN],['M-5 2.5C-4 -4 3 -4 4.5 1.5M5.6 -2.2 4.6 2.2 .6 .4',ui.t('Vælt klodsen til højre','Roll the block to the right'),ROLL],['M2.5 5C-4 4 -4 -3 1.5 -4.5M-2.2 -5.6 2.2 -4.6 .4 -.6',ui.t('Vælt klodsen bagud','Roll the block backwards'),TIP]].map(([d,label,m],k)=>{
-        const g=ui.button(tools,label,()=>turn(m)),x=22+k*26;
-        add(g,'rect',{x:x-11.5,y:152,width:23,height:17,rx:8.5,class:'bord-pad'});
-        add(g,'path',{d,fill:'none',stroke:C.forest,'stroke-width':1.6,'stroke-linecap':'round','stroke-linejoin':'round',transform:`translate(${x} 160.5)`});
-        return g;
-      });
-      const nodes=[],small=.5;
-      const placeAt=(i,o,at)=>{
-        const c=solid(l.blocks[i],o),[w,h]=extent(c),x=Math.round((at[0]-ox)/cell-w/2),y=Math.round((at[1]+up-oy)/cell-h/2);
-        const near=at[0]>ox-cell&&at[1]>oy-2*up-cell&&at[0]<ox+(l.w+1)*cell&&at[1]<oy+(l.h+1)*cell;
-        return {b:{o,x,y},near};
-      };
-      return {
-        paint(s){
-          const focus=nodes.indexOf(document.activeElement);
-          // The buttons turn a block on the table, so one of those is always the chosen one.
-          if(!held&&s.b[chosen].x!==undefined)chosen=Math.max(0,s.b.findIndex(b=>b.x===undefined));
-          layer.textContent='';table.textContent='';lifted.textContent='';
-          const inside=s.b.flatMap((b,i)=>b.x===undefined||held?.i===i&&held.at?[]:[{c:cubes(l,b,i),i}]);
-          draw(add(layer,'g',{transform:`translate(${ox} ${oy})`}),inside);
-          l.blocks.forEach((block,i)=>{
-            const b=s.b[i],[x,y]=home(i),g=ui.button(table,ui.t('Klods ','Block ')+(i+1),()=>{chosen=i;ui.paint();},true);
-            add(g,'rect',{x:x-11.5,y:y-19,width:23,height:40,rx:3,class:'bord-shelf'+(chosen===i&&!ui.won()?' chosen':'')});
-            g.setAttribute('aria-pressed',chosen===i);
-            nodes[i]=g;
-            if(b.x!==undefined||held?.i===i&&held.at)return;
-            const c=solid(block,b.o),[w,h]=extent(c),k=Math.min(small,20/(w*cell),32/(h*cell+2*up));
-            draw(add(g,'g',{transform:`translate(${x-w*cell*k/2} ${y-(h*cell-2*up)*k/2}) scale(${k})`}),[{c,i}]);
-          });
-          if(focus>=0)nodes[focus]?.focus?.({preventScroll:true});
-          if(held?.at){
-            const c=solid(l.blocks[held.i],held.o),[w,h]=extent(c),t=placeAt(held.i,held.o,held.at),fine=t.near&&enters(l,put(t.b,held.i),held.i);
-            if(fine)for(const [x,y] of cubes(l,t.b,held.i))add(lifted,'rect',{x:ox+x*cell+.6,y:oy+y*cell-2*up+.6,width:cell-1.2,height:cell-1.2,rx:1,fill:'none',stroke:C.orangeDark,'stroke-width':.9,opacity:.7});
-            draw(add(lifted,'g',{transform:`translate(${held.at[0]-w*cell/2} ${held.at[1]-h*cell/2-up})`,filter:'url(#bord-lift)',opacity:.94}),[{c,i:held.i}]);
-          }
-        },
-        down(p,e){
-          const s=ui.state().b,t=e.target.closest?.('[data-block]');
-          let i=t&&layer.contains(t)?+t.dataset.block:-1;
-          if(i<0){i=l.blocks.findIndex((_,k)=>Math.abs(p[0]-home(k)[0])<12&&Math.abs(p[1]-home(k)[1]-1)<21);if(i<0)return false;chosen=i;if(s[i].x!==undefined){ui.paint();return true;}}
-          chosen=i;held={i,o:s[i].o,at:null,stuck:s[i].x!==undefined&&covered(i)>=0};return true;
-        },
-        move(p){
-          if(!held)return;
-          if(held.stuck){const top=covered(held.i);held=null;layer.querySelectorAll(`[data-block="${top}"]`).forEach(g=>g.animate?.([{transform:'translateY(0)'},{transform:'translateY(-1.5px)'},{transform:'translateY(0)'}],{duration:220}));return;}
-          held.at=[p[0],p[1]-10];ui.paint();
-        },
-        second(){if(held){held.o=next(l.blocks[held.i],held.o,SPIN);ui.paint();}},
-        up(){
-          const h=held;held=null;if(!h?.at)return;
-          const t=placeAt(h.i,h.o,h.at),list=put(t.b,h.i);
-          // When a block is in place, the next one on the table is ready to be turned.
-          if(t.near&&enters(l,list,h.i)){const rest=list.findIndex(b=>b.x===undefined);if(rest>=0)chosen=rest;ui.act({b:list});}
-          else ui.act({b:put({o:h.o},h.i)});
-        },
-        cancel(){held=null;},
-        tap(p){
-          const s=ui.state().b,i=l.blocks.findIndex((_,k)=>Math.abs(p[0]-home(k)[0])<12&&Math.abs(p[1]-home(k)[1]-1)<21);
-          if(i>=0){chosen=i;return;}
-          if(s[chosen].x!==undefined&&covered(chosen)<0)ui.act({b:put({o:s[chosen].o},chosen)});
-        },
-        key(e){
-          const k=e.key.toLowerCase(),i=nodes.indexOf(document.activeElement);
-          if(held){if(k==='r'){held.o=next(l.blocks[held.i],held.o,SPIN);ui.paint();return true;}return false;}
-          if(k==='r'||k==='t'||k==='y'){turn({r:SPIN,t:ROLL,y:TIP}[k]);return true;}
-          if(i<0)return false;
-          chosen=i;const b=ui.state().b[i],d={arrowup:[0,-1],arrowright:[1,0],arrowdown:[0,1],arrowleft:[-1,0]}[k];
-          if(k==='delete'||k==='backspace'){if(b.x!==undefined&&covered(i)<0)ui.act({b:put({o:b.o},i)});return true;}
-          if(!d||b.x!==undefined&&covered(i)>=0)return false;
-          const spots=[];
-          for(let y=0;y<l.h;y++)for(let x=-1;x<l.w;x++)if(enters(l,put({o:b.o,x,y},i),i))spots.push([x,y]);
-          const order=([x,y])=>d[0]?y*9+x:x*9+y,sign=d[0]+d[1],here=b.x===undefined?(sign>0?-99:999):order([b.x,b.y]);
-          const to=spots.filter(p=>(order(p)-here)*sign>0).sort((a,c)=>(order(a)-order(c))*sign)[0];
-          if(to)ui.act({b:put({o:b.o,x:to[0],y:to[1]},i)});
-          return true;
-        }
-      };
-    }};
-  Bord.dobbeltform={solid,enters,turns:TURNS,next};
 
   /* Deep Press. The tower is cut open and laid out flat: sideways is a turn of the disc, and both ends meet.
      Discs are listed from the bottom. over = turned over, so the pins point down. Heights are in discs. */
@@ -8046,6 +7904,316 @@ const Bord=(()=>{
       };
     }};
   Bord.dybtryk={heights,smooth};
+})();
+
+// Five Boxes: the loose box from the printed set, seen from any side.
+(()=>{
+  const {C}=Bord;
+
+  /* Five Boxes. Four blocks of cubes, two layers deep. Position o is one of the 24 ways a block can be turned. */
+  const mul=(a,b)=>[0,1,2].map(i=>[0,1,2].map(j=>a[i][0]*b[0][j]+a[i][1]*b[1][j]+a[i][2]*b[2][j]));
+  const SPIN=[[0,-1,0],[1,0,0],[0,0,1]],ROLL=[[0,0,1],[0,1,0],[-1,0,0]],TIP=[[1,0,0],[0,0,-1],[0,1,0]],TURNS=[[[1,0,0],[0,1,0],[0,0,1]]];
+  for(let i=0;i<TURNS.length;i++)for(const m of [SPIN,ROLL,TIP]){const n=mul(m,TURNS[i]);if(!TURNS.some(t=>String(t)===String(n)))TURNS.push(n);}
+  function solid(block,o){
+    const c=block.map(p=>TURNS[o].map(r=>r[0]*p[0]+r[1]*p[1]+r[2]*p[2])),m=[0,1,2].map(i=>Math.min(...c.map(p=>p[i])));
+    return c.map(p=>p.map((v,i)=>v-m[i])).sort((a,b)=>a[2]-b[2]||a[1]-b[1]||a[0]-b[0]);
+  }
+  const tall=c=>Math.max(...c.map(p=>p[2]))+1;
+  // Turn a block. A turn that would leave it standing higher than the box goes on to the other side.
+  function next(block,o,m){let n=o;for(let i=0;i<4;i++){n=TURNS.findIndex(t=>String(t)===String(mul(m,TURNS[n])));if(tall(solid(block,n))<3)return n;}return o;}
+  const cubes=(l,b,i)=>b.x===undefined?[]:solid(l.blocks[i],b.o).map(([x,y,z])=>[x+b.x,y+b.y,z]);
+  // The block goes straight down, so nothing may lie in its cells or above them.
+  function enters(l,list,i){
+    const b=list[i];if(!Number.isInteger(b.x)||!Number.isInteger(b.y))return false;
+    const mine=cubes(l,b,i);
+    if(tall(mine)>2||!mine.every(([x,y])=>l.room[y]?.[x]==='#'))return false;
+    return list.every((o,j)=>j===i||cubes(l,o,j).every(([x,y,z])=>!mine.some(m=>m[0]===x&&m[1]===y&&z>=m[2])));
+  }
+  const apart=(l,list)=>{const seen=new Set();return list.every((b,i)=>cubes(l,b,i).every(c=>!seen.has(String(c))&&seen.add(String(c))));};
+
+  /* The picture. One unit is one cube: x to the right, y towards the player and z up.
+     turn is degrees around the upright axis. tilt is how far one looks down: 90 from above, 0 from the side, -90 from below.
+     The rows of a camera are right, down and towards the player on the screen. */
+  function camera(turn,tilt){
+    const a=turn*Math.PI/180,e=tilt*Math.PI/180,c=Math.cos(a),s=Math.sin(a),k=Math.cos(e),n=Math.sin(e);
+    return [[c,-s,0],[s*n,c*n,-k],[s*k,c*k,n]];
+  }
+  const dot=(r,p)=>r[0]*p[0]+r[1]*p[1]+r[2]*p[2];
+  // Part of a quarter turn: m is the whole quarter, t runs from 0 to 1.
+  function part(m,t){
+    const K=[0,1,2].map(i=>[0,1,2].map(j=>(m[i][j]-m[j][i])/2)),K2=mul(K,K),s=Math.sin(t*Math.PI/2),c=1-Math.cos(t*Math.PI/2);
+    return [0,1,2].map(i=>[0,1,2].map(j=>(i===j?1:0)+s*K[i][j]+c*K2[i][j]));
+  }
+  const NORMALS=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
+  // Light from the upper left, like the pictures of the prints. It stays put while the box turns.
+  function shade([dark,light],M,n){
+    const v=M.map(r=>dot(r,n)),t=Math.max(0,Math.min(1,(-.3*v[0]-.72*v[1]+.62*v[2]+.25)/1.05)),hex=(c,i)=>parseInt(c.slice(i,i+2),16);
+    return '#'+[1,3,5].map(i=>Math.round(hex(dark,i)+(hex(light,i)-hex(dark,i))*t).toString(16).padStart(2,'0')).join('');
+  }
+  // The print has one orange block and three green ones. Light edges keep the green ones apart.
+  const GREEN=['#0b3327','#24664f','#8fbba6'],TONE=[['#c26f1a','#ffb45c','#ffe3ba'],GREEN,GREEN,GREEN],WALL=['#7f9676','#d3dfc8'];
+
+  // The walls of a box as a few long pieces around the room, .15 of a cube thick as in the print.
+  function walls(room){
+    const h=room.length,w=room[0].length,T=.15,open=(x,y)=>room[y]?.[x]==='#',at=n=>Math.floor(n/3)+[0,T,1-T][(n%3+3)%3],left=new Set(),out=[];
+    for(let y=-1;y<=h;y++)for(let x=-1;x<=w;x++)if(!open(x,y))for(let j=0;j<3;j++)for(let i=0;i<3;i++)
+      if(open(x+i-1,y)&&i!==1||open(x,y+j-1)&&j!==1||i!==1&&j!==1&&open(x+i-1,y+j-1))left.add((3*x+i)+','+(3*y+j));
+    const all=new Set(left);
+    for(const text of [...left]){
+      if(!left.has(text))continue;
+      const [a,b]=text.split(',').map(Number);let c=a+1,d=b+1;
+      while(left.has(c+','+b))c++;
+      const row=y=>Array.from({length:c-a},(_,i)=>(a+i)+','+y);
+      while(row(d).every(q=>left.has(q)))d++;
+      for(let y=b;y<d;y++)row(y).forEach(q=>left.delete(q));
+      // A side that lies against another piece all the way is never seen.
+      const along=([x,y])=>x?Array.from({length:d-b},(_,i)=>[x>0?c:a-1,b+i]):Array.from({length:c-a},(_,i)=>[a+i,y>0?d:b-1]);
+      const box=[at(a),at(b),at(c),at(d)];
+      box.sides=NORMALS.filter(n=>n[2]||!along(n).every(q=>all.has(String(q))));
+      // The outside goes down past the floor to the table.
+      box.outside=box.sides.filter(n=>!n[2]&&!along(n).some(([x,y])=>open(Math.floor(x/3),Math.floor(y/3))));
+      out.push(box);
+    }
+    return out;
+  }
+  // Footprints [x0,y0,x1,y1] in the order they must be painted, the farthest first.
+  function order(list,[vx,vy]){
+    const hides=(a,b)=>{
+      let from=1e-9,to=1e9;
+      for(const [v,low,high] of [[vx,b[0]-a[2],b[2]-a[0]],[vy,b[1]-a[3],b[3]-a[1]]]){
+        if(Math.abs(v)<1e-9){if(low>-1e-9||high<1e-9)return false;continue;}
+        const p=low/v,q=high/v;from=Math.max(from,Math.min(p,q));to=Math.min(to,Math.max(p,q));
+      }
+      return to-from>1e-6;
+    };
+    const done=new Set(),out=[];
+    const visit=b=>{if(done.has(b))return;done.add(b);for(const a of list)if(a!==b&&!done.has(a)&&hides(a,b))visit(a);out.push(b);};
+    list.forEach(visit);
+    return out;
+  }
+
+  const FRONT={turn:-20,tilt:62},MIDDLE=[48,47];
+  // Millimetres on the board for one cube, so the whole box has room however it is turned.
+  const scale=l=>Math.min(17,104/Math.hypot(l.w+.3,l.h+.3));
+  Bord.games.dobbeltform={id:'dobbeltform',view:[-9,-9,114,182],
+    label:'Fit all four blocks in the box so the top is flat.',labelDa:'Læg alle fire klodser i kassen, så toppen bliver helt flad.',
+    hint:'Look at the block from below as well. The hollow side has to be filled first.',
+    start:l=>({b:l.blocks.map(()=>({o:0}))}),
+    ok:(l,s)=>Array.isArray(s.b)&&s.b.length===4&&s.b.every((b,i)=>Number.isInteger(b.o)&&b.o>=0&&b.o<24&&tall(solid(l.blocks[i],b.o))<3&&(b.x===undefined||cubes(l,b,i).every(([x,y])=>l.room[y]?.[x]==='#')))&&apart(l,s.b),
+    won:(l,s)=>s.b.every(b=>b.x!==undefined),
+    draw(ui){
+      const l=ui.level,{add}=ui,look={...FRONT},middle=[l.w/2,l.h/2,1],at=MIDDLE,K=scale(l);
+      const shell=walls(l.room),cells=l.room.flatMap((row,y)=>[...row].flatMap((c,x)=>c==='#'?[[x,y,x+1,y+1]]:[])),ground=[...shell,...cells];
+      const home=i=>[6.75+i*27.5,127],number=/\d+$/.exec(l.id)?.[0],spot=[[1.5,4.5],[4.5,1.9],[1,5],[1.45,1.4],[.85,1.5]][number-1];
+      // The space around the box is the handle for turning it.
+      const handle=ui.button(ui.root,ui.t('Drej kassen med piletasterne','Turn the box with the arrow keys'),()=>swing(FRONT),true);
+      add(handle,'rect',{x:-8,y:-8,width:112,height:112,rx:6,class:'bord-view'});
+      const layer=add(ui.root,'g'),table=add(ui.root,'g',{class:'bord-table'}),tools=add(ui.root,'g'),lifted=add(ui.root,'g',{'pointer-events':'none'});
+      let chosen=0,held=null,hit=null,rolling=null,fall=null,frame=0;
+
+      /* Short movements. Only one runs at a time, and any new action ends it at once. */
+      function settle(){if(frame)cancelAnimationFrame(frame);frame=0;rolling=fall=null;}
+      function tween(ms,step,end){
+        if(ui.reduced()){step(1);end?.();ui.paint();return;}
+        const t0=performance.now();
+        const next=now=>{const t=Math.min(1,Math.max(0,(now-t0)/ms));step(t);if(t<1)frame=requestAnimationFrame(next);else{frame=0;end?.();}ui.paint();};
+        step(0);frame=requestAnimationFrame(next);
+      }
+      function swing(to){
+        settle();
+        const from={...look};to={turn:to.turn??look.turn,tilt:Math.max(-90,Math.min(90,to.tilt??look.tilt))};
+        // The short way around.
+        to.turn=from.turn+((to.turn-from.turn+180)%360+360)%360-180;
+        tween(220,t=>{const e=t*(2-t);look.turn=from.turn+(to.turn-from.turn)*e;look.tilt=from.tilt+(to.tilt-from.tilt)*e;});
+      }
+      // Quarter turn of the view nearest to the present one: what is right and near on the screen.
+      const quarter=()=>{const a=Math.round(look.turn/90)*Math.PI/2,c=Math.round(Math.cos(a)),s=Math.round(Math.sin(a));return [[c,-s,0],[s,c,0],[0,0,1]];};
+      const flip=m=>m[0].map((_,i)=>m.map(r=>r[i]));
+
+      const spread=(M,k,[X,Y],o)=>p=>{const q=[p[0]-o[0],p[1]-o[1],p[2]-o[2]];return [X+k*dot(M[0],q),Y+k*dot(M[1],q)];};
+      const path=pts=>'M'+pts.map(p=>p.map(v=>v.toFixed(2)).join(' ')).join('L')+'Z';
+      // The corners of one side of a brick, in order around it.
+      const side=([x0,y0,z0,x1,y1,z1],n)=>{
+        const q=n.findIndex(v=>v),[u,v]=[0,1,2].filter(i=>i!==q),low=[x0,y0,z0],high=[x1,y1,z1];
+        return [[0,0],[1,0],[1,1],[0,1]].map(([a,b])=>{const p=[];p[q]=n[q]>0?high[q]:low[q];p[u]=a?high[u]:low[u];p[v]=b?high[v]:low[v];return p;});
+      };
+      function brick(parent,M,to,b,tone,only=NORMALS){
+        for(const n of only)if(dot(M[2],n)>1e-3){const fill=shade(tone,M,n);add(parent,'path',{d:path(side(b,n).map(to)),fill,stroke:fill,'stroke-width':.16,'stroke-linejoin':'round'});}
+      }
+      // One cube of a block. `has` tells which block fills a cell, so hidden sides and inner edges are left out.
+      function cube(parent,M,to,[x,y,z],i,has,dz=0){
+        const g=add(parent,'g',{'data-block':i,class:'bord-piece'}),b=[x,y,z+dz,x+1,y+1,z+1+dz],line=[],[dark,light,edge]=TONE[i];
+        for(const n of NORMALS){
+          if(dot(M[2],n)<1e-3||has(x+n[0],y+n[1],z+n[2])!==undefined)continue;
+          const fill=shade([dark,light],M,n),pts=side(b,n);
+          add(g,'path',{d:path(pts.map(to)),fill,stroke:fill,'stroke-width':.16});
+          pts.forEach((p,k)=>{
+            const q=pts[(k+1)%4],out=[0,1,2].map(j=>n[j]?0:Math.sign((p[j]+q[j])/2-(b[j]+b[j+3])/2)*(Math.abs((p[j]+q[j])/2-(b[j]+b[j+3])/2)>.4?1:0));
+            if(has(x+out[0],y+out[1],z+out[2])!==i)line.push('M'+[p,q].map(r=>to(r).map(v=>v.toFixed(2)).join(' ')).join('L'));
+          });
+        }
+        if(line.length)add(g,'path',{d:line.join(''),stroke:edge,'stroke-width':.6,'stroke-linecap':'round',fill:'none'});
+      }
+      // A block by itself, with the middle of it at a point on the screen.
+      function block(parent,i,o,centre,k){
+        let M=camera(look.turn,look.tilt);
+        if(rolling?.i===i)M=mul(M,part(rolling.m,rolling.t));
+        const c=solid(l.blocks[i],o),size=extent(c),to=spread(M,k,centre,size.map(v=>v/2)),own=new Set(c.map(String)),has=(...p)=>own.has(String(p))?i:undefined;
+        for(const p of c.slice().sort((a,b)=>dot(M[2],a)-dot(M[2],b)))cube(parent,M,to,p,i,has);
+      }
+      function box(parent,inside){
+        const M=camera(look.turn,look.tilt),to=spread(M,K,at,middle),above=look.tilt>0,sorted=order(ground,M[2]);
+        if(above){
+          const g=add(parent,'g',{opacity:.13,transform:'translate(1.1 1.9)'}),d=ground.map(([x0,y0,x1,y1])=>path([[x0,y0,-.2],[x1,y0,-.2],[x1,y1,-.2],[x0,y1,-.2]].map(to))).join('');
+          add(g,'path',{d,fill:'#163816',stroke:'#163816','stroke-width':1.6,'stroke-linejoin':'round'});
+        }
+        const floor=()=>{
+          for(const f of sorted)brick(parent,M,to,[f[0],f[1],-.2,f[2],f[3],0],WALL,f.sides?.filter(n=>n[2]<1));
+          if(!above)return;
+          for(const [x,y] of cells)if((x+y)%2)add(parent,'path',{d:path(side([x,y,0,x+1,y+1,0],[0,0,1]).map(to)),fill:'#163816',opacity:.07});
+          // The number is sunk into the floor of the printed box.
+          if(spot){const [X,Y]=to([spot[0],spot[1],0]),m=[M[0][0],M[1][0],M[0][1],M[1][1]].map(v=>v.toFixed(4));add(parent,'text',{transform:`matrix(${m.join(' ')} ${X.toFixed(2)} ${Y.toFixed(2)})`,'font-size':(K*.95).toFixed(2),'text-anchor':'middle',dy:'.36em',class:'bord-sunk','aria-hidden':true},number);}
+        };
+        if(above)floor();
+        const stacks=new Map(),filled=new Map();
+        for(const {c,i,dz} of inside)for(const [x,y,z] of c){const k=x+','+y;if(!stacks.has(k))stacks.set(k,[]);stacks.get(k).push([z,i,dz]);if(!dz)filled.set(k+','+z,i);}
+        const has=(...p)=>filled.get(p.join()),alone=new Map(inside.filter(b=>b.dz).map(b=>{const own=new Set(b.c.map(String));return [b.i,(...p)=>own.has(String(p))?b.i:undefined];}));
+        for(const f of sorted){
+          if(f.sides){
+            brick(parent,M,to,[f[0],f[1],0,f[2],f[3],1.98],WALL,f.sides.filter(n=>n[2]>-1&&!f.outside.includes(n)));
+            brick(parent,M,to,[f[0],f[1],-.2,f[2],f[3],1.98],WALL,f.outside);
+            continue;
+          }
+          for(const [z,i,dz] of (stacks.get(f[0]+','+f[1])||[]).sort((a,b)=>above?a[0]-b[0]:b[0]-a[0]))cube(parent,M,to,[f[0],f[1],z],i,dz?alone.get(i):has,dz);
+        }
+        if(!above)floor();
+      }
+
+      const extent=c=>[0,1,2].map(j=>Math.max(...c.map(p=>p[j]))+1);
+      const put=(b,i)=>{const list=Bord.copy(ui.state().b);list[i]=b;return list;};
+      const covered=i=>{const list=ui.state().b,mine=cubes(l,list[i],i);return list.findIndex((o,j)=>j!==i&&cubes(l,o,j).some(([x,y,z])=>mine.some(m=>m[0]===x&&m[1]===y&&z>m[2])));};
+      const onTable=p=>ui.state().b.findIndex((b,k)=>b.x===undefined&&Math.abs(p[0]-home(k)[0])<13.5&&Math.abs(p[1]-home(k)[1])<20);
+      function turn(m){
+        const b=ui.state().b[chosen];
+        // A block in the box comes up before it is turned.
+        if(b.x!==undefined&&covered(chosen)>=0)return;
+        settle();
+        // Right and backwards are as the player sees them now.
+        const q=quarter(),way=mul(flip(q),mul(m,q)),o=next(l.blocks[chosen],b.o,way);
+        let n=0;for(let p=b.o;p!==o;n++)p=TURNS.findIndex(t=>String(t)===String(mul(way,TURNS[p])));
+        const i=chosen;
+        if(n)rolling={i,m:way,t:-n};
+        ui.act({b:put({o},i)});
+        if(n)tween(150+50*n,t=>{rolling={i,m:way,t:-n*(1-t*(2-t))};},()=>{rolling=null;});
+      }
+      function lay(list,i){
+        settle();
+        const from=2-Math.min(...cubes(l,list[i],i).map(c=>c[2]));
+        if(!ui.reduced())fall={i,dz:from};
+        ui.act({b:list});
+        if(!ui.reduced())tween(170,t=>{fall={i,dz:from*(1-t*t)};},()=>{fall=null;});
+      }
+      [['M-4 2.4A4.6 4.6 0 1 1 4 2.4M4.6 -1.6 4.1 2.7 .1 1.6',ui.t('Drej klodsen','Turn the block'),SPIN],['M-5 2.5C-4 -4 3 -4 4.5 1.5M5.6 -2.2 4.6 2.2 .6 .4',ui.t('Vælt klodsen til højre','Roll the block to the right'),ROLL],['M2.5 5C-4 4 -4 -3 1.5 -4.5M-2.2 -5.6 2.2 -4.6 .4 -.6',ui.t('Vælt klodsen bagud','Roll the block backwards'),TIP]].forEach(([d,label,m],k)=>{
+        const g=ui.button(tools,label,()=>turn(m)),x=22+k*26;
+        add(g,'rect',{x:x-11.5,y:152,width:23,height:17,rx:8.5,class:'bord-pad'});
+        add(g,'path',{d,fill:'none',stroke:C.forest,'stroke-width':1.6,'stroke-linecap':'round','stroke-linejoin':'round',transform:`translate(${x} 160.5)`});
+      });
+      // The same turn of the box without a drag: a small box with an arrow around it.
+      for(const [sign,x,label] of [[1,-1,ui.t('Drej kassen til venstre','Turn the box to the left')],[-1,97,ui.t('Drej kassen til højre','Turn the box to the right')]]){
+        const g=ui.button(tools,label,()=>swing({turn:look.turn+45*sign}));
+        add(g,'circle',{cx:x,cy:96,r:7.2,class:'bord-pad'});
+        add(g,'path',{d:'M0 -3.4 2.6 -2.1V.9L0 2.2-2.6 .9V-2.1ZM-2.6 -2.1 0 -.8 2.6 -2.1M0 -.8V2.2',fill:'none',stroke:C.forest,'stroke-width':.7,'stroke-linejoin':'round',transform:`translate(${x} 95.4)`});
+        add(g,'path',{d:'M4.4 -.6C5.4 2.2 2 4 -2.6 3.4M-.9 1.9-2.9 3.4-1.2 5',fill:'none',stroke:C.forest,'stroke-width':1,'stroke-linecap':'round','stroke-linejoin':'round',transform:`translate(${x} 95.6) scale(${sign} 1)`});
+      }
+      const nodes=l.blocks.map((_,i)=>{
+        const g=ui.button(table,ui.t('Klods ','Block ')+(i+1),()=>{chosen=i;ui.paint();},true),[x,y]=home(i);
+        const shelf=add(g,'rect',{x:x-13,y:y-20,width:26,height:40,rx:3,class:'bord-shelf'});
+        return {g,shelf,art:add(g,'g')};
+      });
+      // Where the held block would go if it went straight down from just above the rim.
+      const placeAt=(i,o,p)=>{
+        const [w,h,t]=extent(solid(l.blocks[i],o)),M=camera(look.turn,look.tilt),X=(p[0]-at[0])/K,Y=((p[1]-at[1])/K+(1+t/2)*Math.cos(look.tilt*Math.PI/180))/Math.sin(look.tilt*Math.PI/180);
+        const c=M[0][0],s=-M[0][1],x=c*X+s*Y+l.w/2,y=c*Y-s*X+l.h/2;
+        return {b:{o,x:Math.round(x-w/2),y:Math.round(y-h/2)},near:x>-1&&y>-1&&x<l.w+1&&y<l.h+1};
+      };
+      return {
+        // The solved box can still be turned.
+        after:true,
+        paint(s){
+          // The buttons turn a block on the table, so one of those is always the chosen one.
+          if(!held&&s.b[chosen].x!==undefined)chosen=Math.max(0,s.b.findIndex(b=>b.x===undefined));
+          layer.textContent='';lifted.textContent='';
+          box(layer,s.b.flatMap((b,i)=>b.x===undefined||held?.i===i&&held.at?[]:[{c:cubes(l,b,i),i,dz:fall?.i===i?fall.dz:0}]));
+          nodes.forEach(({g,shelf,art},i)=>{
+            const b=s.b[i];
+            shelf.classList.toggle('chosen',chosen===i&&!ui.won());g.setAttribute('aria-pressed',chosen===i);
+            art.textContent='';
+            if(b.x===undefined&&!(held?.i===i&&held.at))block(art,i,b.o,home(i),6.4);
+          });
+          if(held?.at){
+            const t=placeAt(held.i,held.o,held.at);
+            if(t.near&&enters(l,put(t.b,held.i),held.i)){
+              const to=spread(camera(look.turn,look.tilt),K,at,middle);
+              for(const [x,y] of cubes(l,t.b,held.i))add(lifted,'path',{d:path([[x+.05,y+.05,2],[x+.95,y+.05,2],[x+.95,y+.95,2],[x+.05,y+.95,2]].map(to)),fill:C.orangeLight,'fill-opacity':.35,stroke:C.orangeDark,'stroke-width':.8});
+            }
+            block(add(lifted,'g',{filter:'url(#bord-lift)',opacity:.94}),held.i,held.o,held.at,K);
+          }
+        },
+        down(p,e){
+          const s=ui.state().b,t=e.target.closest?.('[data-block]');
+          settle();
+          hit={view:true,from:{...look}};
+          if(ui.won())return true;
+          let i=t&&layer.contains(t)?+t.dataset.block:-1;
+          if(i<0)i=onTable(p);
+          if(i<0)return true;
+          chosen=i;hit={i};held={i,o:s[i].o,at:null,stuck:s[i].x!==undefined&&covered(i)>=0};return true;
+        },
+        move(p,start){
+          if(hit?.view){look.turn=hit.from.turn-(p[0]-start[0])*1.7;look.tilt=Math.max(-90,Math.min(90,hit.from.tilt+(p[1]-start[1])*1.5));ui.paint();return;}
+          if(!held)return;
+          if(held.stuck){const top=covered(held.i);held=null;layer.querySelectorAll(`[data-block="${top}"]`).forEach(g=>g.animate?.([{transform:'translateY(0)'},{transform:'translateY(-1.5px)'},{transform:'translateY(0)'}],{duration:220}));return;}
+          // A block goes in from above, so a view from the side or from below comes up first.
+          if(!held.at&&look.tilt<36)swing({tilt:FRONT.tilt});
+          held.at=[p[0],p[1]-10];ui.paint();
+        },
+        second(){if(held){held.o=next(l.blocks[held.i],held.o,SPIN);ui.paint();}},
+        up(){
+          const h=held;held=null;if(!h?.at)return;
+          if(look.tilt<36){settle();look.tilt=FRONT.tilt;}
+          const t=placeAt(h.i,h.o,h.at),list=put(t.b,h.i);
+          // When a block is in place, the next one on the table is ready to be turned.
+          if(t.near&&enters(l,list,h.i)){const rest=list.findIndex(b=>b.x===undefined);if(rest>=0)chosen=rest;lay(list,h.i);}
+          else ui.act({b:put({o:h.o},h.i)});
+        },
+        cancel(){held=null;settle();},
+        dispose:settle,
+        // A tap on a block in the box takes it out. A tap beside the blocks does nothing.
+        tap(){
+          const i=hit?.i;if(i===undefined)return;
+          const b=ui.state().b[i];chosen=i;
+          if(b.x!==undefined&&covered(i)<0)ui.act({b:put({o:b.o},i)});
+        },
+        key(e){
+          const k=e.key.toLowerCase(),i=nodes.findIndex(n=>n.g===document.activeElement),d={arrowup:[0,-1],arrowright:[1,0],arrowdown:[0,1],arrowleft:[-1,0]}[k];
+          if(d&&!held&&(e.shiftKey||document.activeElement===handle)){swing({turn:look.turn-15*d[0],tilt:look.tilt+15*d[1]});return true;}
+          if(ui.won())return false;
+          if(held){if(k==='r'){held.o=next(l.blocks[held.i],held.o,SPIN);ui.paint();return true;}return false;}
+          if(k==='r'||k==='t'||k==='y'){turn({r:SPIN,t:ROLL,y:TIP}[k]);return true;}
+          if(i<0)return false;
+          chosen=i;const b=ui.state().b[i];
+          if(k==='delete'||k==='backspace'){if(b.x!==undefined&&covered(i)<0)ui.act({b:put({o:b.o},i)});return true;}
+          if(!d||b.x!==undefined&&covered(i)>=0)return false;
+          const spots=[],q=quarter(),way=[0,1].map(j=>q[0][j]*d[0]+q[1][j]*d[1]);
+          for(let y=0;y<l.h;y++)for(let x=-1;x<l.w;x++)if(enters(l,put({o:b.o,x,y},i),i))spots.push([x,y]);
+          const rank=([x,y])=>way[0]?y*9+x:x*9+y,sign=way[0]+way[1],here=b.x===undefined?(sign>0?-99:999):rank([b.x,b.y]);
+          const to=spots.filter(p=>(rank(p)-here)*sign>0).sort((a,c)=>(rank(a)-rank(c))*sign)[0];
+          if(to){if(look.tilt<36)look.tilt=FRONT.tilt;lay(put({o:b.o,x:to[0],y:to[1]},i),i);}
+          return true;
+        }
+      };
+    }};
+  Bord.dobbeltform={solid,enters,turns:TURNS,next,quarters:[SPIN,ROLL,TIP],camera,order,walls,scale,FRONT,MIDDLE};
 })();
 
 // BORD-SOLVER-END
@@ -8944,7 +9112,7 @@ const LEVELS_SWAP = [
 // STORIES-BEGIN
   const HOW_MADE = {"vej":["Hard is measured with a model of a sensible player. That player never makes a move that visibly ruins the board: cutting off a tile, or leaving several dead ends that would all need to be the last tile. With a lookahead of L moves, the player also spots moves that die within L moves, and picks at random among the moves that still look possible. The score adds up how many bits of guessing it takes to solve the board on the first try for every lookahead from 0 to 8, so a trap that only shows itself late counts many times.","Simple: a board is just a grid with some tiles missing, and it must fill its bounding box and hang together. Every possible start tile is tried, and the hardest one with exactly one solution is kept. The search runs separately for each board size, so a small board only has to beat other boards of the same size.","Search: on the 5 × 5 grid the generator checked all 225 possible boards. Larger boards were found by simulated annealing: change a board a little, keep the change if it makes the board harder, and sometimes accept a worse one so the search does not get stuck."],"takt":["Hard uses the same model as One Path: a sensible player who avoids visibly ruinous moves, measured in bits of guessing for lookaheads from 0 to 8, so late traps weigh the most. Every board must have exactly one solution.","Simple, and every element matters: one board, two pieces and one shared control. A chosen board must make that shared control matter. Both pieces must turn at least twice, and each must cover at least a quarter of the tiles, so you cannot simply walk one piece and drag the other along. The search runs per board size, so small boards compete with small boards.","Search: small boards were checked exhaustively and larger ones with simulated annealing: change a board a little, keep the change if it gets harder, and sometimes accept a worse one so the search does not get stuck."],"swap":["A search program keeps inventing small boards: lines, rectangles with holes, overlapping rectangles and other shapes, each with coloured groups and their arrows. It alternates between brand-new random boards and small changes to the best boards so far: swap two cells, change an arrow, recolour a piece, add or remove a hole, or grow or shrink the board.","Hard: every candidate is solved exactly, so its shortest solution is known. Then seven human-like players try it: one avoids future collisions, one finishes as many pieces as possible, one prefers hops, one plays in random order, and so on. They remember where they have been and take back a move when they run out of ideas. The level is only as hard as the best of them finds it. The score also counts how long a player picking random moves would need, how often a move along the solution leads to a position you can never win from, and how much work a computer search needs. Every part is counted on a log scale, so doubling the effort always adds the same amount.","Simple: a penalty is subtracted for everything you have to take in: each piece that must move, each arrow, each different set of directions, each cell, each extra colour, holes, extra empty cells, a two-dimensional board, and targets that are scattered instead of forming neat rectangles. A board that is really several separate puzzles side by side costs a lot. The search keeps leaders for each board size, so small boards keep turning up next to big ones. After the first introduction, the pack is ordered by the same difficulty measure."],"square":["A search program keeps proposing ways to cut a 6 × 6 square into pieces with at most five corners and edges along the grid or at 45°. Some candidates are random cuts, some re-cut two or three neighbouring pieces of the best puzzles found so far, and some follow a fixed pattern: a small rectangle in the middle with four pieces around it like a pinwheel.","Hard means hard for people, not just for computers. Every candidate is solved from scratch by four solvers. Two are systematic computer strategies: one fills the most constrained spot first, the other always fills the first empty cell. Two imitate people: one always places the largest loose piece first, the other starts with the piece that fits most snugly against the frame and the pieces already placed. Both notice gaps that no piece can fill. Each solver runs 31 times in a different order, and the score uses the median effort. The human part of the score takes the better of the two human strategies: if one natural approach works quickly, the puzzle is not hard.","Simple means few pieces with few corners. Every corner costs a little, so of two equally hard puzzles the one with simpler shapes wins. The search keeps the best puzzle for each piece count from 3 to 10, so a small set only competes with sets of the same size."],"lever":["On Easy, the weights are identical. Whichever peg you pick first, you can balance it with the other weight. From Medium onwards, each puzzle has one balanced arrangement when mirror images on a symmetric beam count as one.","The search tries every legal arrangement. Two model players try to find it by swapping weights or by using as few pegs as possible. The faster strategy sets the difficulty estimate. This catches stacks that look complicated but balance in an obvious way."],"safe":["On Easy, two rooks teach how a line of attack works. Each first placement leaves four safe squares for the other rook. Medium has five knights and accepts both solutions. The final three puzzles each have one arrangement up to rotation and reflection.","The search tries placing the longest-reaching pieces first, filling the most constrained squares first and working by square colour. A regular arrangement can be obvious to a player, even if a random search takes a long time. The best strategy sets the estimate."],"pivot":["The search tries small round arrangements of three or four wheels and different starting colours. An exact route search checks the shortest solution and verifies that every wheel is needed.","Two simulated strategies try to settle wheels one at a time or look ahead for the best improvement. Harder levels need more foresight, and may require moving correctly placed balls away before bringing them home. Eight puzzles are selected with increasing measured difficulty."],"clock":["The trick is what happens after you park. On a roomy board you could drive straight back through the gap. These five layouts force the other cars to block your way again.","We checked every reachable parking position at both ends. Even the shortest trip on the last board needs 78 single-car slides. Pushing a queue can move several cars at once.","The printed sets and online levels use the same starting positions. Each return trip starts where you actually parked, so a different solution can change the next challenge."],"border":["The first puzzle teaches one enclosure with one sheep and one wolf. The second asks for two separate pens. Later you have to decide which sheep belong together.","Every puzzle has exactly one solution, and removing any animal changes the task. For the larger boards the search compares players that prefer small pens, large groups or nearby sheep. A puzzle scores lower if one simple approach solves it quickly."],"ferry":["Hard: each level must resist the easiest of 18 approaches, including local progress, short lookahead, two-leg deliveries and an explicitly checked safe-parking plan. The selected five levels rise in that model. These measurements guide selection, not human completion-time predictions.","Simple: the same animal rules and whole cargo groups, two or three banks, with everything moving from left to right. A complete search compared capacities and group sizes, discarded mechanically identical load rules and kept compact representatives.","Every selected solution and exact shortest-route count is checked independently by the browser engine. The public game has no crossing budget; a longer safe solution is valid."],"squarepack":["How much trouble can three identical L shapes cause? We kept the square frame and changed the shape of the pieces to find out.","We chose five puzzles from Erich Friedman’s Packing Center. We checked the turns in the game and also searched for fits with free rotation, as you can do with real pieces."],"gravity":["The boards are small: four to seven squares a side, a few fixed blocks and two to five beads with no special powers. A search tries many floors, blocks, starts and goals, and keeps a layout only when the beads need each other. Every route is then checked again by an independent model of the tilts.","Every level has one shortest sequence of tilts. All positions reachable from its start can still reach the goals, so an exploratory tilt cannot permanently ruin the puzzle. A second check lets imaginary beads pass through one another: those beads cannot solve the task as quickly. The real beads’ ability to block each other is therefore necessary. Layouts are ranked by how long simple strategies take to solve them, such as always heading for the nearest goal, and the levels grow harder in that measure from first to last."],"peg":["Simple means a small set of pegs on a regular board, with the same jump rule everywhere. A search over starting arrangements compares several models of human choices. It measures the chance of finishing when a player favours available jumps, looks ahead or follows local patterns. The score uses the strongest model, so a layout is not rewarded merely for fooling one weak strategy.","The pack chooses increasing difficulty across five board sizes, while penalising unnecessary pegs. The first board has eight pegs and only 75 reachable positions, so a wrong jump soon shows. Each selected start is solved again with the game engine, and its measurements are compared with the search records."],"pyramid":["Simple levels use three bases and four, five or six stones. A search through stack arrangements checks the peg and hole combinations and finds the shortest route to a finished pyramid. Candidates are compared within each stone count, keeping the objects few while making rearrangement necessary.","Each selected level is checked again by exploring the complete position space for its fixed stones and bases. The shipped start needs as many moves as the most distant qualifying start with an empty pyramid base. The three shortest routes take 14, 31 and 45 moves. These are verified route lengths, not a limit on how many moves you may make."],"spaend":["Track Latch began as a physical puzzle. Two pins are fixed to the same bar, so a bend in one groove can stop a move far away in the other.","The five boards use the same tracks and holes as the printed sets. The bar comes in through one hole in the rim and leaves through the other. We checked the paths through the junctions by keeping the distance between the pins constant."],"seksspor":["The Z keeps the same shape on all five boards. The posts move. Opening a gap for one end can block the other.","We searched for tracks that force every post into play. On Master two posts each need at least four moves, even when they can stop midway."],"planks":["Plank Crossing began as a printed board with small bridges. Two of the lengths are almost the same, so your eye cannot tell which of them fits a gap.","The five boards are the same as in the print. For each of them we listed all the ways to lay the bridges and chose boards where many promising starts end without the bridge they need."],"dybtryk":["Deep Press began as loose printed discs. The two orange ones have no holes and can only lie at the ends, so the finished tower is smooth all over.","A program changed finished towers a little at a time and kept a board only when there was a single smooth tower. It also looked at how long a player who thinks one or two discs ahead would have to search, from either end."],"dobbeltform":["Five Boxes began as one printed frame with five boxes and four loose blocks. You use the same blocks every time, so what you learn in one box helps you in the next.","A program tried the blocks in a large number of boxes with twelve squares. It counted how many places look right but leave no room for the last block."],"havne":["Three Ports began as a printed wheel in a low frame. The only free places are in the wheel, and one of its two pockets is too narrow for anything but circles.","A program mapped every position and how far it is from the goal. The five starts run from a short way home to almost the longest there is."],"dobbeltbund":["False Bottom began as a printed tray. The tiles look alike from above, and the pins under them decide where each one can lie.","A program went through the sets of holes and kept boards with a single answer where few tiles have an obvious place. The five boards are the same as in the print."],"maanekrog":["Moon Hook began as a loose printed hook on a board with posts. It is the same plain hook on all five boards, and the gap in it both helps and gets in the way.","A program followed the hook through all positions and turns. We kept boards where the way out goes through many different spaces, and where a wrong turn is not blocked until later."],"trucken":["Loading Bay began as a printed yard with a beam that is almost as long as the room. The wide middle means it cannot simply slide along a post.","A program tried all positions and turns and measured how much the beam has to back up on the way. The five boards are the same as in the print."],"dobbeltloebet":["Twin Tilt began as a printed box with steel balls in separate lanes. Each lane is easy on its own, but the balls cannot be tilted one at a time.","A program carved lanes at random and found the shortest route for all the balls together. We kept boards where it is much longer than the routes for each ball alone."],"lengths":["Every Length began as loose printed pegs and bars. Three bars nearly always make a triangle, so the first ones tell you very little.","A program placed the pegs at random and compared all the ways to share out the bars. On the harder boards many sets of four pegs fit perfectly, but only one figure uses every bar."],"dark":["In the Dark began as a closed printed box with a map on the lid and one steel ball inside. Since the ball can lie anywhere, you have to plan for all the places at once.","A program found the shortest order that always works for a great number of boxes. We kept boxes where no short pattern does the job if you just repeat it."]};
 // STORIES-END
-  const CATALOG_PREVIEWS = {"square":{"level":"square4","file":"assets/thumbnails/square.png","src":"/assets/thumbnails/square.png","hash":"096039591ffe"},"swap":{"level":"swap5","file":"assets/thumbnails/swap.png","src":"/assets/thumbnails/swap.png","hash":"1c01e1088ed7"},"vej":{"level":"4-1","file":"assets/thumbnails/vej.png","src":"/assets/thumbnails/vej.png","hash":"611332e1d58f"},"takt":{"level":"t5-1","file":"assets/thumbnails/takt.png","src":"/assets/thumbnails/takt.png","hash":"4ea0ae5b3b20"},"lever":{"level":"sl-easy1","file":"assets/thumbnails/lever.png","src":"/assets/thumbnails/lever.png","hash":"0bd0274eaf16"},"safe":{"level":"safe-rook-pair","file":"assets/thumbnails/safe.png","src":"/assets/thumbnails/safe.png","hash":"5e2c5767adac"},"pivot":{"level":"p-three-3","file":"assets/thumbnails/pivot.png","src":"/assets/thumbnails/pivot.png","hash":"4bec43264ca9"},"ferry":{"level":"gf-right-1","file":"assets/thumbnails/ferry.png","src":"/assets/thumbnails/ferry.png","hash":"7f62cfbb1296"},"clock":{"level":"twoway-4x4-a5b1b62144","file":"assets/thumbnails/clock.png","src":"/assets/thumbnails/clock.png","hash":"f222908e8fbf"},"squarepack":{"level":"poly-tri-4","file":"assets/thumbnails/squarepack.png","src":"/assets/thumbnails/squarepack.png","hash":"ddda200245e9"},"pyramid":{"level":"pyramid-4","file":"assets/thumbnails/pyramid.png","src":"/assets/thumbnails/pyramid.png","hash":"2ed7d218d81c","da":{"src":"/assets/thumbnails/pyramid-da.png","hash":"78dd4aeb7ecf"}},"peg":{"level":"lone-3x4-8","file":"assets/thumbnails/peg.png","src":"/assets/thumbnails/peg.png","hash":"3936383c5f9f"},"gravity":{"level":"gp6","file":"assets/thumbnails/gravity.png","src":"/assets/thumbnails/gravity.png","hash":"880c6c6fec02"},"border":{"level":"border-r2-0fee61905b","file":"assets/thumbnails/border.png","src":"/assets/thumbnails/border.png","hash":"4cb23d5fa15a"},"spaend":{"level":"spaend-ports-5","file":"assets/thumbnails/spaend.png","src":"/assets/thumbnails/spaend.png","hash":"c1ff3f6c5643"},"seksspor":{"level":"seksspor-5","file":"assets/thumbnails/seksspor.png","src":"/assets/thumbnails/seksspor.png","hash":"d1e6b2c05f05"},"planks":{"level":"plank-crossing-4","file":"assets/thumbnails/planks.png","src":"/assets/thumbnails/planks.png","hash":"f2a4833d8e7c"},"dybtryk":{"level":"dybtryk-tower-4","file":"assets/thumbnails/dybtryk.png","src":"/assets/thumbnails/dybtryk.png","hash":"7624c7e0f8b0"},"dobbeltform":{"level":"dobbeltform-room-3","file":"assets/thumbnails/dobbeltform.png","src":"/assets/thumbnails/dobbeltform.png","hash":"64fa5ccbc2ac"},"havne":{"level":"havne-4","file":"assets/thumbnails/havne.png","src":"/assets/thumbnails/havne.png","hash":"684655f8054f"},"dobbeltbund":{"level":"dobbeltbund-open-4","file":"assets/thumbnails/dobbeltbund.png","src":"/assets/thumbnails/dobbeltbund.png","hash":"0f02948f5143"},"maanekrog":{"level":"maanekrog-doors-3","file":"assets/thumbnails/maanekrog.png","src":"/assets/thumbnails/maanekrog.png","hash":"8c608b044a4f"},"trucken":{"level":"trucken-ports-4","file":"assets/thumbnails/trucken.png","src":"/assets/thumbnails/trucken.png","hash":"f57f7b8572d4"},"dobbeltloebet":{"level":"db-master-four-v3","file":"assets/thumbnails/dobbeltloebet.png","src":"/assets/thumbnails/dobbeltloebet.png","hash":"591154e18201"},"lengths":{"level":"lengths-5-73","file":"assets/thumbnails/lengths.png","src":"/assets/thumbnails/lengths.png","hash":"c2cf25e5bbab"},"dark":{"level":"dark-7x7-27","file":"assets/thumbnails/dark.png","src":"/assets/thumbnails/dark.png","hash":"7b96529ec915"}};
+  const CATALOG_PREVIEWS = {"square":{"level":"square4","file":"assets/thumbnails/square.png","src":"/assets/thumbnails/square.png","hash":"096039591ffe"},"swap":{"level":"swap5","file":"assets/thumbnails/swap.png","src":"/assets/thumbnails/swap.png","hash":"1c01e1088ed7"},"vej":{"level":"4-1","file":"assets/thumbnails/vej.png","src":"/assets/thumbnails/vej.png","hash":"611332e1d58f"},"takt":{"level":"t5-1","file":"assets/thumbnails/takt.png","src":"/assets/thumbnails/takt.png","hash":"4ea0ae5b3b20"},"lever":{"level":"sl-easy1","file":"assets/thumbnails/lever.png","src":"/assets/thumbnails/lever.png","hash":"0bd0274eaf16"},"safe":{"level":"safe-rook-pair","file":"assets/thumbnails/safe.png","src":"/assets/thumbnails/safe.png","hash":"5e2c5767adac"},"pivot":{"level":"p-three-3","file":"assets/thumbnails/pivot.png","src":"/assets/thumbnails/pivot.png","hash":"4bec43264ca9"},"ferry":{"level":"gf-right-1","file":"assets/thumbnails/ferry.png","src":"/assets/thumbnails/ferry.png","hash":"7f62cfbb1296"},"clock":{"level":"twoway-4x4-a5b1b62144","file":"assets/thumbnails/clock.png","src":"/assets/thumbnails/clock.png","hash":"f222908e8fbf"},"squarepack":{"level":"poly-tri-4","file":"assets/thumbnails/squarepack.png","src":"/assets/thumbnails/squarepack.png","hash":"ddda200245e9"},"pyramid":{"level":"pyramid-4","file":"assets/thumbnails/pyramid.png","src":"/assets/thumbnails/pyramid.png","hash":"2ed7d218d81c","da":{"src":"/assets/thumbnails/pyramid-da.png","hash":"78dd4aeb7ecf"}},"peg":{"level":"lone-3x4-8","file":"assets/thumbnails/peg.png","src":"/assets/thumbnails/peg.png","hash":"3936383c5f9f"},"gravity":{"level":"gp6","file":"assets/thumbnails/gravity.png","src":"/assets/thumbnails/gravity.png","hash":"880c6c6fec02"},"border":{"level":"border-r2-0fee61905b","file":"assets/thumbnails/border.png","src":"/assets/thumbnails/border.png","hash":"4cb23d5fa15a"},"spaend":{"level":"spaend-ports-5","file":"assets/thumbnails/spaend.png","src":"/assets/thumbnails/spaend.png","hash":"c1ff3f6c5643"},"seksspor":{"level":"seksspor-5","file":"assets/thumbnails/seksspor.png","src":"/assets/thumbnails/seksspor.png","hash":"d1e6b2c05f05"},"planks":{"level":"plank-crossing-4","file":"assets/thumbnails/planks.png","src":"/assets/thumbnails/planks.png","hash":"f2a4833d8e7c"},"dybtryk":{"level":"dybtryk-tower-4","file":"assets/thumbnails/dybtryk.png","src":"/assets/thumbnails/dybtryk.png","hash":"7624c7e0f8b0"},"dobbeltform":{"level":"dobbeltform-room-3","file":"assets/thumbnails/dobbeltform.png","src":"/assets/thumbnails/dobbeltform.png","hash":"db2149bac953"},"havne":{"level":"havne-4","file":"assets/thumbnails/havne.png","src":"/assets/thumbnails/havne.png","hash":"684655f8054f"},"dobbeltbund":{"level":"dobbeltbund-open-4","file":"assets/thumbnails/dobbeltbund.png","src":"/assets/thumbnails/dobbeltbund.png","hash":"0f02948f5143"},"maanekrog":{"level":"maanekrog-doors-3","file":"assets/thumbnails/maanekrog.png","src":"/assets/thumbnails/maanekrog.png","hash":"8c608b044a4f"},"trucken":{"level":"trucken-ports-4","file":"assets/thumbnails/trucken.png","src":"/assets/thumbnails/trucken.png","hash":"f57f7b8572d4"},"dobbeltloebet":{"level":"db-master-four-v3","file":"assets/thumbnails/dobbeltloebet.png","src":"/assets/thumbnails/dobbeltloebet.png","hash":"591154e18201"},"lengths":{"level":"lengths-5-73","file":"assets/thumbnails/lengths.png","src":"/assets/thumbnails/lengths.png","hash":"c2cf25e5bbab"},"dark":{"level":"dark-7x7-27","file":"assets/thumbnails/dark.png","src":"/assets/thumbnails/dark.png","hash":"7b96529ec915"}};
   const GAMES = {__proto__:null,
     square: {
       id:'square',name:'Square One',brand:'Square <em>One</em>',levels:LEVELS_SQUARE,make:SquareOne.createGame,updated:2026111412,compactAspect:1,compactMaxWidth:420,compactSideWidth:280,compactHeader:60,levelGroup:lv=>lv.family==='four-corners'?'Four corners each':'Pieces',levelLabel:lv=>String(lv.pieces.length),levelAria:lv=>lv.pieces.length+(lv.family==='four-corners'?' pieces, each with four corners':' pieces'),
