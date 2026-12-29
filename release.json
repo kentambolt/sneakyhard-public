@@ -2,9 +2,9 @@
   "format": 1,
   "games": 26,
   "levels": 130,
-  "htmlSha256": "5016ee3431262e453e5743f363cd77224ad7fe414eb77b34de6cced7d6cf4fb4",
+  "htmlSha256": "6b27b07dec9dc07d038407e9e8119b72298243c26efeef86afed8d42a6eee112",
   "localized": {
-    "da/index.html": "6638dbeb18b4619f0fa23f4afbf48d843f0a574fb9d7b9419c43e5956292a5bc"
+    "da/index.html": "b500aea7498344a5938943af465d815aa81176708f86d7c214df3478a6bf0c8b"
   },
   "terms": {
     "terms/index.html": "2aafd5033f8e4e3bab3743f499d114415378cfc431b88cb6e14a5a246b07291a",
@@ -17,8 +17,8 @@
   "guides": {
     "square-one/index.html": "d829060168e0079dc19023ceb4accc85a1ae7e47ab7bddfe7902d6093f451948",
     "da/square-one/index.html": "eea14c9d06311d7dfa3ea29ac7557a9a53625b7735744ae2eb194b18e2ae1af5",
-    "trade-places/index.html": "fb8407a22697c3fe40f484ba2bf9429b3b66ae15b4afcf1d9e7fe1e5802fb7eb",
-    "da/trade-places/index.html": "ca582babc301fe0d08dd6f339fe1673007b3afed07c2f8b62910cf8d75ee02b0",
+    "trade-places/index.html": "748fa5134d033373078e7e9d63fabd8701c4d43d0e4fcf9db32e2e379b7c4bd8",
+    "da/trade-places/index.html": "db4637db8fede3ac7f91987bc202a26a37f9243edf7b7088c24ef501137c7ca5",
     "one-path/index.html": "1b408f54d99f7e20eafe431c34b0a72294dd94db4d36642314674bf51c6cb4be",
     "da/one-path/index.html": "d38d660533fe177720b839d3c31259853aeaf16d0bd52f32351ab9c5512abd07",
     "lockstep/index.html": "5d53df52bb54460c284841fcd4b9252498bbea6fbded48a77e5c46c3c3142604",
@@ -37,8 +37,8 @@
     "da/square-packing/index.html": "a388e68e37a1c9f649a3541060e7c097b2492566223a42da38f2c351347abac4",
     "gravity-pair/index.html": "e25d5b64e4f96df5ff08d24a4a9c93bb09c5d165b78f2b1bdb6323f3507d85a0",
     "da/gravity-pair/index.html": "a749b6f8e158d4e83f17cd099c9282330f6f91fc9d8d804e22f36c5389806cf3",
-    "lone-peg/index.html": "15775379f4f998df7af8202daccd20fab4fb56cd678ab766e370322ba6928e5c",
-    "da/lone-peg/index.html": "cc74ab860bcbb66c22dc9000930d691ce08139bf3e0edeb0e805a6d422606f40",
+    "lone-peg/index.html": "f3112d2bc22666575fcc140dbd2a7b5f4f87ce38a754bdda495de07e21ef48b3",
+    "da/lone-peg/index.html": "064a4ecfec4a5489c0a4cd7581954d1f5fe4538334c50b7f1b2cdd2128c6559c",
     "peg-pyramid/index.html": "87576e5ac23dcfe50553f32367e5ca200316bb6bddcec2a7b3a437f367cbf899",
     "da/peg-pyramid/index.html": "589db8ca8d9310f0788f708ebcd6b849b1a3449c3e5d43031e623afca8577475",
     "borderline/index.html": "44d3010a17c740618142711d21daea415a91d451a345a6708cfbdbd195051543",
@@ -86,9 +86,9 @@
   },
   "ownerLogin": "6e7c282e616896c0203648131357d8a1cfa5cd56351d2aed1447fb197ce7ae2c",
   "catalogues": {
-    "games/index.html": "ae1e120af5a1736093682e33ff1471cd37a824f69638b3f5aa6854dac6d6b29b",
-    "da/games/index.html": "f95061df7c2e1821ecd781e74dbd28da591d7e9cb76ca1a260e8c06a639824c7",
-    "preview/games/index.html": "1136e22442894234368b70eadbfe5feebb9353f5e94ffbc3b7f6d1bda2ec42da"
+    "games/index.html": "dbe8eb8049e436e230f07dff893eb67f7c370525df7aed17251521fb243a54aa",
+    "da/games/index.html": "0b95a942bed6c4721716c3ad563a807f8052c8d1233bf1f52a13d818fc711218",
+    "preview/games/index.html": "ec096b494229213a95feba05656705cf4615e0427e07f02467fb306a23f5a4ba"
   },
   "brandAssets": {
     "assets/brand/sneakyhard-original.png": "e0e6498d6690f107d11442fab018cf0e29c2aeb26998c6c4a3252e583d99ea03"
@@ -106,7 +106,7 @@
     "assets/thumbnails/squarepack.png": "ddda200245e9d5214c92733390b22b506bcc224280adf69ffcec7ab49aec9eca",
     "assets/thumbnails/pyramid.png": "2ed7d218d81c1993dd6cf2335014d0a5fd258d729ec7694b7ee0b4d410309df4",
     "assets/thumbnails/pyramid-da.png": "78dd4aeb7ecf013bee135e32071f6fba94e0fe82d622453fa443ef7f0f455b73",
-    "assets/thumbnails/peg.png": "3936383c5f9f1697d8e4d5ce303047f1203607c52433081a7a7a8dacf5a8ef53",
+    "assets/thumbnails/peg.png": "92d903ddcd33cc0ef858fe22d6cda6da7f1e6cd006a15ce8bd85ed71aed50fa3",
     "assets/thumbnails/gravity.png": "880c6c6fec02ec49fde2eeafacaf6ebcc5beed10fad999bd482379a34e903ccb",
     "assets/thumbnails/border.png": "4cb23d5fa15a2ef834690b24ab2d603068294404a5fb37d81e89736f0993a312",
     "assets/thumbnails/spaend.png": "c1ff3f6c564325c1fcb9c4758b81c4716d205cc5a80eaa3bb390a1963481a9bc",
@@ -145,8 +145,8 @@
     "assets/social/squarepack-da.jpg": "b494355dc0bce6fbca5dda6a1db9be117bd8695cfa42829fb384137aaa30123f",
     "assets/social/gravity-en.jpg": "7f7e6997df1ebbac3ff121bf108ce64404a7038fcc8306dfe9207cf60b8b3343",
     "assets/social/gravity-da.jpg": "a72c72350b9c06edaebfb28fcd1658d1f8344648129cfb269061920f3201fd50",
-    "assets/social/peg-en.jpg": "1e9896d93645140c2e83be7844c34f2a3cf4d221d4405d4214c61786645651ab",
-    "assets/social/peg-da.jpg": "c89baac5fc01e4ddff8d36c38ce1b8ff8956a69e4c38fdd1516c554874871f22",
+    "assets/social/peg-en.jpg": "1d0036f241f36d06a54e0591dabbe0b87745a6ba8d18dac7fbf0859593127bb3",
+    "assets/social/peg-da.jpg": "4274ef872c01d72e40dc7d8fb7a6c8ff197bd909ed0e059e2dbbe3dbacb3cb26",
     "assets/social/pyramid-en.jpg": "618d2f5c478d120f4c1c5d577f590b59fa492e9ecb5aa0fcdc33271d55749642",
     "assets/social/pyramid-da.jpg": "0a69a0b368bf1c1cc86027df8df175e5afc0bead2d21ed8dbb5e76b52865c8a8",
     "assets/social/border-en.jpg": "4b8f45307c0b2bc457255c8544f7284488f30962d2296f4504c3b743a94086f9",
