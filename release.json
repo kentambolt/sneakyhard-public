@@ -2,9 +2,9 @@
   "format": 1,
   "games": 27,
   "levels": 135,
-  "htmlSha256": "f0ab6507b63a3074eb720198ac99fea8cf8f7938dcdedb05ae3e560cdaa208d3",
+  "htmlSha256": "8a2474267e0245d6b11907a4f0c4e6d80d4bc1ac3d3aa66af12be8649b542674",
   "localized": {
-    "da/index.html": "3f85fa7aee2ad78cb979a3f09014a69b9a2736559974981b07dc0ad65d66bf96"
+    "da/index.html": "411105ab8a5472b28b0d4a8fd7b635a59dfd14b02fa6f791cdfdd463af5e2845"
   },
   "terms": {
     "terms/index.html": "2aafd5033f8e4e3bab3743f499d114415378cfc431b88cb6e14a5a246b07291a",
@@ -47,8 +47,8 @@
     "da/spaend/index.html": "161ad99d8818c7509d86f88e4a958772ec6af71b71ea78d33b504ec7d4875eda",
     "seks-spor/index.html": "f55300c17621f99c2fad6a80a63086e24492fba3be912d8e51b736f651479fb5",
     "da/seks-spor/index.html": "5e87c7dc9a4a448329d3dec156d87a564c8ea58a40f755e2a81669c8fc7be56d",
-    "plank-crossing/index.html": "c2a6d07a8ea013c1fba96290b1ce338c9a1b86c6426e6439ea1f7083c3b02495",
-    "da/plank-crossing/index.html": "902d17c25c4cf01e90cfffff3e7b0ec2fc1db3ab35e4032d7a626232ffe49658",
+    "plank-crossing/index.html": "b2ea8808f07c5ca6b375b6f00d882174510b6bbfa63c9f8dde6e4fb0610365dd",
+    "da/plank-crossing/index.html": "d2620987ba6fbbb602ec5610855ea6e67770629655839996287e8d98dddfa772",
     "deep-press/index.html": "cce19a65ad2f130e2fccd487c961f13fe8f9ca9a883e900e4a05dc3f5d097747",
     "da/deep-press/index.html": "d5466b6413444b3394d6653324f87fc934631de3579fc7e00a58a480ad07962d",
     "five-boxes/index.html": "5a3a38979ae278b50bdec0704f852ec7491a1f1faf3f4fca9557592c7c100334",
@@ -88,9 +88,9 @@
   },
   "ownerLogin": "6e7c282e616896c0203648131357d8a1cfa5cd56351d2aed1447fb197ce7ae2c",
   "catalogues": {
-    "games/index.html": "84238ffbf8f2c997d10a935409091cd985b037cc4920ed71e03f17f88e8ac2af",
-    "da/games/index.html": "7539b485a6ddeb434a9091c09102053c63c6513ec5c4c4a5aec7232ec0c92e69",
-    "preview/games/index.html": "001efb66f887e01c37776e7c9aada9e81ba31d542d9f3998c7dc3016aa3b5282"
+    "games/index.html": "82de6ccf20c16f7504d3611d3dfe825de969d0f773516afe9df51c56733ba6a2",
+    "da/games/index.html": "5030c6a7f08fc70876356bc7239b86dac0f1adba28fea5a39c955c3ece4125bc",
+    "preview/games/index.html": "b35e7cd4fd8726160dea46d618415944f0ef6fc5cfbb314b4df4046c2aa872b0"
   },
   "brandAssets": {
     "assets/brand/sneakyhard-original.png": "e0e6498d6690f107d11442fab018cf0e29c2aeb26998c6c4a3252e583d99ea03"
@@ -113,7 +113,7 @@
     "assets/thumbnails/border.png": "f08b39fdf1ec1abe84d22cbc8a634f71dc4ea00b408db4cc09da3821100491c3",
     "assets/thumbnails/spaend.png": "6bee87c5287578377a23f2987fbdebc53017242ea5c9f550abebcc487fb93234",
     "assets/thumbnails/seksspor.png": "fd0125cd1d35598a10e9c8ad85d9ede0f3cb2c848cebc85eeb2e204818aa6ad4",
-    "assets/thumbnails/planks.png": "72aa08bd1cde864f37c8b6221b4107029e1fbcefced9ede3c8718dbabf9ffea2",
+    "assets/thumbnails/planks.png": "9ef0840fd3f96b69cebf444c6a700ef03005aa0827f33f837e6046858f936b78",
     "assets/thumbnails/dybtryk.png": "7624c7e0f8b0f486771d522deddb86c193c32b2fac6d77ff96c4d88f2224af7e",
     "assets/thumbnails/dobbeltform.png": "53fa850cee687656866202d4f52ca691c974191f0e24fc950ed4c713797eb842",
     "assets/thumbnails/havne.png": "9f250210150a02a42b0494dac4481f01c824be03e52c2c4fd371a8116c29b2a3",
@@ -158,8 +158,8 @@
     "assets/social/spaend-da.jpg": "ec506c3e519d4753943ab1bdfafe07edaf00353be0a96e6c007951960482f5df",
     "assets/social/seksspor-en.jpg": "8b0bb078adf8e9bab4690c248704766d4f1ac3472387f0ead9f8ec01629f4bf8",
     "assets/social/seksspor-da.jpg": "1eeb29a18128a78dec22f8744ce0eb72195309848238547f071fe17cc77a802b",
-    "assets/social/planks-en.jpg": "17113d6d9c7205e362d6bc04cdcf5609f13491af9462b6d4d40f72297f14b2d9",
-    "assets/social/planks-da.jpg": "681938d1c88b43ed4afe5f29a8dad2ed5f9b6ac63c40034ff44cf57c5c2f5e19",
+    "assets/social/planks-en.jpg": "765bdd3b2fcde092b4496852cf9ff61b553e5a29f15aa03c59f895c2dacc40bb",
+    "assets/social/planks-da.jpg": "e75eb01836e76274a856ccebad8f47b157f6f08ac99309af493f11d2a9117099",
     "assets/social/dybtryk-en.jpg": "38d28331a4571349f1cc4258d531c3779e8cf89c2f657f3a53a41bd7f25c9247",
     "assets/social/dybtryk-da.jpg": "8c853ece6adce8594855a5addaf86c8fed1e58392e0ae8da6de39b294c7cf20d",
     "assets/social/dobbeltform-en.jpg": "f9f41e7937611b639e6eb81604d4de233a99a41c3046a17be7acce51a13dd6c1",
@@ -222,11 +222,11 @@
     "assets/puzzles/24-3.webp": "0553c58576f4766841995deb4c99945d9cc6a24bb821064488d2af5f49b46978",
     "assets/puzzles/24-4.webp": "91d352aec708eac51ae154179f2f79c2c64832bfafd36c47ded5a4dcd82f45fa",
     "assets/puzzles/24-5.webp": "09cbeb812842a71735ebbe08d13029366294eae4f6b63fb844e1eed2073d3566",
-    "assets/puzzles/6-1.webp": "ce1fb49e74c664079a5c1ee66a8d12a04f7ac8f31cd80ecb2b3d4a37c3fe895f",
-    "assets/puzzles/6-2.webp": "a1da70995bef580880fab2ee19c4da5dda73771775dfffeabfeaf452e2241499",
-    "assets/puzzles/6-3.webp": "6b5b276a4f6e8bf352e6a384cae64ff21a06885981aefa617b67483972c58384",
-    "assets/puzzles/6-4.webp": "bbdfcaafc42bf07831270efb279eef70d777612d71c0bdaf1c38736cb9cf5589",
-    "assets/puzzles/6-5.webp": "f489db201d1449a8420030281feddc01b0c8397f295432eebaf86401a0fc56cb",
+    "assets/puzzles/6-1.webp": "81d25d7f5a0ae8b56edf294b367f0692b96ce898b5de589452d72fea1be8d12b",
+    "assets/puzzles/6-2.webp": "10d1ad1456ca2a4e532f3e40832dae3996055264e4f6bcd950648ba1d620c990",
+    "assets/puzzles/6-3.webp": "9578128bc1b0b058d77ca6f4bcad94911eeb4204d86a18f918adb381ef962cc1",
+    "assets/puzzles/6-4.webp": "762930b06972414817e9b5fd780703f4fec25e05b30f701de0ddc21accc726ec",
+    "assets/puzzles/6-5.webp": "bd4a863b72b996885a9591d64a185f0005740b75a983599e613506b6f131eb0e",
     "assets/puzzles/9-1.webp": "d6580a82112c3616bf54d8eb9a754894ceda105bb85bf764ebd374d89037b993",
     "assets/puzzles/9-2.webp": "3fedc6b903dd1e58c5ec72b53ad67879452c9e09af297a580f0bd66b5d2ba1f4",
     "assets/puzzles/9-3.webp": "5a45a089b6e4fa335798807fbdf273d1dbe2ee94acdaae7a5ea9bfaffccd5965",
